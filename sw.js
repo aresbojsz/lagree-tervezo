@@ -1,5 +1,5 @@
 // Offline működés: az app fájljai a gyorsítótárból jönnek, a háttérben frissülnek.
-const VERSION = 'lagree-v2';
+const VERSION = 'lagree-v3';
 const ASSETS = [
   './',
   'index.html',
@@ -7,6 +7,9 @@ const ASSETS = [
   'css/app.css',
   'js/app.js',
   'js/env.js',
+  'js/anim.js',
+  'js/anim-specs.js',
+  'js/machine.js',
   'js/router.js',
   'js/util.js',
   'js/store.js',

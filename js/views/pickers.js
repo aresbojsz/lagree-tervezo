@@ -3,6 +3,8 @@ import { esc, fmtDuration, searchKey } from '../util.js';
 import { lib, LEVELS, levelOf, positionShort, catColor, getCategory, searchExercises, groupByCategory } from '../exercises.js';
 import { state, planTotalSec, planDisplayName, createPlan, addExercisesToPlan, getPlan } from '../store.js';
 import { openSheet, icon, actionMenu, toast } from '../ui.js';
+import { mountAnimation } from '../anim.js';
+import { currentMachine, springRowHTML, springColors, machineInfoHTML } from '../machine.js';
 
 // ---------------- Gyakorlat részletei ----------------
 
@@ -11,6 +13,7 @@ export function exerciseDetailHTML(ex, { compact = false } = {}) {
   const cat = getCategory(ex.category);
   const lvl = levelOf(ex);
   const row = (label, val) => (val ? `<div class="kv"><div class="k">${label}</div><div class="v">${esc(val)}</div></div>` : '');
+  const rowHTML = (label, html) => (html ? `<div class="kv"><div class="k">${label}</div><div class="v">${html}</div></div>` : '');
   return `
     <article class="ex-detail">
       ${compact ? '' : `<h1 class="ex-title">${esc(ex.name)}</h1>`}
@@ -21,10 +24,11 @@ export function exerciseDetailHTML(ex, { compact = false } = {}) {
         ${ex.sides ? '<span class="tag tag-plain">Oldalanként</span>' : ''}
         ${ex.defaultDurationSec ? `<span class="tag tag-plain">${icon('clock', 14)} ${fmtDuration(ex.defaultDurationSec)}</span>` : ''}
       </div>
+      <div class="anim-host" data-ex="${esc(ex.id)}"></div>
       ${ex.description ? `<p class="ex-desc">${esc(ex.description)}</p>` : ''}
       <div class="kv-list">
         ${row('Kiinduló helyzet', ex.setup)}
-        ${row('Rugó', ex.springs)}
+        ${rowHTML(`Rugó <span class="machine-tag">${esc(currentMachine().short)}</span>`, springRowHTML(ex.springs))}
         ${row('Hely a gépen', ex.position)}
         ${row('Terhelés', ex.springLoad)}
         ${row('Alcsoport', ex.subcategory)}
@@ -33,6 +37,26 @@ export function exerciseDetailHTML(ex, { compact = false } = {}) {
       ${ex.variations?.length ? `<h3 class="sub">Variációk</h3><ul class="bullets">${ex.variations.map((v) => `<li>${esc(v)}</li>`).join('')}</ul>` : ''}
       ${ex.aliases?.length ? `<h3 class="sub">Más néven</h3><p class="muted">${ex.aliases.map(esc).join(', ')}</p>` : ''}
     </article>`;
+}
+
+/** A részletekben lévő animáció-helyek feltöltése (a HTML beillesztése után hívandó). */
+export function mountExerciseAnims(root) {
+  for (const host of root.querySelectorAll('.anim-host:not(.anim)')) {
+    const ex = lib.byId.get(host.dataset.ex);
+    if (!ex) continue;
+    try {
+      mountAnimation(host, ex, { springColors: springColors(), note: `Egyszerűsített oldalnézet · ${currentMachine().short}` });
+    } catch (e) {
+      console.error(e);
+      host.remove();
+    }
+  }
+}
+
+export function openMachineInfo() {
+  const sheet = openSheet({ title: `Gép: ${currentMachine().short}`, cancelLabel: 'Bezárás' });
+  sheet.body.innerHTML = machineInfoHTML();
+  return sheet;
 }
 
 export function openExerciseSheet(ex, { onAdd } = {}) {
@@ -45,6 +69,7 @@ export function openExerciseSheet(ex, { onAdd } = {}) {
     },
   });
   sheet.body.innerHTML = exerciseDetailHTML(ex, { compact: true });
+  mountExerciseAnims(sheet.body);
   return sheet;
 }
 

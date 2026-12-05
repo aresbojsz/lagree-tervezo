@@ -4,8 +4,10 @@ import { state, commit, flush, exportData, importData, resetAll, sync } from '..
 import { IN_FRAME, claudeUse } from '../env.js';
 import { lib } from '../exercises.js';
 import { icon, toast, confirmDialog, actionMenu } from '../ui.js';
+import { MACHINES, currentMachine, springLegendHTML } from '../machine.js';
+import { openMachineInfo } from './pickers.js';
 
-export const APP_VERSION = '1.0.0';
+export const APP_VERSION = '1.1.0';
 
 export function mount(root) {
   const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
@@ -54,6 +56,17 @@ export function mount(root) {
             </ul>
             ${isIOS && !standalone ? '<p class="warn-box">iPaden és iPhone-on érdemes a kezdőképernyőre tenni: így a Safari nem törli az adatokat, ha pár hétig nem nyitod meg.</p>' : ''}
           </section>`}
+
+          <section class="card">
+            <h2>${icon('library', 20)} Gép</h2>
+            <label class="field"><span>Milyen gépen tartod az órákat?</span>
+              <select class="select" data-machine-sel>
+                ${MACHINES.map((m) => `<option value="${m.id}" ${currentMachine().id === m.id ? 'selected' : ''}>${esc(m.name)}</option>`).join('')}
+              </select></label>
+            <p class="muted small">A gyakorlatoknál a rugók ennek a gépnek a színeivel jelennek meg (az adatbázis a klasszikus M3 jelölést használja: sárga = könnyű, piros = nehéz).</p>
+            ${springLegendHTML()}
+            <button type="button" class="btn" data-machine-info>${icon('info', 18)} A gép részei és adatai</button>
+          </section>
 
           <section class="card">
             <h2>${icon('pencil', 20)} Apple Pencil és kézírás</h2>
@@ -133,6 +146,7 @@ export function mount(root) {
 
   root.addEventListener('click', async (e) => {
     if (e.target.closest('[data-export]')) return doExport();
+    if (e.target.closest('[data-machine-info]')) return openMachineInfo();
     if (e.target.closest('[data-import]')) return root.querySelector('[data-file]').click();
     if (e.target.closest('[data-reset]')) {
       const ok = await confirmDialog({ title: 'Minden adat törlése?', message: 'Az összes óravázlat és edzés véglegesen törlődik erről az eszközről. Előtte érdemes mentést készíteni.', okLabel: 'Törlés', danger: true });
@@ -146,6 +160,7 @@ export function mount(root) {
       state.settings.fingerDraw = v === 'auto' ? 'auto' : v === 'true';
       commit({ silent: true });
     }
+    if (e.target.matches('[data-machine-sel]')) { state.settings.machine = e.target.value; commit({ silent: true }); render(); toast(`Gép: ${currentMachine().short}`); }
     if (e.target.matches('[data-starthour]')) { state.settings.gridStartHour = Number(e.target.value); commit({ silent: true }); }
     if (e.target.matches('[data-file]')) {
       const file = e.target.files?.[0];

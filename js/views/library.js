@@ -2,7 +2,8 @@
 import { esc } from '../util.js';
 import { lib, LEVELS, levelOf, positionShort, catColor, getExercise, searchExercises, groupByCategory } from '../exercises.js';
 import { icon } from '../ui.js';
-import { exerciseDetailHTML, addToPlanFlow, shortCat } from './pickers.js';
+import { exerciseDetailHTML, addToPlanFlow, shortCat, mountExerciseAnims, openMachineInfo } from './pickers.js';
+import { currentMachine } from '../machine.js';
 
 const f = { q: '', cat: null, level: null, pos: null }; // a szűrők megmaradnak fülváltáskor
 
@@ -13,6 +14,7 @@ export function mount(root, params) {
       <section class="pane pane-list">
         <header class="pane-head">
           <h1>Gyakorlatok <span class="count"></span></h1>
+          <button type="button" class="machine-btn" data-machine>${icon('info', 16)} ${esc(currentMachine().short)}</button>
         </header>
         <div class="filters">
           <label class="search">${icon('search', 18)}<input type="search" placeholder="Keresés névre, magyar névre, izomra…" value="${esc(f.q)}" autocomplete="off" enterkeyhint="search"></label>
@@ -82,6 +84,7 @@ export function mount(root, params) {
         <button type="button" class="btn btn-primary" data-add ${ex ? '' : 'disabled'}>${icon('plus', 18)} Hozzáadás vázlathoz</button>
       </div>
       ${exerciseDetailHTML(ex)}`;
+    mountExerciseAnims(detailEl);
   };
 
   root.querySelector('input[type=search]').addEventListener('input', (e) => { f.q = e.target.value; renderList(); });
@@ -96,6 +99,7 @@ export function mount(root, params) {
       return;
     }
     if (e.target.closest('[data-add]')) addToPlanFlow([getExercise(selectedId)]);
+    if (e.target.closest('[data-machine]')) openMachineInfo();
   });
 
   syncChips();

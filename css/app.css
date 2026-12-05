@@ -486,3 +486,40 @@ main { min-width: 0; min-height: 0; overflow: hidden; position: relative; paddin
   .p-sess { break-inside: avoid; margin-bottom: 8pt; }
   @page { margin: 14mm; }
 }
+
+/* ---------- Gyakorlat-animáció (oldalnézeti Megaformer + pálcikaember) ---------- */
+.anim { --fig: #e07a1f; --fig-far: #f2c294; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; margin: 12px 0 18px; }
+.anim-svg { display: block; width: 100%; height: auto; max-height: 340px; background: #f7f6fb; cursor: pointer; -webkit-user-select: none; user-select: none; }
+.anim-bar { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-top: 1px solid var(--line-2); }
+.anim-btn { min-width: 46px; height: 34px; border: 1px solid var(--line); background: var(--bg); border-radius: 10px; font-size: .88rem; font-weight: 600; }
+.anim-note { margin-left: auto; color: var(--muted); font-size: .76rem; text-align: right; }
+.a-floor { stroke: #d9d6e2; stroke-width: 3; }
+.a-frame, .a-rail { fill: #8d95a1; }
+.a-ped { fill: #d3d7de; }
+.a-plat { fill: #3b414b; }
+.a-carbody { fill: #5b3fa0; }
+.a-stripe { fill: #ff6b6b; }
+.a-wheel { fill: #59606b; }
+.a-pulley { fill: #fff; stroke: #59606b; stroke-width: 4; }
+.a-handle { stroke: #59606b; stroke-width: 7; stroke-linecap: round; fill: none; }
+.a-grip { fill: #2b2f36; }
+.a-spring, .a-spring-h { fill: none; stroke-linejoin: round; }
+.a-spring { stroke-width: 3; }
+.a-spring-h { stroke: #4a4f57; stroke-width: 5.5; }
+.a-label { font-size: 22px; fill: #7a7684; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+.a-fig path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.a-near, .a-body { stroke: var(--fig); stroke-width: 13; }
+.a-far { stroke: var(--fig-far); stroke-width: 12; }
+.a-head { fill: var(--fig); }
+.a-cable { stroke: #2b2f36; stroke-width: 3; fill: none; opacity: .75; }
+.a-strap { stroke: #3f8fd2; stroke-width: 4; fill: none; stroke-linecap: round; }
+@media (prefers-color-scheme: dark) { .anim-svg { background: #ebe9f1; } }
+.machine-btn { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--line); background: var(--card); color: var(--accent); border-radius: 999px; padding: 5px 11px; font-size: .82rem; font-weight: 650; white-space: nowrap; }
+.machine-tag { display: inline-block; margin-left: 4px; padding: 0 6px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-size: .72rem; font-weight: 650; vertical-align: 1px; }
+.spring-dot { display: inline-block; width: 13px; height: 13px; border-radius: 50%; background: var(--sc); border: 1.5px solid #6a6f78; margin-right: 6px; vertical-align: -1px; }
+.spring-legend { list-style: none; margin: 8px 0 12px; padding: 0; display: grid; gap: 6px; }
+.machine-info { padding: 4px 4px 24px; }
+.machine-info .sub { margin: 18px 0 8px; }
+.machine-info dl.parts { margin: 0; display: grid; gap: 10px; }
+.machine-info dt { font-weight: 700; }
+.machine-info dd { margin: 2px 0 0; color: var(--text); }

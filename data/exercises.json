@@ -5,9 +5,9 @@
     "language": "hu",
     "exerciseCount": 205,
     "springLegend": {
-      "sárga": "könnyű rugó (Megaformer M3/Mega Pro: yellow/white)",
-      "piros": "nehéz rugó (red)",
-      "szürke": "Micro/Mini gépen könnyű rugó"
+      "sárga": "könnyű rugó (klasszikus M3 jelölés) – új Mega Pro / EVO Pro: fekete, régi Mega Pro: fehér",
+      "piros": "nehéz rugó (klasszikus M3 jelölés) – új Mega Pro / EVO Pro: szürke, régi Mega Pro: fekete",
+      "szuperkönnyű": "új Mega Pro: 1 fehér, régi Mega Pro: 1 ezüst-szürke"
     },
     "positionLegend": [
       "Elöl – elülső platform",
@@ -28,8 +28,11 @@
       "https://www.lagreeacademy.com/trademarks",
       "https://www.brainscape.com/packs/22475181 (Lagree West oktatói kártyák)",
       "https://pilatescollectiveclub.com/blog/lagree-exercises",
-      "https://bstlagree.com/blog/lagree-moves/"
-    ]
+      "https://bstlagree.com/blog/lagree-moves/",
+      "https://www.lagreefitness.com/spring-changes",
+      "https://www.lagreefitness.com/mega-pro"
+    ],
+    "machine": "Az adatbázis a klasszikus Megaformer (M3) rugójelölést használja; az app a beállított gép (alapból Mega Pro, új rugókiosztás) színeire írja át."
   },
   "categories": [
     {
@@ -2354,7 +2357,7 @@
       "subcategory": "Elülső platform kitörések",
       "description": "Futó kitörés a gép hátsó végéről; progressziók: twist, front kick, double kick, static hinge.",
       "setup": "Dolgozó láb a hátsó platformon, másik láb a kocsin.",
-      "springs": "4–5 könnyű rugó (Micro/Mini: 1 szürke)",
+      "springs": "4–5 sárga (könnyű)",
       "muscles": [
         "combfeszítő",
         "farizom",
