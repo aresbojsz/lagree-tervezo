@@ -12,7 +12,7 @@ const emptyState = () => ({
   version: 1,
   plans: [],
   sessions: [],
-  settings: { gridStartHour: 6, pencilOnly: true, weekMode: 'grid', lastBackupAt: null, machine: 'megapro' },
+  settings: { gridStartHour: 6, pencilOnly: true, weekMode: 'grid', lastBackupAt: null, machine: 'megapro-old' },
 });
 
 export const state = emptyState();

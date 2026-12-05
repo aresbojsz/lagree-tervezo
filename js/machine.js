@@ -7,34 +7,34 @@ const SP = {
   white: { name: 'fehér', color: '#f4f4f6' },
   black: { name: 'fekete', color: '#26262b' },
   gray: { name: 'szürke', color: '#9aa0a8' },
-  silver: { name: 'ezüst-szürke', color: '#c3c8cf' },
+  silver: { name: 'szürke (ezüst)', color: '#b9bec6' },
   yellow: { name: 'sárga', color: '#f2c230' },
   red: { name: 'piros', color: '#e03131' },
 };
 
 export const MACHINES = [
   {
-    id: 'megapro',
-    name: 'Mega Pro – új rugókiosztás',
+    id: 'megapro-old',
+    name: 'Mega Pro – 1 szürke, 4 fehér, 3 fekete rugó',
     short: 'Mega Pro',
+    light: SP.white,
+    heavy: SP.black,
+    springs: [
+      { ...SP.silver, count: 1, level: 'szuperkönnyű („Silver Spring”)' },
+      { ...SP.white, count: 4, level: 'könnyű' },
+      { ...SP.black, count: 3, level: 'nehéz' },
+    ],
+  },
+  {
+    id: 'megapro',
+    name: 'Mega Pro – új rugókiosztás (1 fehér, 5 fekete, 2 szürke)',
+    short: 'Mega Pro (új rugók)',
     light: SP.black,
     heavy: SP.gray,
     springs: [
       { ...SP.white, count: 1, level: 'szuperkönnyű' },
       { ...SP.black, count: 5, level: 'könnyű' },
       { ...SP.gray, count: 2, level: 'nehéz (közepesen nehéz)' },
-    ],
-  },
-  {
-    id: 'megapro-old',
-    name: 'Mega Pro – régi rugókiosztás',
-    short: 'Mega Pro (régi rugók)',
-    light: SP.white,
-    heavy: SP.black,
-    springs: [
-      { ...SP.silver, count: 1, level: 'szuperkönnyű („Silver”, a korábbi legkönnyebb rugó fele)' },
-      { ...SP.white, count: 4, level: 'könnyű' },
-      { ...SP.black, count: 3, level: 'nehéz' },
     ],
   },
   {
@@ -63,8 +63,13 @@ export const MACHINES = [
   },
 ];
 
-export const DEFAULT_MACHINE = 'megapro';
-export const currentMachine = () => MACHINES.find((m) => m.id === state.settings?.machine) || MACHINES[0];
+// Áron Mega Pro-ján 1 szürke, 4 fehér és 3 fekete rugó van (2026-12-05), ez az alapértelmezés.
+export const DEFAULT_MACHINE = 'megapro-old';
+export const currentMachine = () => {
+  const s = state.settings || {};
+  const id = s.machineChosen ? s.machine : DEFAULT_MACHINE;
+  return MACHINES.find((m) => m.id === id) || MACHINES.find((m) => m.id === DEFAULT_MACHINE);
+};
 
 /** A gyakorlat-adatbázis klasszikus jelölését (sárga = könnyű, piros = nehéz) átírja a kiválasztott gép színeire. */
 export function springText(text, m = currentMachine()) {
@@ -114,7 +119,7 @@ export function machineInfoHTML() {
       </dl>
       <h3 class="sub">Rugók – ${esc(m.short)}</h3>
       ${springLegendHTML(m)}
-      ${m.id === 'megapro' || m.id === 'megapro-old' ? `<p class="muted small">A Lagree a Mega Pro és az EVO Pro rugóit átalakította: régi 1 ezüst-szürke / 4 fehér / 3 fekete → új 1 fehér / 5 fekete / 2 szürke. A szuperkönnyű rugó ellenállása ugyanaz maradt, csak a színe változott; könnyűből eggyel több, nehézből eggyel kevesebb van. A gyártó az új kiosztást javasolja.</p>` : ''}
+      ${m.id === 'megapro' || m.id === 'megapro-old' ? `<p class="muted small">A Lagree a Mega Pro és az EVO Pro rugóit átalakította: régi 1 szürke (ezüst) / 4 fehér / 3 fekete → új 1 fehér / 5 fekete / 2 szürke. A szuperkönnyű rugó ellenállása ugyanaz maradt, csak a színe változott; könnyűből eggyel több, nehézből eggyel kevesebb van. A gyártó az új kiosztást javasolja.</p>` : ''}
       <h3 class="sub">Műszaki adatok (Mega Pro)</h3>
       <div class="kv-list">
         <div class="kv"><div class="k">Hossz</div><div class="v">125″ ≈ 318 cm</div></div>

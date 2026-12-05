@@ -4,6 +4,8 @@ import { lib, LEVELS, levelOf, positionShort, catColor, getCategory, searchExerc
 import { state, planTotalSec, planDisplayName, createPlan, addExercisesToPlan, getPlan } from '../store.js';
 import { openSheet, icon, actionMenu, toast } from '../ui.js';
 import { mountAnimation } from '../anim.js';
+import { muscleMapHTML } from '../muscles.js';
+import { modsHTML } from '../modifications.js';
 import { currentMachine, springRowHTML, springColors, machineInfoHTML } from '../machine.js';
 
 // ---------------- Gyakorlat részletei ----------------
@@ -33,7 +35,8 @@ export function exerciseDetailHTML(ex, { compact = false } = {}) {
         ${row('Terhelés', ex.springLoad)}
         ${row('Alcsoport', ex.subcategory)}
       </div>
-      ${ex.muscles?.length ? `<h3 class="sub">Célzott izmok</h3><div class="chips">${ex.muscles.map((m) => `<span class="chip-static">${esc(m)}</span>`).join('')}</div>` : ''}
+      ${ex.muscles?.length ? muscleMapHTML(ex) : ''}
+      ${modsHTML(ex)}
       ${ex.variations?.length ? `<h3 class="sub">Variációk</h3><ul class="bullets">${ex.variations.map((v) => `<li>${esc(v)}</li>`).join('')}</ul>` : ''}
       ${ex.aliases?.length ? `<h3 class="sub">Más néven</h3><p class="muted">${ex.aliases.map(esc).join(', ')}</p>` : ''}
     </article>`;
@@ -45,7 +48,7 @@ export function mountExerciseAnims(root) {
     const ex = lib.byId.get(host.dataset.ex);
     if (!ex) continue;
     try {
-      mountAnimation(host, ex, { springColors: springColors(), note: `Egyszerűsített oldalnézet · ${currentMachine().short}` });
+      mountAnimation(host, ex, { springColors: springColors(), note: `${currentMachine().short} · narancs: közeli oldal, szürke: túloldali végtag, piros: dolgozó izom` });
     } catch (e) {
       console.error(e);
       host.remove();

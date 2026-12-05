@@ -3,6 +3,7 @@
 // A koordináták SVG-egységek (y lefelé nő). A gép eleje (elülső platform) a bal oldalon van.
 
 import { SPECS, fallbackSpec } from './anim-specs.js';
+import { musclesOf, COL } from './muscles.js';
 
 // ---------------- Gép geometria ----------------
 export const FLOOR = 410;
@@ -169,7 +170,7 @@ const shift = (pts, d) => pts.map((p, i) => (i === 0 ? p : add(p, d)));
 const FAR = P(5, -5);
 
 // ---------------- Testfelépítés ----------------
-function sideFig({ hip, sh, legs, arms, headTilt = 0, dir, extra = [], c }) {
+function sideFig({ hip, sh, legs, arms, headTilt = 0, dir, extra = [], c, supine = false, guide = null }) {
   const up = unit(sub(sh, hip));
   const nk = add(sh, mul(up, B.neck));
   const a = rad(headTilt * dir);
@@ -178,6 +179,10 @@ function sideFig({ hip, sh, legs, arms, headTilt = 0, dir, extra = [], c }) {
   const [ln, lf] = legs;
   const [an, af] = arms;
   return {
+    kind: 'side',
+    dir,
+    supine,
+    guide,
     c,
     far: [lf || shift(ln, FAR), af || shift(an, FAR)],
     body: [[hip, sh, nk]],
@@ -192,6 +197,7 @@ function frontFig({ hipC, shC, legs, arms, extra = [], c, hipW = 22, shW = 34 })
   const nk = add(shC, mul(up, B.neck));
   const head = add(nk, mul(up, B.head));
   return {
+    kind: 'front',
     c,
     far: [],
     body: [[sub(hipC, mul(n, hipW)), add(hipC, mul(n, hipW))], [hipC, shC, nk], [sub(shC, mul(n, shW)), add(shC, mul(n, shW))]],
@@ -277,7 +283,7 @@ function plank(o) {
       legN = legTo(hip, bj, toe, hint);
       if (o.twist || o.side) legF = shift(legN, P(back * 26, -8));
     }
-    return sideFig({ hip, sh, legs: [legN, legF], arms: [armN, armF], dir, headTilt: o.look ?? 25, c });
+    return sideFig({ hip, sh, legs: [legN, legF], arms: [armN, armF], dir, headTilt: o.look ?? 25, c, guide: ['line', 'push', 'bear', 'hold'].includes(style) && !o.side ? 'blue' : null });
   };
 }
 
@@ -317,7 +323,7 @@ function lunge(o) {
       arms = armsFor(sh, unit(tilt(lean + 90, dir, 1)), unit(tilt(lean, dir, 1)), o.arms || 'hips', rng(o.armT, t, t), o.oneArm);
     }
     if (o.hold === 'cable') extra.push(cable(PULLEY, arms[0][2]));
-    return sideFig({ hip, sh, legs: [legN, legF], arms, dir, headTilt: o.look ?? 0, extra, c });
+    return sideFig({ hip, sh, legs: [legN, legF], arms, dir, headTilt: o.look ?? 0, extra, c, guide: bm !== 'knee' && Math.max(...[].concat(o.lean ?? 8)) <= 20 && o.frontMode !== 'heel' ? 'lunge' : null });
   };
 }
 
@@ -386,7 +392,7 @@ function kneel(o) {
     const extra = [];
     if (o.hold === 'cable') extra.push(cable(PULLEY, arms[0][2]));
     if (o.hold === 'bungee') extra.push(strap(P(196, TOP + 8), arms[0][2]));
-    return sideFig({ hip, sh, legs: [legN, null], arms, dir, headTilt: o.look ?? 0, extra, c });
+    return sideFig({ hip, sh, legs: [legN, null], arms, dir, headTilt: o.look ?? 0, extra, c, guide: !tiltA && Math.abs(lean) < 5 ? 'silver' : null });
   };
 }
 
@@ -483,7 +489,7 @@ function supine(o) {
     if (o.hold === 'cable') extra.push(cable(PULLEY, arms[0][2]));
     if (o.footCable) extra.push(cable(PULLEY, legN[2]));
     if (o.strap) extra.push(strap(legN[1], P(legN[1].x + hd * 40, TOP - 2)));
-    return sideFig({ hip, sh, legs: [legN, null], arms, dir: hd, headTilt: o.look ?? (curl ? 10 : 0), extra, c });
+    return sideFig({ hip, sh, legs: [legN, null], arms, dir: hd, headTilt: o.look ?? (curl ? 10 : 0), extra, c, supine: true });
   };
 }
 
@@ -701,6 +707,7 @@ function mixPose(a, b, k) {
   const mp = (p, q) => lerpP(p, q, k);
   const ml = (la, lb) => la.map((pl, i) => pl.map((p, j) => mp(p, lb[i]?.[j] ?? p)));
   return {
+    ...(k < 0.5 ? a : b),
     c: lerp(a.c, b.c, k),
     far: ml(a.far, b.far),
     body: ml(a.body, b.body),
@@ -727,6 +734,166 @@ const TEMPLATES = { plank, lunge, stand, kneel, seat, supine, prone, quad, sideL
 export function poseFn(spec) {
   const [tpl, opts] = spec;
   return (TEMPLATES[tpl] || TEMPLATES.kneel)(opts || {});
+}
+
+
+// ---------------- Test, izmok, szögek rajzolása ----------------
+const SKIN = { near: '#f3a86b', nearO: '#a9532a', far: '#c9d2de', farO: '#7c889a' };
+const f1 = (p) => `${r1(p.x)} ${r1(p.y)}`;
+const ln = (a, b, w, col) => `<line x1="${r1(a.x)}" y1="${r1(a.y)}" x2="${r1(b.x)}" y2="${r1(b.y)}" stroke="${col}" stroke-width="${w}"/>`;
+const perp = (v) => P(-v.y, v.x);
+const dot = (a, b) => a.x * b.x + a.y * b.y;
+const cross = (a, b) => a.x * b.y - a.y * b.x;
+/** A szakasz (a→b) felé mutató normálisa, amely a `ref` vektorral egy irányba néz. */
+function sideN(a, b, ref) { let n = unit(perp(sub(b, a))); if (dot(n, ref) < 0) n = mul(n, -1); return n; }
+
+function limbSVG(pts, widths, fill, outline) {
+  let o = '', f = '';
+  for (let i = 0; i < pts.length - 1; i++) {
+    o += ln(pts[i], pts[i + 1], widths[i] + 5, outline);
+    f += ln(pts[i], pts[i + 1], widths[i], fill);
+  }
+  return o + f;
+}
+function band(a, b, s0, s1, n, off, w, col, op) {
+  const p0 = add(lerpP(a, b, s0), mul(n, off)), p1 = add(lerpP(a, b, s1), mul(n, off));
+  const m = add(lerpP(p0, p1, 0.5), mul(n, w * 0.3));
+  return `<path d="M${f1(p0)}Q${f1(m)} ${f1(p1)}" stroke="${col}" stroke-width="${w}" opacity="${op.toFixed(2)}" fill="none" stroke-linecap="round"/>`;
+}
+const blob = (c, r, col, op) => `<circle cx="${r1(c.x)}" cy="${r1(c.y)}" r="${r}" fill="${col}" opacity="${op.toFixed(2)}"/>`;
+
+function legMuscles(L, front, mc, k) {
+  const [hip, knee, ankle, toe] = L;
+  const th = sub(knee, hip), sh = sub(ankle, knee);
+  const bent = Math.abs(cross(unit(th), unit(sh))) > 0.2;
+  const nq = bent ? sideN(hip, knee, mul(sh, -1)) : sideN(hip, knee, front);
+  let o = '';
+  const c = (key) => mc(key);
+  if (c('quads')) o += band(hip, knee, 0.15, 0.88, nq, 7, 13, c('quads'), k);
+  if (c('hams')) o += band(hip, knee, 0.15, 0.85, mul(nq, -1), 7, 13, c('hams'), k);
+  if (c('adductors')) o += band(hip, knee, 0.3, 0.85, nq, 0, 8, c('adductors'), k);
+  if (c('abductors')) o += band(hip, knee, 0.05, 0.5, mul(nq, -1), 2, 11, c('abductors'), k);
+  if (c('calves') && toe) o += band(knee, ankle, 0.12, 0.55, sideN(knee, ankle, sub(ankle, toe)), 5, 11, c('calves'), k);
+  return o;
+}
+function armMuscles(A, front, mc, k) {
+  const [sh, el, hand] = A;
+  const bent = Math.abs(cross(unit(sub(el, sh)), unit(sub(hand, el)))) > 0.2;
+  const nb = bent ? sideN(sh, el, sub(hand, el)) : sideN(sh, el, front);
+  let o = '';
+  if (mc('biceps')) o += band(sh, el, 0.2, 0.85, nb, 4, 9, mc('biceps'), k);
+  if (mc('triceps')) o += band(sh, el, 0.2, 0.85, mul(nb, -1), 4, 9, mc('triceps'), k);
+  return o;
+}
+
+/** Oldalnézeti test: túloldali végtagok (szürkék), törzs, közeli végtagok, fej; rajta a dolgozó izmok. */
+function figureSVG(p, mus, t, showGuides) {
+  const k = 0.45 + 0.55 * t;
+  const mc = (key) => (mus.primary.has(key) ? COL.primary : mus.secondary.has(key) ? COL.secondary : null);
+  const kFar = k * 0.55;
+  let out = '';
+  if (p.kind === 'front') {
+    const [hipLine, spine, shLine] = p.body;
+    const [hipC, shC] = spine;
+    const up = unit(sub(shC, hipC));
+    const n = perp(up);
+    for (const L of p.near.slice(0, 2)) out += limbSVG(L, [24, 18, 10], SKIN.near, SKIN.nearO);
+    const poly = [hipLine[0], hipLine[1], shLine[1], shLine[0]];
+    out += `<polygon points="${poly.map(f1).join(' ')}" fill="${SKIN.near}" stroke="${SKIN.nearO}" stroke-width="5" stroke-linejoin="round"/>`;
+    out += ln(shC, add(shC, mul(up, B.neck)), 14, SKIN.near);
+    // izmok
+    for (const L of p.near.slice(0, 2)) {
+      const [hj, knee] = L;
+      const inner = sideN(hj, knee, sub(hipC, hj));
+      if (mc('quads')) out += band(hj, knee, 0.15, 0.85, inner, 0, 12, mc('quads'), k);
+      if (mc('adductors')) out += band(hj, knee, 0.2, 0.75, inner, 7, 7, mc('adductors'), k);
+      if (mc('abductors')) out += band(hj, knee, 0.05, 0.55, mul(inner, -1), 7, 8, mc('abductors'), k);
+      if (mc('glutemed') || mc('glutes')) out += blob(add(hj, mul(inner, -8)), 9, mc('glutemed') || mc('glutes'), k);
+      if (mc('hipflex')) out += blob(add(lerpP(hj, knee, 0.08), mul(inner, 5)), 7, mc('hipflex'), k);
+    }
+    if (mc('abs') || mc('core')) out += band(hipC, shC, 0.08, 0.62, n, 0, 14, mc('abs') || mc('core'), k);
+    if (mc('obliques')) { out += band(hipC, shC, 0.1, 0.55, n, 17, 7, mc('obliques'), k); out += band(hipC, shC, 0.1, 0.55, mul(n, -1), 17, 7, mc('obliques'), k); }
+    if (mc('chest')) { out += blob(add(lerpP(hipC, shC, 0.82), mul(n, 15)), 10, mc('chest'), k); out += blob(add(lerpP(hipC, shC, 0.82), mul(n, -15)), 10, mc('chest'), k); }
+    if (mc('lats')) { out += band(hipC, shC, 0.45, 0.85, n, 25, 7, mc('lats'), k); out += band(hipC, shC, 0.45, 0.85, mul(n, -1), 25, 7, mc('lats'), k); }
+    for (const A of p.near.slice(2)) out += limbSVG(A, [15, 12], SKIN.near, SKIN.nearO);
+    for (const A of p.near.slice(2)) {
+      if (mc('delts') || mc('reardelts')) out += blob(A[0], 10, mc('delts') || mc('reardelts'), k);
+      if (mc('biceps')) out += band(A[0], A[1], 0.2, 0.85, P(0, 0), 0, 9, mc('biceps'), k);
+      if (mc('triceps')) out += band(A[0], A[1], 0.2, 0.85, P(0, 0), 0, 7, mc('triceps'), k * 0.8);
+    }
+    out += `<circle cx="${r1(p.head.x)}" cy="${r1(p.head.y)}" r="${B.head}" fill="${SKIN.near}" stroke="${SKIN.nearO}" stroke-width="4"/>`;
+    out += blob(add(p.head, P(-8, -2)), 2.6, '#5a2c14', 1) + blob(add(p.head, P(8, -2)), 2.6, '#5a2c14', 1);
+    return out;
+  }
+  const [hip, sh, nk] = p.body[0];
+  const spine = unit(sub(sh, hip));
+  let front = unit(perp(spine));
+  if (p.dir < 0) front = mul(front, -1);
+  if (p.supine) front = mul(front, -1);
+  const [legF, armF] = p.far;
+  const [legN, armN] = p.near;
+  // túloldali végtagok
+  out += limbSVG(legF, [24, 18, 10], SKIN.far, SKIN.farO) + legMuscles(legF, front, mc, kFar);
+  out += limbSVG(armF, [15, 12], SKIN.far, SKIN.farO) + armMuscles(armF, front, mc, kFar);
+  // törzs
+  out += ln(hip, sh, 47, SKIN.nearO) + ln(sh, nk, 19, SKIN.nearO) + ln(hip, sh, 42, SKIN.near) + ln(sh, nk, 14, SKIN.near);
+  const C = (key) => mc(key);
+  if (C('abs') || C('core')) out += band(hip, sh, 0.12, 0.62, front, 14, 12, C('abs') || C('core'), k);
+  if (C('obliques')) out += band(hip, sh, 0.18, 0.62, front, 2, 13, C('obliques'), k);
+  if (C('erectors')) out += band(hip, sh, 0.05, 0.5, mul(front, -1), 14, 10, C('erectors'), k);
+  if (C('lats')) out += band(hip, sh, 0.42, 0.85, mul(front, -1), 11, 14, C('lats'), k);
+  if (C('upperback')) out += band(hip, sh, 0.75, 1.0, mul(front, -1), 12, 12, C('upperback'), k);
+  if (C('chest')) out += band(hip, sh, 0.68, 0.95, front, 14, 13, C('chest'), k);
+  if (C('glutes')) out += blob(add(add(hip, mul(front, -13)), mul(spine, -6)), 16, C('glutes'), k);
+  if (C('glutemed')) out += blob(add(hip, mul(spine, 14)), 10, C('glutemed'), k);
+  if (C('hipflex')) out += blob(add(add(hip, mul(front, 13)), mul(spine, 2)), 9, C('hipflex'), k);
+  // közeli láb és kar
+  out += limbSVG(legN, [26, 19, 11], SKIN.near, SKIN.nearO) + legMuscles(legN, front, mc, k);
+  out += limbSVG(armN, [16, 13], SKIN.near, SKIN.nearO) + armMuscles(armN, front, mc, k);
+  if (C('delts')) out += blob(add(sh, mul(front, 3)), 12, C('delts'), k);
+  if (C('reardelts')) out += blob(add(sh, mul(front, -7)), 11, C('reardelts'), k);
+  // fej arccal
+  const face = unit(add(mul(front, 1), mul(spine, 0.25)));
+  out += `<circle cx="${r1(p.head.x)}" cy="${r1(p.head.y)}" r="${B.head}" fill="${SKIN.near}" stroke="${SKIN.nearO}" stroke-width="4"/>`;
+  out += blob(add(add(p.head, mul(face, 13)), mul(spine, 5)), 3, '#5a2c14', 1);
+  out += ln(add(p.head, mul(face, 20)), add(add(p.head, mul(face, 28)), mul(spine, -4)), 5, SKIN.nearO);
+  if (showGuides) out += guidesSVG(p, t);
+  return out;
+}
+
+/** Lagree igazítási jelzések: Silver Angle, Golden Angle, Green Line, Blue Line. */
+function guidesSVG(p, t) {
+  if (!p.guide) return '';
+  const [hip, sh] = p.body[0];
+  const lab = (pt, txt, col, anchor = 'start') => `<text x="${r1(pt.x)}" y="${r1(pt.y)}" class="a-glabel" fill="${col}" text-anchor="${anchor}">${txt}</text>`;
+  const dl = (a, b, col, w = 5) => `<line x1="${r1(a.x)}" y1="${r1(a.y)}" x2="${r1(b.x)}" y2="${r1(b.y)}" stroke="${col}" stroke-width="${w}" stroke-dasharray="10 7" stroke-linecap="round" opacity=".95"/>`;
+  let o = '';
+  const back = -p.dir;
+  if (p.guide === 'blue') {
+    const a = add(sh, mul(unit(sub(sh, hip)), 30)), b = add(hip, mul(unit(sub(hip, sh)), 40));
+    o += dl(a, b, '#1c7ed6', 6);
+    o += lab(add(lerpP(a, b, 0.5), P(0, -34)), 'Blue Line', '#1c7ed6', 'middle');
+  }
+  if (p.guide === 'silver' || p.guide === 'lunge') {
+    const top = P(hip.x, hip.y - B.torso - 40);
+    o += dl(P(hip.x, hip.y + 10), top, '#868e96', 5);
+    o += lab(add(top, P(back * 12, -8)), 'Silver Angle', '#868e96', back > 0 ? 'start' : 'end');
+  }
+  if (p.guide === 'lunge') {
+    const [, knee, ankle] = p.near[0];
+    o += dl(P(ankle.x, ankle.y + 8), P(ankle.x, knee.y - 34), '#2f9e44', 6);
+    o += lab(P(ankle.x + p.dir * 14, knee.y - 40), 'Green Line', '#2f9e44', p.dir > 0 ? 'start' : 'end');
+    // térdszög
+    const a1 = Math.atan2(hip.y - knee.y, hip.x - knee.x), a2 = Math.atan2(ankle.y - knee.y, ankle.x - knee.x);
+    const deg = Math.round(Math.abs(((a1 - a2) * 180) / Math.PI + 540) % 360 - 180);
+    const r = 34;
+    const pA = add(knee, P(Math.cos(a1) * r, Math.sin(a1) * r)), pB = add(knee, P(Math.cos(a2) * r, Math.sin(a2) * r));
+    const sweep = cross(sub(pA, knee), sub(pB, knee)) > 0 ? 1 : 0;
+    const gold = '#f08c00';
+    o += `<path d="M${f1(pA)}A${r} ${r} 0 0 ${sweep} ${f1(pB)}" stroke="${gold}" stroke-width="6" fill="none"/>`;
+    o += lab(add(knee, P(-p.dir * 6 + (p.dir > 0 ? -150 : 40), 54)), `Golden Angle ${deg}°`, gold, 'start');
+  }
+  return o;
 }
 
 // ================= Rajzolás =================
@@ -789,6 +956,9 @@ export function mountAnimation(host, ex, { springColors = { light: '#222', heavy
   const fn = poseFn(spec);
   const period = (spec[2]?.period || 4.2) * 1000;
   const springs = parseSprings(ex.springs);
+  const mus = musclesOf(ex);
+  const hasGuide = !!fn(1).guide;
+  let showGuides = true;
 
   // nézet-keret: a gép + a mozgás teljes terjedelme
   let minX = 10, maxX = 990, minY = TOP - 60;
@@ -806,23 +976,19 @@ export function mountAnimation(host, ex, { springColors = { light: '#222', heavy
     <svg class="anim-svg" viewBox="${vb.join(' ')}" role="img" aria-label="Animáció: ${ex.name}">
       ${machineSVG()}
       <g class="a-extra"></g>
-      <g class="a-fig">
-        <path class="a-far" d=""/>
-        <path class="a-body" d=""/>
-        <circle class="a-head" r="${B.head}" cx="0" cy="0"/>
-        <path class="a-near" d=""/>
-      </g>
+      <g class="a-fig"></g>
     </svg>
     <div class="anim-bar">
       <button type="button" class="anim-btn" data-play aria-label="Szünet">❚❚</button>
       <button type="button" class="anim-btn anim-speed" data-speed>1×</button>
+      ${hasGuide ? '<button type="button" class="anim-btn anim-guides on" data-guides>Szögek</button>' : ''}
       <span class="anim-note">${note}</span>
     </div>`;
   const svg = host.querySelector('svg');
   const car = svg.querySelector('.a-car');
   const springG = svg.querySelector('.a-springs');
   const extraG = svg.querySelector('.a-extra');
-  const farP = svg.querySelector('.a-far'), bodyP = svg.querySelector('.a-body'), nearP = svg.querySelector('.a-near'), headC = svg.querySelector('.a-head');
+  const figG = svg.querySelector('.a-fig');
 
   // rugók (legfeljebb 4 látszik egymás mögött)
   const springList = [];
@@ -835,15 +1001,13 @@ export function mountAnimation(host, ex, { springColors = { light: '#222', heavy
   }).join('');
   const springEls = [...springG.children];
 
+  let lastT = 0;
   const draw = (t) => {
     const p = fn(t);
     car.setAttribute('transform', `translate(${r1(p.c)} 0)`);
     for (const el of springEls) el.setAttribute('d', springPath(SPRING_ANCHOR, CX0 + p.c + 40, Number(el.dataset.y)));
-    farP.setAttribute('d', polys(p.far));
-    bodyP.setAttribute('d', polys(p.body));
-    nearP.setAttribute('d', polys(p.near));
-    headC.setAttribute('cx', r1(p.head.x));
-    headC.setAttribute('cy', r1(p.head.y));
+    lastT = t;
+    figG.innerHTML = figureSVG(p, mus, t, showGuides);
     extraG.innerHTML = p.extra.map((x) => `<path class="a-${x.kind}" d="${poly(x.pts)}"/>`).join('');
   };
 
@@ -868,6 +1032,11 @@ export function mountAnimation(host, ex, { springColors = { light: '#222', heavy
 
   const playBtn = host.querySelector('[data-play]');
   const syncBtn = () => { playBtn.textContent = playing ? '❚❚' : '▶'; playBtn.setAttribute('aria-label', playing ? 'Szünet' : 'Lejátszás'); };
+  host.querySelector('[data-guides]')?.addEventListener('click', (e) => {
+    showGuides = !showGuides;
+    e.currentTarget.classList.toggle('on', showGuides);
+    if (!playing) draw(lastT);
+  });
   playBtn.addEventListener('click', () => { playing = !playing; syncBtn(); start(); });
   host.querySelector('[data-speed]').addEventListener('click', (e) => {
     speed = speed === 1 ? 0.5 : speed === 0.5 ? 1.5 : 1;

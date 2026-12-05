@@ -160,7 +160,7 @@ export function mount(root) {
       state.settings.fingerDraw = v === 'auto' ? 'auto' : v === 'true';
       commit({ silent: true });
     }
-    if (e.target.matches('[data-machine-sel]')) { state.settings.machine = e.target.value; commit({ silent: true }); render(); toast(`Gép: ${currentMachine().short}`); }
+    if (e.target.matches('[data-machine-sel]')) { state.settings.machine = e.target.value; state.settings.machineChosen = true; commit({ silent: true }); render(); toast(`Gép: ${currentMachine().short}`); }
     if (e.target.matches('[data-starthour]')) { state.settings.gridStartHour = Number(e.target.value); commit({ silent: true }); }
     if (e.target.matches('[data-file]')) {
       const file = e.target.files?.[0];
