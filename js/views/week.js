@@ -8,6 +8,7 @@ import { getExercise } from '../exercises.js';
 import { icon } from '../ui.js';
 import { openSessionEditor } from './session-editor.js';
 import { printWeek } from '../print.js';
+import { go } from '../router.js';
 
 let weekStart = startOfWeek(new Date());
 const SNAP = 15; // perc
@@ -189,7 +190,7 @@ export function mount(root, params) {
   // ---------------- Események ----------------
   const goWeek = (d) => {
     weekStart = startOfWeek(d);
-    history.replaceState(null, '', `#/het/${dateKey(weekStart)}`);
+    go(`het/${dateKey(weekStart)}`, { replace: true });
     render();
   };
 

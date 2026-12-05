@@ -6,6 +6,7 @@ import { openSheet, icon, confirmDialog, toast } from '../ui.js';
 import { mountInkPad } from '../ink.js';
 import { pickPlan } from './pickers.js';
 import { autoGrow } from './plan-editor.js';
+import { go } from '../router.js';
 
 const QUICK = [45, 50, 55, 60, 90];
 
@@ -184,7 +185,7 @@ export function openSessionEditor(opts) {
       if (save() !== false) {
         const id = d.planId;
         sheet.close('ok');
-        location.hash = `#/vazlatok/${encodeURIComponent(id)}`;
+        go(`vazlatok/${encodeURIComponent(id)}`);
       }
       return;
     }

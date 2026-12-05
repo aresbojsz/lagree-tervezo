@@ -5,6 +5,7 @@ import { icon, actionMenu, confirmDialog, toast } from '../ui.js';
 import { catColor, getExercise } from '../exercises.js';
 import { mountPlanEditor } from './plan-editor.js';
 import { printPlan } from '../print.js';
+import { go } from '../router.js';
 
 const view = { q: '', favOnly: false, sort: 'updated' };
 const SORTS = [
@@ -118,7 +119,7 @@ export function mount(root, params) {
       ],
     });
     if (choice === 'fav') { plan.isFavorite = !plan.isFavorite; commit(); editor?.refreshHeader?.(); }
-    if (choice === 'dup') { const c = duplicatePlan(plan); toast('Másolat elkészült'); location.hash = `#/vazlatok/${encodeURIComponent(c.id)}`; }
+    if (choice === 'dup') { const c = duplicatePlan(plan); toast('Másolat elkészült'); go(`vazlatok/${encodeURIComponent(c.id)}`); }
     if (choice === 'print') printPlan(plan);
     if (choice === 'del') {
       const used = sessionsForPlan(plan.id).length;
@@ -131,7 +132,7 @@ export function mount(root, params) {
       if (ok) {
         deletePlan(plan);
         toast('Vázlat törölve');
-        if (selectedId === plan.id) location.hash = '#/vazlatok';
+        if (selectedId === plan.id) go('vazlatok');
       }
     }
   };
@@ -141,7 +142,7 @@ export function mount(root, params) {
   root.addEventListener('click', (e) => {
     if (e.target.closest('[data-new]')) {
       const p = createPlan('');
-      location.hash = `#/vazlatok/${encodeURIComponent(p.id)}`;
+      go(`vazlatok/${encodeURIComponent(p.id)}`);
       setTimeout(() => detailEl.querySelector('.plan-name')?.focus(), 80);
       return;
     }

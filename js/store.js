@@ -1,5 +1,6 @@
 // Helyi adattárolás (IndexedDB, tartalékként localStorage) – minden adat az eszközön marad.
 import { uid, debounce, parseLocal } from './util.js';
+import { claudeUse, HAS_CLAUDE } from './env.js';
 
 const DB_NAME = 'lagree-tervezo';
 const STORE = 'kv';
@@ -90,6 +91,14 @@ const normalizeSession = (x) => ({
 });
 
 export async function load() {
+  const raw = await loadLocal();
+  Object.assign(state, normalize(raw));
+  if (HAS_CLAUDE) await connectCloud(raw);
+  // Tartós tárolás kérése (kevésbé törli a böngésző).
+  try { await navigator.storage?.persist?.(); } catch { /* nem baj */ }
+}
+
+async function loadLocal() {
   let raw = null;
   try {
     raw = await idbGet();
@@ -100,9 +109,7 @@ export async function load() {
       raw = JSON.parse(localStorage.getItem(LS_KEY) || 'null');
     } catch { raw = null; }
   }
-  Object.assign(state, normalize(raw));
-  // Tartós tárolás kérése (kevésbé törli a böngésző).
-  try { await navigator.storage?.persist?.(); } catch { /* nem baj */ }
+  return raw;
 }
 
 const listeners = new Set();
@@ -118,7 +125,8 @@ const writeNow = async () => {
   } catch (e) {
     saveError = e;
     console.error('Mentési hiba', e);
-    window.dispatchEvent(new CustomEvent('lagree-save-error', { detail: e }));
+    // Felhős módban a helyi másolat csak gyorsítótár, a hibája nem riasztó.
+    if (!cloud) window.dispatchEvent(new CustomEvent('lagree-save-error', { detail: e }));
   }
 };
 const debouncedWrite = debounce(writeNow, 300);
@@ -126,15 +134,166 @@ const debouncedWrite = debounce(writeNow, 300);
 /** Változás jelzése: mentés (késleltetve) és a figyelők értesítése. */
 export function commit({ silent = false } = {}) {
   debouncedWrite();
+  if (cloud) { localDirty = true; debouncedCloud(); }
   if (!silent) listeners.forEach((fn) => fn());
 }
-export const flush = () => debouncedWrite.flush();
+export const flush = () => { debouncedWrite.flush(); if (cloud) debouncedCloud.flush(); };
 export const lastSaveError = () => saveError;
 
-window.addEventListener('pagehide', () => debouncedWrite.flush());
+window.addEventListener('pagehide', () => flush());
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'hidden') debouncedWrite.flush();
+  if (document.visibilityState === 'hidden') flush();
 });
+
+// ---------------- Felhős mentés (ha Claude-ban nyílik meg az app) ----------------
+// Minden vázlat, edzés és a beállítások külön dokumentum a felhasználó saját, privát
+// tárolójában, így iPadről és Macről is ugyanazok az adatok látszanak.
+
+let cloud = null; // { col }
+let localDirty = false;
+let cloudQueue = Promise.resolve();
+const synced = new Map(); // dokumentumkulcs -> utoljára szinkronizált JSON
+export const sync = { mode: 'local', state: 'ok', message: '' };
+
+const setSync = (st, message = '') => {
+  sync.state = st;
+  sync.message = message;
+  window.dispatchEvent(new CustomEvent('lagree-sync', { detail: { ...sync } }));
+};
+
+const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej({ code: 'timeout' }), ms))]);
+
+function docsFromState() {
+  const m = new Map();
+  m.set('settings', JSON.stringify({ kind: 'settings', settings: state.settings }));
+  for (const p of state.plans) m.set(`p_${p.id}`, JSON.stringify({ kind: 'plan', plan: p }));
+  for (const s of state.sessions) m.set(`s_${s.id}`, JSON.stringify({ kind: 'session', session: s }));
+  return m;
+}
+
+function applyDoc(key, body) {
+  if (!body) {
+    if (key.startsWith('p_')) state.plans = state.plans.filter((p) => `p_${p.id}` !== key);
+    if (key.startsWith('s_')) state.sessions = state.sessions.filter((s) => `s_${s.id}` !== key);
+    return;
+  }
+  if (body.kind === 'settings' && body.settings) Object.assign(state.settings, body.settings);
+  if (body.kind === 'plan' && body.plan) {
+    const np = normalizePlan(body.plan);
+    const cur = state.plans.find((p) => p.id === np.id);
+    if (cur) Object.assign(cur, np); else state.plans.push(np);
+  }
+  if (body.kind === 'session' && body.session?.start) {
+    const ns = normalizeSession(body.session);
+    const cur = state.sessions.find((s) => s.id === ns.id);
+    if (cur) Object.assign(cur, ns); else state.sessions.push(ns);
+  }
+}
+
+async function connectCloud(localRaw) {
+  sync.mode = 'connecting';
+  const [db, user] = await Promise.all([claudeUse('db'), claudeUse('user')]);
+  const id = user ? await user.id().catch(() => null) : null;
+  if (!db || !id) {
+    sync.mode = 'local';
+    setSync('offline', 'Nincs felhős mentés – az adatok csak ezen az eszközön vannak.');
+    return;
+  }
+  let col;
+  let needsUpload = false;
+  try {
+    col = db.collection(`data/users/${id}`);
+    const snap = await withTimeout(col.get(), 12000);
+    if (snap.empty) {
+      // Első indítás: ha van helyi adat, az kerül fel a felhőbe.
+      needsUpload = state.plans.length > 0 || state.sessions.length > 0;
+    } else {
+      state.plans = [];
+      state.sessions = [];
+      for (const d of snap.docs) {
+        const body = d.data();
+        applyDoc(d.id, body);
+        synced.set(d.id, JSON.stringify(body));
+      }
+    }
+  } catch (e) {
+    console.warn('Felhős betöltés sikertelen', e);
+    sync.mode = 'local';
+    setSync('offline', 'A felhős mentés most nem érhető el – az adatok csak ezen az eszközön mentődnek.');
+    return;
+  }
+  cloud = { col };
+  sync.mode = 'cloud';
+  setSync('ok');
+  if (needsUpload) { localDirty = true; debouncedCloud(); }
+
+  // Más eszközön (pl. Macen) végzett módosítások élőben.
+  col.onSnapshot((snap) => {
+    if (localDirty) return; // a helyi, még nem mentett változás az erősebb
+    let changed = false;
+    for (const ch of snap.docChanges()) {
+      if (ch.doc.metadata.hasPendingWrites) continue;
+      const key = ch.doc.id;
+      if (ch.type === 'removed') {
+        if (!synced.has(key)) continue;
+        synced.delete(key);
+        applyDoc(key, null);
+        changed = true;
+        continue;
+      }
+      const body = ch.doc.data();
+      const json = JSON.stringify(body);
+      if (synced.get(key) === json) continue;
+      synced.set(key, json);
+      applyDoc(key, body);
+      changed = true;
+    }
+    if (changed) {
+      debouncedWrite();
+      listeners.forEach((fn) => fn());
+    }
+  }, (e) => {
+    console.warn('Szinkron leállt', e);
+    setSync('error', 'Az élő szinkron leállt – töltsd újra az oldalt.');
+  });
+}
+
+async function cloudFlushOnce() {
+  if (!cloud) return;
+  localDirty = false;
+  const docs = docsFromState();
+  const work = [];
+  for (const [key, json] of docs) if (synced.get(key) !== json) work.push([key, json]);
+  for (const key of synced.keys()) if (!docs.has(key)) work.push([key, null]);
+  if (!work.length) return;
+  setSync('saving');
+  let failed = null;
+  for (const [key, json] of work) {
+    try {
+      const ref = cloud.col.doc(key);
+      if (json === null) await ref.delete(); else await ref.set(JSON.parse(json));
+      if (json === null) synced.delete(key); else synced.set(key, json);
+    } catch (e) {
+      failed = e;
+      console.warn('Felhős mentési hiba', key, e);
+      if (e?.code === 'invalid_argument' || e?.code === 'quota_exceeded') {
+        const message = key.startsWith('p_')
+          ? 'Egy óravázlat (valószínűleg a kézírásos jegyzete) túl nagy a mentéshez.'
+          : 'Elfogyott a felhős tárhely.';
+        window.dispatchEvent(new CustomEvent('lagree-save-error', { detail: { message } }));
+      }
+    }
+  }
+  if (failed) {
+    setSync('error', 'Nem minden változás került fel a felhőbe – újrapróbálom.');
+    if (['unavailable', 'resource_exhausted', 'timeout'].includes(failed.code)) setTimeout(() => debouncedCloud(), 5000);
+  } else setSync('ok');
+}
+
+const debouncedCloud = debounce(() => {
+  cloudQueue = cloudQueue.then(cloudFlushOnce, cloudFlushOnce);
+}, 700);
+
 
 // ---------------- Óravázlatok ----------------
 

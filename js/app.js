@@ -3,6 +3,8 @@ import { load, subscribe } from './store.js';
 import { loadExercises } from './exercises.js';
 import { icon, toast } from './ui.js';
 import { esc } from './util.js';
+import { currentPath, go, onRoute } from './router.js';
+import { IN_FRAME } from './env.js';
 import * as week from './views/week.js';
 import * as plans from './views/plans.js';
 import * as library from './views/library.js';
@@ -20,19 +22,12 @@ const tabbar = document.querySelector('.tabbar');
 let current = null; // { tab, ctrl }
 
 const parseRoute = () => {
-  const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
+  const parts = currentPath().split('/').filter(Boolean).map(decodeURIComponent);
   const tab = TABS.find((t) => t.id === parts[0]) || TABS[0];
   return { tab, params: parts.slice(1) };
 };
 
-export const navigate = (path, { replace = false } = {}) => {
-  const hash = `#/${path}`;
-  if (location.hash === hash) return route();
-  if (replace) history.replaceState(null, '', hash);
-  else location.hash = hash;
-  if (replace) route();
-};
-window.lagreeNavigate = navigate;
+export const navigate = go;
 
 function renderTabbar(active) {
   tabbar.innerHTML = TABS.map(
@@ -61,12 +56,14 @@ function route() {
 async function start() {
   await Promise.all([load(), loadExercises()]);
   subscribe(() => current?.ctrl?.update?.());
-  window.addEventListener('hashchange', route);
-  window.addEventListener('lagree-save-error', () => toast('Nem sikerült menteni! Ellenőrizd a tárhelyet, és készíts biztonsági mentést.', 5000));
-  if (!location.hash) history.replaceState(null, '', '#/het');
-  route();
+  onRoute(route);
+  window.addEventListener('lagree-save-error', (e) => toast(e.detail?.message || 'Nem sikerült menteni! Ellenőrizd a tárhelyet, és készíts biztonsági mentést.', 5000));
+  window.addEventListener('lagree-sync', (e) => { if (e.detail.state === 'error') toast(e.detail.message, 4000); });
+  if (!currentPath()) go('het', { replace: true });
+  else route();
+  if (IN_FRAME) document.body.classList.add('in-frame');
 
-  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  if (!IN_FRAME && 'serviceWorker' in navigator && location.protocol !== 'file:') {
     navigator.serviceWorker.register('sw.js').catch((e) => console.warn('Service worker hiba', e));
   }
 }

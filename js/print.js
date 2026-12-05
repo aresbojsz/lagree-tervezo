@@ -3,8 +3,33 @@ import { esc, fmtDuration, fmtClock, addDays, parseLocal, sameDay, fmtTimeRange,
 import { getPlan, planTotalSec, planDisplayName, sessionsBetween } from './store.js';
 import { getExercise, getCategory } from './exercises.js';
 import { inkToDataURL } from './ink.js';
+import { IN_FRAME, claudeUse } from './env.js';
+import { toast } from './ui.js';
+
+const PRINT_CSS = `body{font:11pt -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#000;margin:14mm;}
+h1{font-size:18pt;margin:0 0 4pt}h2{font-size:13pt;margin:14pt 0 6pt}h3{font-size:11.5pt;margin:8pt 0 4pt}
+.p-meta{color:#555;margin:2pt 0 8pt}.p-table{width:100%;border-collapse:collapse}
+.p-table th,.p-table td{border-bottom:1px solid #ccc;padding:4pt 5pt;text-align:left;vertical-align:top}
+.p-table th{font-size:9pt;color:#555}.p-notes{white-space:pre-wrap}.p-ink{max-width:100%;border:1px solid #ddd}
+.p-day{break-inside:avoid-page}.p-sess{break-inside:avoid;margin-bottom:8pt}
+.p-btn{position:fixed;top:10px;right:10px;font-size:14pt;padding:8px 16px}@media print{.p-btn{display:none}}`;
+
+/** Beágyazott keretben (Claude) a nyomtatás nem engedélyezett: letölthető, nyomtatható HTML-t adunk. */
+async function downloadPrintable(html, title) {
+  const dl = await claudeUse('downloads', 4000);
+  if (!dl) { toast('A nyomtatás itt nem érhető el.'); return; }
+  const doc = `<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><style>${PRINT_CSS}</style></head><body><button class="p-btn" onclick="window.print()">Nyomtatás</button>${html}</body></html>`;
+  const safe = title.replace(/[^\p{L}\p{N} ._-]+/gu, '').trim().slice(0, 80) || 'lagree';
+  try {
+    await dl.save({ filename: `${safe}.html`, data: doc });
+    toast('Letöltve – nyisd meg, és onnan nyomtathatod');
+  } catch (e) {
+    if (e?.code !== 'declined') toast('A letöltés nem sikerült.');
+  }
+}
 
 function doPrint(html, title) {
+  if (IN_FRAME) { downloadPrintable(html, title); return; }
   const root = document.getElementById('print-root');
   root.innerHTML = html;
   const old = document.title;

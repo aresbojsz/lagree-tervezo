@@ -1,6 +1,7 @@
 // Beállítások: biztonsági mentés, visszaállítás, telepítés, kézírás, tárhely, névjegy.
 import { esc, dateKey, fmtRelative } from '../util.js';
-import { state, commit, flush, exportData, importData, resetAll } from '../store.js';
+import { state, commit, flush, exportData, importData, resetAll, sync } from '../store.js';
+import { IN_FRAME, claudeUse } from '../env.js';
 import { lib } from '../exercises.js';
 import { icon, toast, confirmDialog, actionMenu } from '../ui.js';
 
@@ -21,9 +22,15 @@ export function mount(root) {
         <div class="settings-inner">
           <h1>Beállítások</h1>
 
+          ${sync.mode === 'cloud' ? `<section class="card">
+            <h2>${icon('check', 20)} Mentés a Claude-fiókodba</h2>
+            <p class="ok">✓ Minden változás automatikusan mentődik a Claude-fiókodba.</p>
+            <p>Ugyanezt a linket iPaden, iPhone-on és Macen megnyitva mindenhol ugyanazok a vázlatok és edzések látszanak. Az adataidat csak te látod.</p>
+          </section>` : ''}
+          ${IN_FRAME && sync.mode !== 'cloud' ? `<section class="card"><h2>${icon('info', 20)} Mentés</h2><p class="warn-box">${esc(sync.message || 'Az adatok most csak ezen az eszközön mentődnek.')}</p></section>` : ''}
           <section class="card">
             <h2>${icon('download', 20)} Biztonsági mentés</h2>
-            <p>Minden adat (óravázlatok, edzések, jegyzetek) csak ezen az eszközön, ebben a böngészőben tárolódik. Időnként ments fájlba, és így át is viheted egy másik eszközre (pl. iPadről Macre).</p>
+            <p>${sync.mode === 'cloud' ? 'Ha szeretnél egy saját példányt is, ments fájlba. Ezzel az adatokat a különálló webapp-verzióba is átviheted.' : 'Minden adat (óravázlatok, edzések, jegyzetek) csak ezen az eszközön, ebben a böngészőben tárolódik. Időnként ments fájlba, és így át is viheted egy másik eszközre (pl. iPadről Macre).'}</p>
             <p class="muted small">Utolsó mentés: ${s.lastBackupAt ? fmtRelative(s.lastBackupAt) : 'még nem volt'} · ${state.plans.length} vázlat, ${state.sessions.length} edzés</p>
             <div class="btn-row">
               <button type="button" class="btn btn-primary" data-export>${icon('download', 18)} Mentés fájlba</button>
@@ -32,7 +39,13 @@ export function mount(root) {
             </div>
           </section>
 
-          <section class="card">
+          ${IN_FRAME ? `<section class="card">
+            <h2>${icon('share', 20)} Gyors elérés iPaden</h2>
+            <ul class="steps">
+              <li>Nyisd meg ezt a linket <b>Safariban</b> (bejelentkezve a Claude-fiókodba), majd Megosztás ${icon('share', 16)} → <i>Főképernyőhöz adás</i>. Így ikonról indul.</li>
+              <li>Ugyanez a link Macen, böngészőben is működik, ugyanazokkal az adatokkal.</li>
+            </ul>
+          </section>` : `<section class="card">
             <h2>${icon('share', 20)} Telepítés appként</h2>
             ${standalone ? '<p class="ok">✓ Appként fut (a kezdőképernyőről indítva).</p>' : ''}
             <ul class="steps">
@@ -40,7 +53,7 @@ export function mount(root) {
               <li><b>Mac (Safari):</b> Fájl menü → <i>Hozzáadás a Dockhoz</i>. <b>Chrome / Edge:</b> a címsor jobb oldalán a telepítés ikon.</li>
             </ul>
             ${isIOS && !standalone ? '<p class="warn-box">iPaden és iPhone-on érdemes a kezdőképernyőre tenni: így a Safari nem törli az adatokat, ha pár hétig nem nyitod meg.</p>' : ''}
-          </section>
+          </section>`}
 
           <section class="card">
             <h2>${icon('pencil', 20)} Apple Pencil és kézírás</h2>
@@ -62,7 +75,7 @@ export function mount(root) {
             <p class="muted small">Az edzéseket nyomva tartva (egérrel egyszerűen húzva) áthelyezheted, az alsó szélüket húzva a hosszukat állíthatod.</p>
           </section>
 
-          <section class="card">
+          <section class="card" ${IN_FRAME ? 'hidden' : ''}>
             <h2>${icon('info', 20)} Tárhely</h2>
             <p>${persisted ? '✓ Tartós tárolás engedélyezve.' : 'A böngésző nem garantálja a tartós tárolást – készíts rendszeresen mentést.'}
               ${est ? `<br><span class="muted small">Használt: ${(est.usage / 1024 / 1024).toFixed(1)} MB</span>` : ''}</p>
@@ -85,7 +98,18 @@ export function mount(root) {
     const name = `lagree-tervezo-mentes-${dateKey(new Date())}.json`;
     const file = new File([json], name, { type: 'application/json' });
     let done = false;
-    if (isIOS && navigator.canShare?.({ files: [file] })) {
+    if (IN_FRAME) {
+      const dl = await claudeUse('downloads', 4000);
+      if (!dl) { toast('A letöltés itt nem érhető el.'); return; }
+      try {
+        await dl.save({ filename: name, data: json });
+        done = true;
+      } catch (e) {
+        if (e?.code !== 'declined') toast('A mentés nem sikerült.');
+        return;
+      }
+    }
+    if (!done && isIOS && navigator.canShare?.({ files: [file] })) {
       try {
         await navigator.share({ files: [file], title: name });
         done = true;
@@ -146,6 +170,8 @@ export function mount(root) {
     }
   });
 
+  const onSync = () => render();
+  window.addEventListener('lagree-sync', onSync);
   render();
-  return { update: render };
+  return { update: render, destroy() { window.removeEventListener('lagree-sync', onSync); } };
 }
