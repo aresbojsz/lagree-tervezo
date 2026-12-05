@@ -1,0 +1,4339 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Lagree (Megaformer) gyakorlatadatbázis",
+    "language": "hu",
+    "exerciseCount": 205,
+    "springLegend": {
+      "sárga": "könnyű rugó (Megaformer M3/Mega Pro: yellow/white)",
+      "piros": "nehéz rugó (red)",
+      "szürke": "Micro/Mini gépen könnyű rugó"
+    },
+    "positionLegend": [
+      "Elöl – elülső platform",
+      "Középen – kocsin",
+      "Hátul – hátsó platform",
+      "Gépen kívül – padló / gép mögött",
+      "Oldalt – a géppel szemben oldalra fordulva"
+    ],
+    "naming": {
+      "Reverse": "fordított irány – háttal a gép elejének / a kezek-lábak helyet cserélnek",
+      "Giant": "óriás – a hátsó platformról, hosszabb emelőkarral",
+      "Mega": "mega – a leghosszabb karú / kábeles változat",
+      "Flying": "repülő – a támasztó térd felemelve",
+      "Twisted": "csavart – csípő oldalra fordítva, ferde hasizom",
+      "Upright": "egyenes törzsű változat"
+    },
+    "sources": [
+      "https://www.lagreeacademy.com/trademarks",
+      "https://www.brainscape.com/packs/22475181 (Lagree West oktatói kártyák)",
+      "https://pilatescollectiveclub.com/blog/lagree-exercises",
+      "https://bstlagree.com/blog/lagree-moves/"
+    ]
+  },
+  "categories": [
+    {
+      "id": "core",
+      "name": "Has (középső törzs)",
+      "description": "Plank-, talicska-, medve-, harcsa- és crunch-család: a törzs mély és felületes hasizmai, stabilizáció.",
+      "sortOrder": 1,
+      "symbol": "figure.core.training"
+    },
+    {
+      "id": "obliques",
+      "name": "Ferde hasizom / oldalsó törzs",
+      "description": "Csavart (twisted) változatok, sellő, rántotta, kígyó, francia csavar: rotáció és oldalsó törzs.",
+      "sortOrder": 2,
+      "symbol": "arrow.triangle.2.circlepath"
+    },
+    {
+      "id": "lunges",
+      "name": "Kitörések",
+      "description": "Az összes Lagree kitörés: elevator, escalator, express, super, runner's, spider stb. Combfeszítő és far.",
+      "sortOrder": 3,
+      "symbol": "figure.step.training"
+    },
+    {
+      "id": "glutes",
+      "name": "Far & combhajlító",
+      "description": "Rúgások (spider, donkey, bungee), combhajlító-hajlítások, oldalfekvő lábtolások, kagyló.",
+      "sortOrder": 4,
+      "symbol": "figure.strengthtraining.functional"
+    },
+    {
+      "id": "thighs",
+      "name": "Comb & guggolás",
+      "description": "Belső és külső comb, korcsolyázó, guggolások, egylábas guggolás, felhúzás.",
+      "sortOrder": 5,
+      "symbol": "figure.cross.training"
+    },
+    {
+      "id": "arms",
+      "name": "Kar (bicepsz, tricepsz)",
+      "description": "Bicepsz- és tricepszgyakorlatok kábelekkel, fogantyúkkal és saját testsúllyal.",
+      "sortOrder": 6,
+      "symbol": "dumbbell"
+    },
+    {
+      "id": "back-chest-shoulders",
+      "name": "Hát, mell, váll",
+      "description": "Evezések, lehúzások, sexy back, mellnyitás, mellnyomás, vállnyomás, serve the platter.",
+      "sortOrder": 7,
+      "symbol": "figure.rower"
+    },
+    {
+      "id": "stretch",
+      "name": "Nyújtás",
+      "description": "Óra végi / átvezető nyújtások a gépen.",
+      "sortOrder": 8,
+      "symbol": "figure.flexibility"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "wheelbarrow",
+      "name": "Wheelbarrow",
+      "nameHu": "Talicska",
+      "category": "core",
+      "subcategory": "Talicska család (térdelő plank)",
+      "description": "Térdelő plankban a kocsit hátratolod, majd a hasizommal kontrolláltan visszahúzod. A csípő végig egy vonalban a vállal.",
+      "setup": "Kéz az elülső platform fogantyúin, térd a kocsin az első piros vonalon (3-as jel).",
+      "springs": "1 sárga (könnyű)",
+      "muscles": [
+        "haránt hasizom",
+        "egyenes hasizom",
+        "váll"
+      ],
+      "difficulty": "alap",
+      "variations": [
+        "Twisted Wheelbarrow",
+        "Wheelbarrow Push-Up",
+        "Wheelbarrow to Bear"
+      ],
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "reverse-wheelbarrow",
+      "name": "Reverse Wheelbarrow",
+      "nameHu": "Fordított talicska",
+      "category": "core",
+      "subcategory": "Talicska család (térdelő plank)",
+      "description": "A kezekkel tolod el és húzod vissza a kocsit térdelő plankban; több váll- és felsőhas-munka.",
+      "setup": "Háttal a géptörzsnek: térd az elülső platformon, kéz a kocsi oldalán az első piros vonalnál (2-es és 4-es jel).",
+      "springs": "1 sárga (könnyű)",
+      "muscles": [
+        "haránt hasizom",
+        "egyenes hasizom",
+        "váll",
+        "tricepsz"
+      ],
+      "difficulty": "közép",
+      "variations": [
+        "Reverse Twisted Wheelbarrow"
+      ],
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "giant-wheelbarrow",
+      "name": "Giant Wheelbarrow",
+      "nameHu": "Óriás talicska",
+      "category": "core",
+      "subcategory": "Talicska család (térdelő plank)",
+      "description": "A hátsó platformról végzett talicska; hosszabb kar, nagyobb törzsterhelés.",
+      "setup": "Térd a hátsó platformon előre nézve, kéz a kocsi hátsó piros vonalán (8-as és 10-es jel).",
+      "springs": "1 sárga (könnyű)",
+      "muscles": [
+        "haránt hasizom",
+        "egyenes hasizom",
+        "váll"
+      ],
+      "difficulty": "közép",
+      "variations": [
+        "Giant Twisted Wheelbarrow"
+      ],
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "giant-reverse-wheelbarrow",
+      "name": "Giant Reverse Wheelbarrow",
+      "nameHu": "Óriás fordított talicska",
+      "category": "core",
+      "subcategory": "Talicska család (térdelő plank)",
+      "description": "A térdekkel húzod a kocsit a kezek felé, majd kontrolláltan vissza.",
+      "setup": "Kéz a hátsó platform fogantyúin, térd a kocsi hátsó szemeiben / S-pánt alatt.",
+      "springs": "1 sárga (könnyű)",
+      "muscles": [
+        "haránt hasizom",
+        "egyenes hasizom",
+        "váll",
+        "csípőhajlító"
+      ],
+      "difficulty": "közép",
+      "variations": [
+        "Giant Reverse Twisted Wheelbarrow"
+      ],
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "saw",
+      "name": "Saw",
+      "nameHu": "Fűrész",
+      "category": "core",
+      "subcategory": "Fűrész család (alkaron)",
+      "aliases": [
+        "Kneeling Saw"
+      ],
+      "description": "Alkar-plankban apró, kontrollált előre-hátra fűrészelő mozgás a vállból, stabil törzzsel.",
+      "setup": "Alkar az elülső platformon, térd a kocsin az első piros vonalon.",
+      "springs": "1 sárga (könnyű)",
+      "muscles": [
+        "haránt hasizom",
+        "egyenes hasizom",
+        "váll"
+      ],
+      "difficulty": "alap",
+      "variations": [
+        "Kneeling Saw & Crunch",
+        "Twisted Saw"
+      ],
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "reverse-saw",
+      "name": "Reverse Saw",
+      "nameHu": "Fordított fűrész",
+      "category": "core",
+      "subcategory": "Fűrész család (alkaron)",
+      "description": "Alkarral tolod és húzod a kocsit, a has tartja a semleges gerincet.",
+      "setup": "Térd az elülső platformon hátrafelé nézve, alkar a kocsin a 2-3-4 vonalon.",
+      "springs": "1 sárga (könnyű)",
+      "muscles": [
+        "haránt hasizom",
+        "egyenes hasizom",
+        "váll"
+      ],
+      "difficulty": "közép",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "giant-saw",
+      "name": "Giant Saw",
+      "nameHu": "Óriás fűrész",
+      "category": "core",
+      "subcategory": "Fűrész család (alkaron)",
+      "description": "Fűrész a hátsó platformról, hosszabb emelőkarral.",
+      "setup": "Térd a hátsó platformon előre nézve, alkar a kocsi 8-9-10 vonalán.",
+      "springs": "1 sárga (könnyű)",
+      "muscles": [
+        "haránt hasizom",
+        "egyenes hasizom",
+        "váll"
+      ],
+      "difficulty": "közép",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "giant-reverse-saw",
+      "name": "Giant Reverse Saw",
+      "nameHu": "Óriás fordított fűrész",
+      "category": "core",
+      "subcategory": "Fűrész család (alkaron)",
+      "description": "Vállal és széles hátizommal tolod el, majd húzod vissza a kocsit, semleges gerinccel.",
+      "setup": "Térd a kocsin hátrafelé nézve, alkar a hátsó platformon.",
+      "springs": "1 sárga (könnyű)",
+      "muscles": [
+        "haránt hasizom",
+        "egyenes hasizom",
+        "váll",
+        "széles hátizom"
+      ],
+      "difficulty": "közép",
+      "variations": [
+        "Giant Reverse Twisted Saw",
+        "Teljes plankban lábujjon"
+      ],
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "kneeling-crunch",
+      "name": "Kneeling Crunch",
+      "nameHu": "Térdelő crunch",
+      "category": "core",
+      "subcategory": "Fűrész család (alkaron)",
+      "description": "Térdeket a mellkas felé húzod gömbölyített háttal (crunch), majd lassan vissza.",
+      "setup": "Alkar az elülső platformon, térd a kocsin.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "egyenes hasizom",
+        "haránt hasizom",
+        "csípőhajlító"
+      ],
+      "difficulty": "alap",
+      "variations": [
+        "Kneeling Saw & Crunch"
+      ],
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "reverse-kneeling-crunch",
+      "name": "Reverse Kneeling Crunch",
+      "nameHu": "Fordított térdelő crunch",
+      "category": "core",
+      "subcategory": "Fűrész család (alkaron)",
+      "description": "Az alkarokat húzod a térdek felé, gömbölyített törzzsel.",
+      "setup": "Térd az elülső platformon, alkar a kocsin.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "egyenes hasizom",
+        "haránt hasizom",
+        "váll"
+      ],
+      "difficulty": "közép",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "giant-kneeling-crunch",
+      "name": "Giant Kneeling Crunch",
+      "nameHu": "Óriás térdelő crunch",
+      "category": "core",
+      "subcategory": "Fűrész család (alkaron)",
+      "description": "Alkarral húzod a kocsit a térdek felé, hasból gömbölyítve.",
+      "setup": "Térd a hátsó platformon előre nézve, alkar a kocsi 8-9-10 vonalán.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "egyenes hasizom",
+        "haránt hasizom",
+        "váll"
+      ],
+      "difficulty": "közép",
+      "variations": [
+        "Giant Twisted Kneeling Crunch"
+      ],
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "giant-reverse-kneeling-crunch",
+      "name": "Giant Reverse Kneeling Crunch",
+      "nameHu": "Óriás fordított térdelő crunch",
+      "category": "core",
+      "subcategory": "Fűrész család (alkaron)",
+      "description": "Térdeket húzod a könyökök felé, majd kontrolláltan vissza.",
+      "setup": "Térd a kocsi zsebeiben, alkar a hátsó platformon.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "egyenes hasizom",
+        "haránt hasizom",
+        "csípőhajlító"
+      ],
+      "difficulty": "közép",
+      "variations": [
+        "Giant Reverse Twisted Kneeling Crunch"
+      ],
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "bear",
+      "name": "Bear",
+      "nameHu": "Medve",
+      "category": "core",
+      "subcategory": "Medve család (lábujjon, behajlított térd)",
+      "description": "Plankból behajlított térdű négykézláb helyzetbe húzod a kocsit, a csípő magassága nem változik.",
+      "setup": "Kéz az elülső platform fogantyúin/sínein, lábujj a kocsin az első piros vonalon.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "haránt hasizom",
+        "egyenes hasizom",
+        "váll",
+        "csípőhajlító"
+      ],
+      "difficulty": "közép",
+      "variations": [
+        "Dancing Bear",
+        "Bear to Plank",
+        "Bear Push-Up"
+      ],
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "reverse-bear",
+      "name": "Reverse Bear",
+      "nameHu": "Fordított medve",
+      "category": "core",
+      "subcategory": "Medve család (lábujjon, behajlított térd)",
+      "description": "Kezekkel húzod a kocsit a lábak felé, térd behajlítva lebeg.",
+      "setup": "Lábujj az elülső platformon hátrafelé nézve, kéz a kocsi oldalán (2-es, 4-es jel).",
+      "springs": "legalább 1 sárga (könnyű) (haladó: rugó nélkül)",
+      "muscles": [
+        "haránt hasizom",
+        "egyenes hasizom",
+        "váll",
+        "tricepsz"
+      ],
+      "difficulty": "haladó",
+      "variations": [
+        "Reverse Dancing Bear"
+      ],
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "giant-bear",
+      "name": "Giant Bear",
+      "nameHu": "Óriás medve",
+      "category": "core",
+      "subcategory": "Medve család (lábujjon, behajlított térd)",
+      "description": "Medve a hátsó platformról; a kezek mozgatják a kocsit.",
+      "setup": "Lábujj a hátsó platformon előre nézve, kéz a kocsi oldalán vagy zsebeiben.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "haránt hasizom",
+        "egyenes hasizom",
+        "váll"
+      ],
+      "difficulty": "haladó",
+      "variations": [
+        "Giant Dancing Bear"
+      ],
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "giant-reverse-bear",
+      "name": "Giant Reverse Bear",
+      "nameHu": "Óriás fordított medve",
+      "category": "core",
+      "subcategory": "Medve család (lábujjon, behajlított térd)",
+      "description": "Lábbal húzod a kocsit a kezek felé, behajlított térddel.",
+      "setup": "Kéz a hátsó platform fogantyúin, lábujj a kocsin vagy a kocsipánt alatt.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "haránt hasizom",
+        "egyenes hasizom",
+        "váll",
+        "csípőhajlító"
+      ],
+      "difficulty": "haladó",
+      "variations": [
+        "Giant Reverse Dancing Bear"
+      ],
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "plank-to-pike",
+      "name": "Plank to Pike",
+      "nameHu": "Plankból csukóállás",
+      "category": "core",
+      "subcategory": "Plank to Pike család",
+      "aliases": [
+        "Pike"
+      ],
+      "description": "Plankból a csípőt a plafon felé emeled (pike), egyenes lábakkal, majd lassan vissza plankba.",
+      "setup": "Alkar vagy kéz az elülső platformon, lábujj a kocsin az első piros vonalon.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "egyenes hasizom",
+        "haránt hasizom",
+        "váll",
+        "csípőhajlító"
+      ],
+      "difficulty": "közép",
+      "variations": [
+        "Twisted Plank to Pike",
+        "Plank to Pike Push-Up"
+      ],
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "reverse-plank-to-pike",
+      "name": "Reverse Plank to Pike",
+      "nameHu": "Fordított plankból csukóállás",
+      "category": "core",
+      "subcategory": "Plank to Pike család",
+      "description": "A kezekkel húzod a kocsit, miközben a csípőt felemeled; váll a csukló fölött.",
+      "setup": "Hátrafelé nézve, kéz a 2-4 vonalon a kocsin, lábujj az elülső platformon.",
+      "springs": "legalább 1 sárga (könnyű) (haladó: rugó nélkül)",
+      "muscles": [
+        "egyenes hasizom",
+        "haránt hasizom",
+        "váll",
+        "tricepsz",
+        "széles hátizom"
+      ],
+      "difficulty": "haladó",
+      "variations": [
+        "Isometric hold",
+        "Push-up"
+      ],
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "giant-plank-to-pike",
+      "name": "Giant Plank to Pike",
+      "nameHu": "Óriás plankból csukóállás",
+      "category": "core",
+      "subcategory": "Plank to Pike család",
+      "description": "Pike a hátsó platformról; a kezek tolják a kocsit.",
+      "setup": "Alkar/kéz a kocsin, lábujj a hátsó platformon.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "egyenes hasizom",
+        "haránt hasizom",
+        "váll"
+      ],
+      "difficulty": "haladó",
+      "variations": [
+        "Giant Twisted Plank to Pike"
+      ],
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "giant-reverse-plank-to-pike",
+      "name": "Giant Reverse Plank to Pike",
+      "nameHu": "Óriás fordított plankból csukóállás",
+      "category": "core",
+      "subcategory": "Plank to Pike család",
+      "description": "Lábbal húzod a kocsit a kezek felé, csípő a plafon felé.",
+      "setup": "Alkar/kéz a hátsó platformon, lábujj a kocsin vagy a kocsipánt alatt.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "egyenes hasizom",
+        "haránt hasizom",
+        "csípőhajlító"
+      ],
+      "difficulty": "haladó",
+      "variations": [
+        "Giant Reverse Twisted Plank to Pike"
+      ],
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "mega-plank-to-pike",
+      "name": "Mega Plank to Pike",
+      "nameHu": "Mega plankból csukóállás",
+      "category": "core",
+      "subcategory": "Plank to Pike család",
+      "description": "A leghosszabb emelőkarú pike; teljes törzsmunka.",
+      "setup": "Kéz a hátsó platform mögötti gránát-fogantyúkon, lábujj a hátsó kocsipánt alatt.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "egyenes hasizom",
+        "haránt hasizom",
+        "váll",
+        "csípőhajlító"
+      ],
+      "difficulty": "haladó",
+      "variations": [
+        "Mega Twisted Plank to Pike"
+      ],
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "catfish",
+      "name": "Catfish",
+      "nameHu": "Harcsa",
+      "category": "core",
+      "subcategory": "Harcsa & kanál család (fogantyún)",
+      "description": "Nyújtott karú plankban a kocsit hátratolod, majd hasból visszahúzod – teljes testes tartás.",
+      "setup": "Kéz az elülső fogantyúkon párhuzamos fogással, lábujj a kocsin az első piros vonalon.",
+      "springs": "legalább 1 sárga (könnyű), lassú tempó",
+      "muscles": [
+        "haránt hasizom",
+        "egyenes hasizom",
+        "váll",
+        "mellizom"
+      ],
+      "difficulty": "közép",
+      "variations": [
+        "Catfish with Push-Ups",
+        "Twisted Catfish",
+        "Mini Catfish"
+      ],
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "reverse-catfish",
+      "name": "Reverse Catfish",
+      "nameHu": "Fordított harcsa",
+      "category": "core",
+      "subcategory": "Harcsa & kanál család (fogantyún)",
+      "description": "Harcsa a gép hátsó végéről.",
+      "setup": "Kéz a hátsó fogantyúkon, lábujj a hátsó kocsipánt alatt.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "haránt hasizom",
+        "egyenes hasizom",
+        "váll"
+      ],
+      "difficulty": "haladó",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "catfish-push-ups",
+      "name": "Catfish with Push-Ups",
+      "nameHu": "Harcsa fekvőtámasszal",
+      "category": "core",
+      "subcategory": "Harcsa & kanál család (fogantyún)",
+      "description": "Harcsa közben a kitolt helyzetben fekvőtámaszt végzel.",
+      "setup": "Mint a Harcsánál.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "haránt hasizom",
+        "egyenes hasizom",
+        "mellizom",
+        "tricepsz",
+        "váll"
+      ],
+      "difficulty": "haladó",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "mini-catfish",
+      "name": "Mini Catfish",
+      "nameHu": "Mini harcsa",
+      "category": "core",
+      "subcategory": "Harcsa & kanál család (fogantyún)",
+      "description": "Kisebb mozgástartományú harcsa az íves fogantyún.",
+      "setup": "Kéz az íves elülső fogantyúkon, lábujj az első piros vonalon.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "haránt hasizom",
+        "egyenes hasizom",
+        "váll"
+      ],
+      "difficulty": "közép",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "mega-catfish",
+      "name": "Mega Catfish",
+      "nameHu": "Mega harcsa",
+      "category": "core",
+      "subcategory": "Harcsa & kanál család (fogantyún)",
+      "description": "Nehéz rugón végzett, hosszú harcsa; nagyon erős has- és vállmunka.",
+      "setup": "Kéz az elülső (magas vagy íves) fogantyúkon, láb a kocsi hátsó zsebeiben.",
+      "springs": "legalább 1 piros (nehéz)",
+      "muscles": [
+        "haránt hasizom",
+        "egyenes hasizom",
+        "váll",
+        "mellizom"
+      ],
+      "difficulty": "haladó",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "nehéz"
+    },
+    {
+      "id": "twisted-catfish",
+      "name": "Twisted Catfish",
+      "nameHu": "Csavart harcsa",
+      "category": "core",
+      "subcategory": "Harcsa & kanál család (fogantyún)",
+      "description": "Harcsa csavart csípővel, a ferde hasizmokat is terheli.",
+      "setup": "Mint a Harcsánál, a lábak egymás mögött, csípő oldalra fordítva.",
+      "springs": "1 sárga (könnyű)",
+      "muscles": [
+        "ferde hasizom",
+        "haránt hasizom",
+        "váll"
+      ],
+      "difficulty": "haladó",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "ice-breaker",
+      "name": "Ice Breaker",
+      "nameHu": "Jégtörő",
+      "category": "core",
+      "subcategory": "Harcsa & kanál család (fogantyún)",
+      "aliases": [
+        "Icebreaker"
+      ],
+      "description": "A Harcsa térdelő változata/könnyítése – térdről tolod és húzod a kocsit.",
+      "setup": "Kéz az íves elülső fogantyúkon, térd a kocsin az 5-6-7 vonalon, lábfej a szemekben.",
+      "springs": "legalább 1 piros (nehéz)",
+      "muscles": [
+        "haránt hasizom",
+        "egyenes hasizom",
+        "váll"
+      ],
+      "difficulty": "közép",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "nehéz"
+    },
+    {
+      "id": "spoon",
+      "name": "Spoon",
+      "nameHu": "Kanál",
+      "category": "core",
+      "subcategory": "Harcsa & kanál család (fogantyún)",
+      "description": "Fordított (hanyatt) támaszban, csípő felemelve, a lábakkal tolod-húzod a kocsit.",
+      "setup": "Kéz az elülső fogantyúkon, lábfej a kocsi elülső szélén.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "egyenes hasizom",
+        "haránt hasizom",
+        "tricepsz",
+        "combhajlító"
+      ],
+      "difficulty": "közép",
+      "variations": [
+        "Spoon/Triceps Dips Combination"
+      ],
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "spoon-triceps-dips",
+      "name": "Spoon / Triceps Dips Combination",
+      "nameHu": "Kanál + tricepsz tolódzkodás",
+      "category": "core",
+      "subcategory": "Harcsa & kanál család (fogantyún)",
+      "description": "Kanál mozdulat, váltakozva tricepsz-tolódzkodással.",
+      "setup": "Mint a Kanálnál.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "egyenes hasizom",
+        "tricepsz",
+        "váll"
+      ],
+      "difficulty": "haladó",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "giant-spoon",
+      "name": "Giant Spoon",
+      "nameHu": "Óriás kanál",
+      "category": "core",
+      "subcategory": "Harcsa & kanál család (fogantyún)",
+      "description": "Kanál a gép hátsó végéről.",
+      "setup": "Kéz a hátsó fogantyúkon, lábfej a hátsó kocsipánt alatt.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "egyenes hasizom",
+        "haránt hasizom",
+        "tricepsz"
+      ],
+      "difficulty": "haladó",
+      "variations": [
+        "Giant Spoon/Triceps Dips Combo"
+      ],
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "giant-spoon-triceps-dips",
+      "name": "Giant Spoon / Triceps Dips Combo",
+      "nameHu": "Óriás kanál + tricepsz tolódzkodás",
+      "category": "core",
+      "subcategory": "Harcsa & kanál család (fogantyún)",
+      "description": "Óriás kanál tricepsz-tolódzkodással kombinálva.",
+      "setup": "Mint az Óriás kanálnál.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "egyenes hasizom",
+        "tricepsz",
+        "váll"
+      ],
+      "difficulty": "haladó",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "cobra",
+      "name": "Cobra",
+      "nameHu": "Kobra",
+      "category": "core",
+      "subcategory": "Kobra család (hasra fordulva)",
+      "description": "Térdelő helyzetből a kocsit kitolva mellkasnyitó kobra-ívbe érkezel, majd vissza.",
+      "setup": "Tenyér az elülső platform szélén a fogantyúk mögött, térd az első piros vonalon.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "haránt hasizom",
+        "hátfeszítők",
+        "váll"
+      ],
+      "difficulty": "közép",
+      "variations": [
+        "Twisted Cobra"
+      ],
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "reverse-cobra",
+      "name": "Reverse Cobra",
+      "nameHu": "Fordított kobra",
+      "category": "core",
+      "subcategory": "Kobra család (hasra fordulva)",
+      "description": "Kobra fordított irányból, a kezek mozgatják a kocsit.",
+      "setup": "Hátrafelé nézve, térd az elülső platformon, kéz a kocsin.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "haránt hasizom",
+        "hátfeszítők",
+        "váll"
+      ],
+      "difficulty": "haladó",
+      "variations": [
+        "Reverse Twisted Cobra"
+      ],
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "giant-cobra",
+      "name": "Giant Cobra",
+      "nameHu": "Óriás kobra",
+      "category": "core",
+      "subcategory": "Kobra család (hasra fordulva)",
+      "description": "Kobra a hátsó platformról.",
+      "setup": "Tenyér a kocsi 8-9-10 vonalán, térd a hátsó platformon.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "haránt hasizom",
+        "hátfeszítők",
+        "váll"
+      ],
+      "difficulty": "haladó",
+      "variations": [
+        "Giant Twisted Cobra"
+      ],
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "super-crunch",
+      "name": "Super Crunch",
+      "nameHu": "Szuper crunch",
+      "category": "core",
+      "subcategory": "Crunch család (ülve, fekve)",
+      "description": "Hátradőlve, gömbölyített gerinccel a lábakkal kitolod és behúzod a kocsit.",
+      "setup": "Ülés a hátsó platformon előre nézve, lábfej a kocsipánt alatt.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "egyenes hasizom",
+        "csípőhajlító"
+      ],
+      "difficulty": "közép",
+      "variations": [
+        "Twisted Super Crunch"
+      ],
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "reverse-super-crunch",
+      "name": "Reverse Super Crunch",
+      "nameHu": "Fordított szuper crunch",
+      "category": "core",
+      "subcategory": "Crunch család (ülve, fekve)",
+      "description": "A kocsin ülve, a lábakkal tolod el és húzod vissza magad a platformtól.",
+      "setup": "Ülés a kocsi hátulján hátrafelé nézve, lábfej a hátsó platform pántja alatt.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "egyenes hasizom",
+        "csípőhajlító"
+      ],
+      "difficulty": "haladó",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "s-crunch",
+      "name": "S-Crunch",
+      "nameHu": "S-crunch",
+      "category": "core",
+      "subcategory": "Crunch család (ülve, fekve)",
+      "description": "Hátradőlés S-alakú, gömbölyített gerinccel, izometrikus és pulzáló hasmunka.",
+      "setup": "Ülés a kocsin, lábfej a kocsipánt alatt.",
+      "springs": "1 sárga – csak stabilizáláshoz, nem ellenállás",
+      "muscles": [
+        "egyenes hasizom",
+        "haránt hasizom"
+      ],
+      "difficulty": "közép",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "stabilizáló"
+    },
+    {
+      "id": "giant-crunch",
+      "name": "Giant Crunch",
+      "nameHu": "Óriás crunch",
+      "category": "core",
+      "subcategory": "Crunch család (ülve, fekve)",
+      "description": "Hátsó platformon végzett hátradőlő crunch, rugó nélkül.",
+      "setup": "Ülés a hátsó platformon előre nézve, lábfej az X-pánt alatt.",
+      "springs": "nincs rugó",
+      "muscles": [
+        "egyenes hasizom",
+        "csípőhajlító"
+      ],
+      "difficulty": "közép",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "nincs"
+    },
+    {
+      "id": "mega-crunch",
+      "name": "Mega Crunch",
+      "nameHu": "Mega crunch",
+      "category": "core",
+      "subcategory": "Crunch család (ülve, fekve)",
+      "description": "Kábelt tartva gömbölyített hátradőlés és visszaemelkedés.",
+      "setup": "Ülés a kocsin előre nézve a hosszú fekete kábelekkel, lábfej az elülső kocsipánt alatt.",
+      "springs": "legalább 2 sárga (könnyű)",
+      "muscles": [
+        "egyenes hasizom",
+        "váll"
+      ],
+      "difficulty": "közép",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "mega-leg-lift",
+      "name": "Mega Leg Lift",
+      "nameHu": "Mega lábemelés",
+      "category": "core",
+      "subcategory": "Crunch család (ülve, fekve)",
+      "description": "Hanyatt fekve a nyújtott lábakat leengeded és emeled, miközben a kábelek feszülnek.",
+      "setup": "Hanyatt a kocsin, hosszú fekete kábelek a kézben, kar és láb a plafon/elülső rész felé nyújtva.",
+      "springs": "legalább 3 sárga (könnyű)",
+      "muscles": [
+        "egyenes hasizom",
+        "csípőhajlító"
+      ],
+      "difficulty": "haladó",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "straight-arm-crunch",
+      "name": "Straight Arm Crunch",
+      "nameHu": "Nyújtott karú crunch",
+      "category": "core",
+      "subcategory": "Crunch család (ülve, fekve)",
+      "description": "Nyújtott karral, a kábelt lefelé nyomva felső hasból felgömbölyödsz.",
+      "setup": "Hanyatt a kocsin, hosszú fekete kábelek, kar felfelé, láb előre ferdén.",
+      "springs": "legalább 3 sárga (könnyű)",
+      "muscles": [
+        "egyenes hasizom",
+        "széles hátizom"
+      ],
+      "difficulty": "közép",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "leg-extensions",
+      "name": "Leg Extensions",
+      "nameHu": "Lábnyújtás (fekve)",
+      "category": "core",
+      "subcategory": "Crunch család (ülve, fekve)",
+      "description": "A lábakat kinyújtod és behajlítod a fogantyúk ellenében, a has rögzíti a medencét.",
+      "setup": "Hanyatt a kocsin, fekete fogantyúk a lábfejen, láb a hátsó rész felé.",
+      "springs": "legalább 2 sárga (könnyű)",
+      "muscles": [
+        "egyenes hasizom",
+        "csípőhajlító"
+      ],
+      "difficulty": "közép",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "knee-strap-crunch",
+      "name": "Knee Strap Crunch",
+      "nameHu": "Térdpántos crunch",
+      "category": "core",
+      "subcategory": "Crunch család (ülve, fekve)",
+      "description": "Térdeket a mellkas felé húzod a pántok ellenében, felső testtel crunch.",
+      "setup": "Hanyatt a kocsin, a lábak a térd fölött a lábpántokban.",
+      "springs": "legalább 1 piros (nehéz)",
+      "muscles": [
+        "egyenes hasizom",
+        "csípőhajlító"
+      ],
+      "difficulty": "közép",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "nehéz"
+    },
+    {
+      "id": "reverse-crunch",
+      "name": "Reverse Crunch",
+      "nameHu": "Fordított crunch",
+      "category": "core",
+      "subcategory": "Crunch család (ülve, fekve)",
+      "description": "Medencét és térdeket a mellkas felé gördíted, alsó hasból.",
+      "setup": "Hanyatt a kocsin vagy platformon, láb a pántokban/fogantyún.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "egyenes hasizom",
+        "csípőhajlító"
+      ],
+      "difficulty": "közép",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "bungee-roll-down",
+      "name": "Bungee Roll Down",
+      "nameHu": "Bungee legördülés",
+      "category": "core",
+      "subcategory": "Crunch család (ülve, fekve)",
+      "description": "Csigolyáról csigolyára legördülsz, majd felgördülsz a bungee segítségével.",
+      "setup": "Ülés a kocsin a 3-as jelnél előre nézve, láb az elülső platformon, kéz a bungee hurkokban.",
+      "springs": "1 sárga – csak stabilizáláshoz, nem ellenállás",
+      "muscles": [
+        "egyenes hasizom",
+        "hátfeszítők"
+      ],
+      "difficulty": "alap",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "stabilizáló"
+    },
+    {
+      "id": "teaser",
+      "name": "Teaser",
+      "nameHu": "Teaser",
+      "category": "core",
+      "subcategory": "Crunch család (ülve, fekve)",
+      "description": "V-ülésszerű helyzetben a lábakkal tolod-húzod a kocsit, mély hasmunka.",
+      "setup": "Kéz a magas fogantyúkon, láb a kocsin az első piros vonalon.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "egyenes hasizom",
+        "csípőhajlító"
+      ],
+      "difficulty": "haladó",
+      "variations": [
+        "Twisted Teaser"
+      ],
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "mini-teaser",
+      "name": "Mini Teaser",
+      "nameHu": "Mini teaser",
+      "category": "core",
+      "subcategory": "Crunch család (ülve, fekve)",
+      "description": "Kisebb mozgástartományú Teaser.",
+      "setup": "Kéz az íves elülső fogantyúkon, láb a kocsin a második piros vonalon.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "egyenes hasizom",
+        "csípőhajlító"
+      ],
+      "difficulty": "közép",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "burpee",
+      "name": "Burpee",
+      "nameHu": "Burpee",
+      "category": "core",
+      "subcategory": "Teljes test",
+      "description": "Platformról a kocsira érkező, kontrollált burpee – kardió és törzserő.",
+      "setup": "Állás az elülső platformon hátrafelé nézve.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "egyenes hasizom",
+        "combfeszítő",
+        "váll",
+        "mellizom"
+      ],
+      "difficulty": "haladó",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "superhuman",
+      "name": "Superhuman",
+      "nameHu": "Szuperember",
+      "category": "core",
+      "subcategory": "Teljes test",
+      "description": "Térdelő helyzetből előredőlve nyújtott törzzsel tartod a testet a fogantyún – teljes test és tricepsz.",
+      "setup": "Térdelés a kocsin előre nézve, lábfej a zsebekben és a hátsó pánt alatt.",
+      "springs": "legalább 1 piros (nehéz)",
+      "muscles": [
+        "haránt hasizom",
+        "tricepsz",
+        "váll",
+        "hátfeszítők"
+      ],
+      "difficulty": "haladó",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "nehéz"
+    },
+    {
+      "id": "superman",
+      "name": "Superman",
+      "nameHu": "Superman",
+      "category": "core",
+      "subcategory": "Teljes test",
+      "description": "Hason fekve kart és lábat emelsz, hátfeszítő- és farmunka.",
+      "setup": "Hason fekve a kocsin.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "hátfeszítők",
+        "farizom",
+        "felső hát"
+      ],
+      "difficulty": "alap",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "twisted-wheelbarrow",
+      "name": "Twisted Wheelbarrow",
+      "nameHu": "Csavart talicska",
+      "category": "obliques",
+      "subcategory": "Csavart talicska / plank",
+      "description": "Talicska oldalra döntött térdekkel – ferde hasizom.",
+      "setup": "Kéz az elülső fogantyúkon, térd a kocsin az első piros vonalon, csípő oldalra fordítva.",
+      "springs": "1 sárga (könnyű)",
+      "muscles": [
+        "ferde hasizom",
+        "haránt hasizom",
+        "váll"
+      ],
+      "difficulty": "közép",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "reverse-twisted-wheelbarrow",
+      "name": "Reverse Twisted Wheelbarrow",
+      "nameHu": "Fordított csavart talicska",
+      "category": "obliques",
+      "subcategory": "Csavart talicska / plank",
+      "description": "Fordított talicska csavart csípővel.",
+      "setup": "Kéz a kocsin a 2/4 vonalon, térd az elülső platformon.",
+      "springs": "1 sárga (könnyű)",
+      "muscles": [
+        "ferde hasizom",
+        "haránt hasizom",
+        "váll"
+      ],
+      "difficulty": "közép",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "giant-twisted-wheelbarrow",
+      "name": "Giant Twisted Wheelbarrow",
+      "nameHu": "Óriás csavart talicska",
+      "category": "obliques",
+      "subcategory": "Csavart talicska / plank",
+      "description": "Óriás talicska csavart csípővel.",
+      "setup": "Kéz a kocsi 8/9 vonalán, térd a hátsó platformon előre nézve.",
+      "springs": "1 sárga (könnyű)",
+      "muscles": [
+        "ferde hasizom",
+        "haránt hasizom",
+        "váll"
+      ],
+      "difficulty": "közép",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "giant-reverse-twisted-wheelbarrow",
+      "name": "Giant Reverse Twisted Wheelbarrow",
+      "nameHu": "Óriás fordított csavart talicska",
+      "category": "obliques",
+      "subcategory": "Csavart talicska / plank",
+      "description": "Óriás fordított talicska csavart csípővel.",
+      "setup": "Kéz a hátsó fogantyúkon, térd a kocsin a harmadik piros vonalon.",
+      "springs": "1 sárga (könnyű)",
+      "muscles": [
+        "ferde hasizom",
+        "haránt hasizom"
+      ],
+      "difficulty": "közép",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "twisted-plank",
+      "name": "Twisted Plank",
+      "nameHu": "Csavart plank",
+      "category": "obliques",
+      "subcategory": "Csavart talicska / plank",
+      "description": "Plank csavart alsótesttel, a kocsi tolásával-húzásával.",
+      "setup": "Kéz az elülső fogantyúkon, térd/lábujj a kocsin, csípő oldalra fordítva.",
+      "springs": "1 sárga (könnyű)",
+      "muscles": [
+        "ferde hasizom",
+        "haránt hasizom",
+        "váll"
+      ],
+      "difficulty": "közép",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "reverse-twisted-plank",
+      "name": "Reverse Twisted Plank",
+      "nameHu": "Fordított csavart plank",
+      "category": "obliques",
+      "subcategory": "Csavart talicska / plank",
+      "description": "Fordított plank csavart csípővel.",
+      "setup": "Kéz a kocsin (2 és 4), térd/láb az elülső platformon.",
+      "springs": "1 sárga (könnyű)",
+      "muscles": [
+        "ferde hasizom",
+        "haránt hasizom",
+        "váll"
+      ],
+      "difficulty": "közép",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "giant-twisted-plank",
+      "name": "Giant Twisted Plank",
+      "nameHu": "Óriás csavart plank",
+      "category": "obliques",
+      "subcategory": "Csavart talicska / plank",
+      "description": "Óriás plank csavart csípővel.",
+      "setup": "Kéz a kocsin (8 és 10), térd/láb a hátsó platformon.",
+      "springs": "1 sárga (könnyű)",
+      "muscles": [
+        "ferde hasizom",
+        "haránt hasizom",
+        "váll"
+      ],
+      "difficulty": "haladó",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "giant-reverse-twisted-plank",
+      "name": "Giant Reverse Twisted Plank",
+      "nameHu": "Óriás fordított csavart plank",
+      "category": "obliques",
+      "subcategory": "Csavart talicska / plank",
+      "description": "Óriás fordított plank csavart csípővel.",
+      "setup": "Kéz a hátsó fogantyúkon, térd a kocsi szemében.",
+      "springs": "1 sárga (könnyű)",
+      "muscles": [
+        "ferde hasizom",
+        "haránt hasizom"
+      ],
+      "difficulty": "haladó",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "twisted-saw",
+      "name": "Twisted Saw",
+      "nameHu": "Csavart fűrész",
+      "category": "obliques",
+      "subcategory": "Csavart talicska / plank",
+      "description": "Fűrész csavart csípővel.",
+      "setup": "Alkar az elülső platformon, térd a kocsin, csípő oldalra döntve.",
+      "springs": "1 sárga (könnyű)",
+      "muscles": [
+        "ferde hasizom",
+        "haránt hasizom",
+        "váll"
+      ],
+      "difficulty": "közép",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "giant-reverse-twisted-saw",
+      "name": "Giant Reverse Twisted Saw",
+      "nameHu": "Óriás fordított csavart fűrész",
+      "category": "obliques",
+      "subcategory": "Csavart talicska / plank",
+      "description": "Vállal tolod-húzod a kocsit csavart csípővel; nehezíthető teljes plankban.",
+      "setup": "Térd a kocsin hátrafelé nézve, alkar a hátsó platformon, csípő oldalra döntve.",
+      "springs": "1 sárga (könnyű)",
+      "muscles": [
+        "ferde hasizom",
+        "haránt hasizom",
+        "váll",
+        "széles hátizom"
+      ],
+      "difficulty": "közép",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "giant-twisted-kneeling-crunch",
+      "name": "Giant Twisted Kneeling Crunch",
+      "nameHu": "Óriás csavart térdelő crunch",
+      "category": "obliques",
+      "subcategory": "Csavart talicska / plank",
+      "description": "Térdelő crunch a térdek oldalra fordításával.",
+      "setup": "Térd a hátsó platformon előre nézve, alkar a kocsin.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "ferde hasizom",
+        "egyenes hasizom"
+      ],
+      "difficulty": "közép",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "giant-reverse-twisted-kneeling-crunch",
+      "name": "Giant Reverse Twisted Kneeling Crunch",
+      "nameHu": "Óriás fordított csavart térdelő crunch",
+      "category": "obliques",
+      "subcategory": "Csavart talicska / plank",
+      "description": "Térdek a könyök felé, ferdén húzva.",
+      "setup": "Térd a kocsin hátrafelé nézve, alkar a hátsó platformon.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "ferde hasizom",
+        "egyenes hasizom"
+      ],
+      "difficulty": "közép",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "side-plank",
+      "name": "Side Plank",
+      "nameHu": "Oldalsó plank",
+      "category": "obliques",
+      "subcategory": "Csavart talicska / plank",
+      "description": "Oldalsó plankban a kocsit tolod és húzod, csípő magasan.",
+      "setup": "Oldalt fordulva, alkar/kéz az elülső platformon, láb a kocsin.",
+      "springs": "1 sárga (könnyű)",
+      "muscles": [
+        "ferde hasizom",
+        "haránt hasizom",
+        "középső farizom",
+        "váll"
+      ],
+      "difficulty": "közép",
+      "variations": [
+        "Side Plank Hip Dips"
+      ],
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "leaning-tower",
+      "name": "Leaning Tower",
+      "nameHu": "Ferde torony",
+      "category": "obliques",
+      "subcategory": "Csavart talicska / plank",
+      "description": "Oldaltámaszban a kocsit oldalirányú csípőmozgással vezeted.",
+      "setup": "Oldalt fordulva, kéz a fogantyún/platformon, lábak a kocsin egymáson.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "ferde hasizom",
+        "középső farizom",
+        "váll"
+      ],
+      "difficulty": "haladó",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "nighthawk",
+      "name": "Nighthawk",
+      "nameHu": "Éjjeli sólyom",
+      "category": "obliques",
+      "subcategory": "Csavart talicska / plank",
+      "description": "Csavart plank-alapú ferde has mozdulat, oldalirányú térdhúzással (újabb Lagree mozdulat).",
+      "setup": "Plank/oldaltámasz helyzetből, könnyű rugón.",
+      "springs": "1 sárga (könnyű)",
+      "muscles": [
+        "ferde hasizom",
+        "haránt hasizom",
+        "váll"
+      ],
+      "difficulty": "haladó",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "twisted-plank-to-pike",
+      "name": "Twisted Plank to Pike",
+      "nameHu": "Csavart plankból csukóállás",
+      "category": "obliques",
+      "subcategory": "Csavart plank to pike",
+      "description": "Pike csavart csípővel.",
+      "setup": "Alkar az elülső platformon (vagy kéz a fogantyún), lábujj a kocsin, lábak keresztezve.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "ferde hasizom",
+        "egyenes hasizom",
+        "váll"
+      ],
+      "difficulty": "haladó",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "reverse-twisted-plank-to-pike",
+      "name": "Reverse Twisted Plank to Pike",
+      "nameHu": "Fordított csavart plankból csukóállás",
+      "category": "obliques",
+      "subcategory": "Csavart plank to pike",
+      "description": "Fordított pike csavart csípővel.",
+      "setup": "Alkar a kocsin az első vonalon (vagy kéz a 2/4 jelen), lábujj az elülső platformon.",
+      "springs": "legalább 1 sárga (könnyű) (haladó: rugó nélkül)",
+      "muscles": [
+        "ferde hasizom",
+        "egyenes hasizom",
+        "váll",
+        "tricepsz"
+      ],
+      "difficulty": "haladó",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "giant-twisted-plank-to-pike",
+      "name": "Giant Twisted Plank to Pike",
+      "nameHu": "Óriás csavart plankból csukóállás",
+      "category": "obliques",
+      "subcategory": "Csavart plank to pike",
+      "description": "Óriás pike csavart csípővel.",
+      "setup": "Alkar a kocsin (vagy kéz a zsebekben), lábujj a hátsó platformon.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "ferde hasizom",
+        "egyenes hasizom",
+        "váll"
+      ],
+      "difficulty": "haladó",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "giant-reverse-twisted-plank-to-pike",
+      "name": "Giant Reverse Twisted Plank to Pike",
+      "nameHu": "Óriás fordított csavart plankból csukóállás",
+      "category": "obliques",
+      "subcategory": "Csavart plank to pike",
+      "description": "Óriás fordított pike csavart csípővel.",
+      "setup": "Alkar/kéz a hátsó platformon, lábujj a kocsin vagy a pánt alatt.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "ferde hasizom",
+        "egyenes hasizom"
+      ],
+      "difficulty": "haladó",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "mega-twisted-plank-to-pike",
+      "name": "Mega Twisted Plank to Pike",
+      "nameHu": "Mega csavart plankból csukóállás",
+      "category": "obliques",
+      "subcategory": "Csavart plank to pike",
+      "description": "Mega pike csavart csípővel.",
+      "setup": "Kéz a gránát-fogantyúkon a hátsó platform mögött, lábujj a hátsó kocsipánt alatt.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "ferde hasizom",
+        "egyenes hasizom",
+        "váll"
+      ],
+      "difficulty": "haladó",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "dancing-bear",
+      "name": "Dancing Bear",
+      "nameHu": "Táncoló medve",
+      "category": "obliques",
+      "subcategory": "Táncoló medve & kígyó",
+      "aliases": [
+        "Twisted Bear"
+      ],
+      "description": "Medve, ahol a térdeket váltakozva vagy egy oldalra, a könyök felé húzod (csavart medve).",
+      "setup": "Kéz a fogantyúkon/síneken, lábujj a kocsin az első piros vonalon.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "ferde hasizom",
+        "haránt hasizom",
+        "váll"
+      ],
+      "difficulty": "haladó",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "reverse-dancing-bear",
+      "name": "Reverse Dancing Bear",
+      "nameHu": "Fordított táncoló medve",
+      "category": "obliques",
+      "subcategory": "Táncoló medve & kígyó",
+      "description": "Fordított medve csavart térdekkel.",
+      "setup": "Lábujj az elülső platformon, kéz a kocsi oldalán (2 és 4).",
+      "springs": "legalább 1 sárga (könnyű) (haladó: rugó nélkül)",
+      "muscles": [
+        "ferde hasizom",
+        "haránt hasizom",
+        "váll",
+        "tricepsz"
+      ],
+      "difficulty": "haladó",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "giant-dancing-bear",
+      "name": "Giant Dancing Bear",
+      "nameHu": "Óriás táncoló medve",
+      "category": "obliques",
+      "subcategory": "Táncoló medve & kígyó",
+      "description": "Óriás medve csavart térdekkel.",
+      "setup": "Lábujj a hátsó platformon, kéz a kocsi oldalán/zsebeiben.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "ferde hasizom",
+        "haránt hasizom",
+        "váll"
+      ],
+      "difficulty": "haladó",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "giant-reverse-dancing-bear",
+      "name": "Giant Reverse Dancing Bear",
+      "nameHu": "Óriás fordított táncoló medve",
+      "category": "obliques",
+      "subcategory": "Táncoló medve & kígyó",
+      "description": "Óriás fordított medve csavarással.",
+      "setup": "Kéz a hátsó fogantyúkon, lábujj a kocsin vagy a pánt alatt.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "ferde hasizom",
+        "haránt hasizom"
+      ],
+      "difficulty": "haladó",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "snake",
+      "name": "Snake",
+      "nameHu": "Kígyó",
+      "category": "obliques",
+      "subcategory": "Táncoló medve & kígyó",
+      "description": "Csavart plankból a térdeket a könyök felé húzod, majd lassan kinyújtod.",
+      "setup": "Kéz a fogantyúkon/síneken, lábujj a kocsin, lábak egymás előtt csavart plankban.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "ferde hasizom",
+        "haránt hasizom",
+        "váll"
+      ],
+      "difficulty": "haladó",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "reverse-snake",
+      "name": "Reverse Snake",
+      "nameHu": "Fordított kígyó",
+      "category": "obliques",
+      "subcategory": "Táncoló medve & kígyó",
+      "description": "Kígyó fordított irányból.",
+      "setup": "Lábujj az elülső platformon, kéz a kocsi oldalán.",
+      "springs": "legalább 1 sárga (könnyű) (haladó: rugó nélkül)",
+      "muscles": [
+        "ferde hasizom",
+        "haránt hasizom",
+        "váll",
+        "tricepsz"
+      ],
+      "difficulty": "haladó",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "giant-snake",
+      "name": "Giant Snake",
+      "nameHu": "Óriás kígyó",
+      "category": "obliques",
+      "subcategory": "Táncoló medve & kígyó",
+      "description": "Kígyó a hátsó platformról.",
+      "setup": "Lábujj a hátsó platformon, kéz a kocsi oldalán/zsebeiben.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "ferde hasizom",
+        "haránt hasizom",
+        "váll"
+      ],
+      "difficulty": "haladó",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "giant-reverse-snake",
+      "name": "Giant Reverse Snake",
+      "nameHu": "Óriás fordított kígyó",
+      "category": "obliques",
+      "subcategory": "Táncoló medve & kígyó",
+      "description": "Térdeket a könyök felé húzod, majd lassan kinyújtod; csípő a vállal egy vonalban.",
+      "setup": "Kéz a hátsó platformon, jobb láb a bal előtt az S-pánt mögött, csavart plank.",
+      "springs": "1 sárga (könnyű)",
+      "muscles": [
+        "ferde hasizom",
+        "haránt hasizom"
+      ],
+      "difficulty": "haladó",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "twisted-cobra",
+      "name": "Twisted Cobra",
+      "nameHu": "Csavart kobra",
+      "category": "obliques",
+      "subcategory": "Csavart kobra",
+      "description": "Kobra csavart csípővel.",
+      "setup": "Kéz az elülső platform elülső szélén, lábujj a kocsin az első piros vonalon.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "ferde hasizom",
+        "hátfeszítők",
+        "váll"
+      ],
+      "difficulty": "haladó",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "reverse-twisted-cobra",
+      "name": "Reverse Twisted Cobra",
+      "nameHu": "Fordított csavart kobra",
+      "category": "obliques",
+      "subcategory": "Csavart kobra",
+      "description": "Fordított kobra csavart csípővel.",
+      "setup": "Mint a Csavart kobránál, fordított irányban.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "ferde hasizom",
+        "hátfeszítők",
+        "váll"
+      ],
+      "difficulty": "haladó",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "giant-twisted-cobra",
+      "name": "Giant Twisted Cobra",
+      "nameHu": "Óriás csavart kobra",
+      "category": "obliques",
+      "subcategory": "Csavart kobra",
+      "description": "Óriás kobra csavarással (haladó).",
+      "setup": "Hátsó platformról, csavart helyzetben.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "ferde hasizom",
+        "hátfeszítők",
+        "váll"
+      ],
+      "difficulty": "haladó",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "giant-reverse-twisted-cobra",
+      "name": "Giant Reverse Twisted Cobra",
+      "nameHu": "Óriás fordított csavart kobra",
+      "category": "obliques",
+      "subcategory": "Csavart kobra",
+      "description": "Óriás fordított kobra csavarással.",
+      "setup": "Hátsó platformról, fordított irányban.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "ferde hasizom",
+        "hátfeszítők",
+        "váll"
+      ],
+      "difficulty": "haladó",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "french-twist",
+      "name": "French Twist",
+      "nameHu": "Francia csavar",
+      "category": "obliques",
+      "subcategory": "Rotáció ülve / térdelve",
+      "description": "Oldalt ülő/támaszkodó helyzetben a lábakkal csavarva tolod-húzod a kocsit.",
+      "setup": "Kéz a hátsó fogantyúkon, lábfej a kocsipánt alatt.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "ferde hasizom",
+        "egyenes hasizom",
+        "csípőhajlító"
+      ],
+      "difficulty": "haladó",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "scrambled-eggs",
+      "name": "Scrambled Eggs",
+      "nameHu": "Rántotta",
+      "category": "obliques",
+      "subcategory": "Rotáció ülve / térdelve",
+      "description": "Lassan, kis mozgástartományban a dolgozó lábat oldalra-hátra tolod; ferde has és far.",
+      "setup": "Térdelés a kocsin hátrafelé nézve, a dolgozó láb a lábpántban.",
+      "springs": "2–3 sárga (könnyű)",
+      "muscles": [
+        "ferde hasizom",
+        "középső farizom",
+        "farizom"
+      ],
+      "difficulty": "közép",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "flying-scrambled-eggs",
+      "name": "Flying Scrambled Eggs",
+      "nameHu": "Repülő rántotta",
+      "category": "obliques",
+      "subcategory": "Rotáció ülve / térdelve",
+      "description": "Rántotta felemelt támaszlábbal.",
+      "setup": "Négykézláb (térd felemelve) a kocsin hátrafelé nézve, dolgozó láb a lábpántban.",
+      "springs": "2–3 sárga (könnyű)",
+      "muscles": [
+        "ferde hasizom",
+        "középső farizom",
+        "farizom",
+        "haránt hasizom"
+      ],
+      "difficulty": "haladó",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "froggy-kicks",
+      "name": "Froggy Kicks",
+      "nameHu": "Békarúgás",
+      "category": "obliques",
+      "subcategory": "Rotáció ülve / térdelve",
+      "description": "Kifordított térddel oldalra-hátra rúgsz a pánt ellenében.",
+      "setup": "Térdelés a kocsin hátrafelé nézve, dolgozó láb a lábpántban.",
+      "springs": "2 sárga (könnyű)",
+      "muscles": [
+        "ferde hasizom",
+        "középső farizom",
+        "farizom"
+      ],
+      "difficulty": "közép",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "flying-froggy-kicks",
+      "name": "Flying Froggy Kicks",
+      "nameHu": "Repülő békarúgás",
+      "category": "obliques",
+      "subcategory": "Rotáció ülve / térdelve",
+      "description": "Békarúgás felemelt támasztérddel.",
+      "setup": "Négykézláb a kocsin hátrafelé nézve, a másik térd felemelve.",
+      "springs": "2 sárga (könnyű)",
+      "muscles": [
+        "ferde hasizom",
+        "középső farizom",
+        "farizom",
+        "haránt hasizom"
+      ],
+      "difficulty": "haladó",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "flying-froggy-kicks-push-up",
+      "name": "Flying Froggy Kicks with Push-Up",
+      "nameHu": "Repülő békarúgás fekvőtámasszal",
+      "category": "obliques",
+      "subcategory": "Rotáció ülve / térdelve",
+      "description": "Repülő békarúgás és fekvőtámasz kombinációja.",
+      "setup": "Mint a Repülő békarúgásnál, karok fekvőtámasz helyzetben.",
+      "springs": "2 sárga (könnyű)",
+      "muscles": [
+        "ferde hasizom",
+        "farizom",
+        "mellizom",
+        "tricepsz"
+      ],
+      "difficulty": "haladó",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "kneeling-torso-twist",
+      "name": "Kneeling Torso Twist",
+      "nameHu": "Térdelő törzscsavarás",
+      "category": "obliques",
+      "subcategory": "Rotáció ülve / térdelve",
+      "description": "Térdelve a törzset elforgatod a kábel ellenében, a csípő stabil.",
+      "setup": "Térdelés a kocsin oldalra nézve, kábel a kézben.",
+      "springs": "2 sárga (könnyű)",
+      "muscles": [
+        "ferde hasizom",
+        "haránt hasizom"
+      ],
+      "difficulty": "közép",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Oldalt – a géppel szemben oldalra fordulva",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "leaning-torso-twist",
+      "name": "Leaning Torso Twist",
+      "nameHu": "Dőlő törzscsavarás",
+      "category": "obliques",
+      "subcategory": "Rotáció ülve / térdelve",
+      "description": "Előredőlt törzzsel végzett rotáció.",
+      "setup": "Térdelés oldalra nézve, lábujj a kocsi sín alá akasztva, előredőlve.",
+      "springs": "2 sárga (könnyű)",
+      "muscles": [
+        "ferde hasizom",
+        "haránt hasizom"
+      ],
+      "difficulty": "haladó",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Oldalt – a géppel szemben oldalra fordulva",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "tailbone-torso-twist",
+      "name": "Tailbone Torso Twist",
+      "nameHu": "Farcsonton egyensúlyozó csavarás",
+      "category": "obliques",
+      "subcategory": "Rotáció ülve / térdelve",
+      "description": "Hátradőlt, farcsonton ülő helyzetben rotáció.",
+      "setup": "Ülés a kocsin oldalra nézve, egyensúly a farcsonton.",
+      "springs": "2 sárga (könnyű)",
+      "muscles": [
+        "ferde hasizom",
+        "egyenes hasizom"
+      ],
+      "difficulty": "haladó",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Oldalt – a géppel szemben oldalra fordulva",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "mermaid",
+      "name": "Mermaid",
+      "nameHu": "Sellő",
+      "category": "obliques",
+      "subcategory": "Rotáció ülve / térdelve",
+      "description": "Oldalhajlítás: először megnyújtod az oldalsó törzset, majd kontrolláltan visszajössz.",
+      "setup": "Ülés oldalra nézve a platformon/kocsin.",
+      "springs": "1 sárga – csak stabilizáláshoz, nem ellenállás",
+      "muscles": [
+        "ferde hasizom"
+      ],
+      "difficulty": "alap",
+      "variations": [
+        "Mermaid Crunch",
+        "Mermaid Twist"
+      ],
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Oldalt – a géppel szemben oldalra fordulva",
+      "springLoad": "stabilizáló"
+    },
+    {
+      "id": "mermaid-crunch",
+      "name": "Mermaid Crunch",
+      "nameHu": "Sellő crunch",
+      "category": "obliques",
+      "subcategory": "Rotáció ülve / térdelve",
+      "description": "Oldalsó hajlítás-felülés a hátsó platformon.",
+      "setup": "Ülés a hátsó platformon oldalra nézve.",
+      "springs": "1 sárga – csak stabilizáláshoz, nem ellenállás",
+      "muscles": [
+        "ferde hasizom",
+        "egyenes hasizom"
+      ],
+      "difficulty": "közép",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "stabilizáló"
+    },
+    {
+      "id": "carriage-mermaid",
+      "name": "Carriage Mermaid",
+      "nameHu": "Kocsin végzett sellő",
+      "category": "obliques",
+      "subcategory": "Rotáció ülve / térdelve",
+      "description": "Sellő a kocsin ülve.",
+      "setup": "Ülés a kocsin oldalra nézve.",
+      "springs": "1 sárga – csak stabilizáláshoz, nem ellenállás",
+      "muscles": [
+        "ferde hasizom"
+      ],
+      "difficulty": "közép",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "stabilizáló"
+    },
+    {
+      "id": "twisted-mermaid-crunch",
+      "name": "Twisted Mermaid Crunch",
+      "nameHu": "Csavart sellő crunch",
+      "category": "obliques",
+      "subcategory": "Rotáció ülve / térdelve",
+      "aliases": [
+        "Mermaid Twist"
+      ],
+      "description": "Sellő crunch rotációval.",
+      "setup": "Ülés a hátsó platformon oldalra nézve.",
+      "springs": "1 sárga – csak stabilizáláshoz, nem ellenállás",
+      "muscles": [
+        "ferde hasizom",
+        "egyenes hasizom"
+      ],
+      "difficulty": "haladó",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "stabilizáló"
+    },
+    {
+      "id": "soul-train",
+      "name": "Soul Train",
+      "nameHu": "Soul Train",
+      "category": "obliques",
+      "subcategory": "Rotáció ülve / térdelve",
+      "description": "Egy lábbal vezetett oldalirányú csavart crunch.",
+      "setup": "Ülés a hátsó platformon előre nézve, egyik lábfej a kocsipánt alá akasztva.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "ferde hasizom",
+        "egyenes hasizom",
+        "csípőhajlító"
+      ],
+      "difficulty": "haladó",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "reverse-soul-train",
+      "name": "Reverse Soul Train",
+      "nameHu": "Fordított Soul Train",
+      "category": "obliques",
+      "subcategory": "Rotáció ülve / térdelve",
+      "description": "Soul Train fordított irányból.",
+      "setup": "Ülés a kocsin a hátsó platform felé nézve, lábfej a hátsó platform pántja alatt.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "ferde hasizom",
+        "egyenes hasizom",
+        "csípőhajlító"
+      ],
+      "difficulty": "haladó",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "smooth-criminal",
+      "name": "Smooth Criminal",
+      "nameHu": "Smooth Criminal",
+      "category": "obliques",
+      "subcategory": "Rotáció ülve / térdelve",
+      "description": "Ferde törzsdőléssel kombinált oldalirányú mozdulat; a pontos kivitelezés stúdiónként eltérhet.",
+      "setup": "Oldalra fordulva, egyik láb platformon, másik kocsin (védjegyes Lagree mozdulat).",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "ferde hasizom",
+        "középső farizom"
+      ],
+      "difficulty": "haladó",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Oldalt – a géppel szemben oldalra fordulva",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "elevator-lunge",
+      "name": "Elevator Lunge",
+      "nameHu": "Lift kitörés",
+      "category": "lunges",
+      "subcategory": "Elülső platform kitörések",
+      "description": "Függőleges ‘lift’ mozgás: a dolgozó térdet hajlítva a hátsó lábbal a kocsit hátratolod.",
+      "setup": "Dolgozó láb az elülső platformon, hátsó lábujj a kocsin az első piros vonalon.",
+      "springs": "1 sárga (könnyű)",
+      "muscles": [
+        "combfeszítő",
+        "farizom"
+      ],
+      "difficulty": "alap",
+      "variations": [
+        "Elevator Lunge Carriage Kicks",
+        "Upright Elevator Lunge"
+      ],
+      "sides": true,
+      "defaultDurationSec": 90,
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "elevator-lunge-carriage-kicks",
+      "name": "Elevator Lunge Carriage Kicks",
+      "nameHu": "Lift kitörés kocsirúgással",
+      "category": "lunges",
+      "subcategory": "Elülső platform kitörések",
+      "aliases": [
+        "Carriage Kick"
+      ],
+      "description": "Lift kitörés lent tartva, a hátsó lábbal rúgásokat végzel a kocsival.",
+      "setup": "Mint a Lift kitörésnél.",
+      "springs": "1 sárga (könnyű)",
+      "muscles": [
+        "combfeszítő",
+        "farizom",
+        "combhajlító"
+      ],
+      "difficulty": "közép",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "upright-elevator-lunge",
+      "name": "Upright Elevator Lunge",
+      "nameHu": "Egyenes törzsű lift kitörés",
+      "category": "lunges",
+      "subcategory": "Elülső platform kitörések",
+      "description": "Lift kitörés egyenes, felálló törzzsel – több combfeszítő.",
+      "setup": "Mint a Lift kitörésnél, függőleges törzzsel.",
+      "springs": "1 sárga (könnyű)",
+      "muscles": [
+        "combfeszítő",
+        "farizom"
+      ],
+      "difficulty": "közép",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "escalator-lunge",
+      "name": "Escalator Lunge",
+      "nameHu": "Mozgólépcső kitörés",
+      "category": "lunges",
+      "subcategory": "Elülső platform kitörések",
+      "description": "A kocsin lévő dolgozó lábbal kitolod és visszahúzod a kocsit (nem a platformon lévő!).",
+      "setup": "Dolgozó láb a kocsin az 1-2 piros vonal között, másik láb az elülső platformon.",
+      "springs": "1 sárga (könnyű)",
+      "muscles": [
+        "combfeszítő",
+        "farizom",
+        "belső comb"
+      ],
+      "difficulty": "alap",
+      "variations": [
+        "Escalator Lunge Moonwalker",
+        "Escalator Lunge Carriage Kicks",
+        "Upright Escalator Lunge"
+      ],
+      "sides": true,
+      "defaultDurationSec": 90,
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "escalator-lunge-moonwalker",
+      "name": "Escalator Lunge Moonwalker",
+      "nameHu": "Mozgólépcső kitörés – holdséta",
+      "category": "lunges",
+      "subcategory": "Elülső platform kitörések",
+      "description": "Kitörés a kocsin lévő láb csúsztatásával (moonwalk) és sarokemeléssel.",
+      "setup": "Mint a Mozgólépcső kitörésnél.",
+      "springs": "1 sárga (könnyű)",
+      "muscles": [
+        "combfeszítő",
+        "farizom",
+        "vádli"
+      ],
+      "difficulty": "közép",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "escalator-lunge-carriage-kicks",
+      "name": "Escalator Lunge Carriage Kicks",
+      "nameHu": "Mozgólépcső kitörés kocsirúgással",
+      "category": "lunges",
+      "subcategory": "Elülső platform kitörések",
+      "description": "Mozgólépcső kitörés pulzáló kocsirúgásokkal.",
+      "setup": "Mint a Mozgólépcső kitörésnél.",
+      "springs": "1 sárga (könnyű)",
+      "muscles": [
+        "combfeszítő",
+        "farizom"
+      ],
+      "difficulty": "közép",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "upright-escalator-lunge",
+      "name": "Upright Escalator Lunge",
+      "nameHu": "Egyenes törzsű mozgólépcső kitörés",
+      "category": "lunges",
+      "subcategory": "Elülső platform kitörések",
+      "description": "Mozgólépcső kitörés felálló törzzsel.",
+      "setup": "Dolgozó láb a kocsin, másik lábujj az elülső platformon.",
+      "springs": "1 sárga (könnyű)",
+      "muscles": [
+        "combfeszítő",
+        "farizom"
+      ],
+      "difficulty": "közép",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "runners-lunge",
+      "name": "Runner's Lunge",
+      "nameHu": "Futó kitörés",
+      "category": "lunges",
+      "subcategory": "Elülső platform kitörések",
+      "description": "Előredőlt futórajt helyzetben a hátsó lábbal tolod a kocsit nehéz rugó ellenében.",
+      "setup": "Dolgozó láb az elülső platformon, hátsó lábujj az elülső kocsizsebekben.",
+      "springs": "legalább 1 piros (nehéz)",
+      "muscles": [
+        "combfeszítő",
+        "farizom",
+        "combhajlító"
+      ],
+      "difficulty": "közép",
+      "variations": [
+        "Runner's Lunge Twist"
+      ],
+      "sides": true,
+      "defaultDurationSec": 90,
+      "position": "Elöl – elülső platform",
+      "springLoad": "nehéz"
+    },
+    {
+      "id": "reverse-runners-lunge",
+      "name": "Reverse Runner's Lunge",
+      "nameHu": "Fordított futó kitörés",
+      "category": "lunges",
+      "subcategory": "Elülső platform kitörések",
+      "description": "Futó kitörés a gép hátsó végéről; progressziók: twist, front kick, double kick, static hinge.",
+      "setup": "Dolgozó láb a hátsó platformon, másik láb a kocsin.",
+      "springs": "4–5 könnyű rugó (Micro/Mini: 1 szürke)",
+      "muscles": [
+        "combfeszítő",
+        "farizom",
+        "combhajlító"
+      ],
+      "difficulty": "közép",
+      "variations": [
+        "Reverse Runner's Lunge Twist",
+        "Reverse Runner's Lunge Front Kick",
+        "Reverse Runner's Lunge Double Kick",
+        "Reverse Runner's Lunge Static Hinge"
+      ],
+      "sides": true,
+      "defaultDurationSec": 90,
+      "position": "Hátul – hátsó platform"
+    },
+    {
+      "id": "curtsy-lunge",
+      "name": "Curtsy Lunge",
+      "nameHu": "Pukedli kitörés",
+      "category": "lunges",
+      "subcategory": "Elülső platform kitörések",
+      "description": "Keresztlépéses (pukedli) kitörés: a hátsó láb átlósan tolja a kocsit.",
+      "setup": "Dolgozó láb az elülső platformon a dolgozó oldal felé fordítva, másik láb mögé keresztezve a kocsi szélén.",
+      "springs": "1 sárga (könnyű)",
+      "muscles": [
+        "farizom",
+        "középső farizom",
+        "combfeszítő",
+        "belső comb"
+      ],
+      "difficulty": "közép",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "fifth-lunge",
+      "name": "5th Lunge",
+      "nameHu": "Ötödik pozíciós kitörés",
+      "category": "lunges",
+      "subcategory": "Elülső platform kitörések",
+      "aliases": [
+        "Fifth Lunge"
+      ],
+      "description": "Kifordított csípővel végzett kitörés; belső comb és far.",
+      "setup": "Lábak ötödik (balett) pozícióhoz hasonló kifordított állásban platform és kocsi között.",
+      "springs": "1 sárga (könnyű)",
+      "muscles": [
+        "belső comb",
+        "farizom",
+        "combfeszítő"
+      ],
+      "difficulty": "haladó",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "xpress-lunge",
+      "name": "Xpress Lunge",
+      "nameHu": "Expressz kitörés",
+      "category": "lunges",
+      "subcategory": "Hátsó platform kitörések",
+      "aliases": [
+        "Express Lunge"
+      ],
+      "description": "A hátsó platformról végzett kitörés, a hátsó láb a kocsit tolja – gyors tempóváltásokkal.",
+      "setup": "Dolgozó láb a hátsó platformon, másik lábujj a kocsin az S-pánt mögött.",
+      "springs": "1 sárga (könnyű)",
+      "muscles": [
+        "combfeszítő",
+        "farizom"
+      ],
+      "difficulty": "közép",
+      "variations": [
+        "Xpress Lunge Carriage Kicks",
+        "Upright Xpress Lunge"
+      ],
+      "sides": true,
+      "defaultDurationSec": 90,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "xpress-lunge-carriage-kicks",
+      "name": "Xpress Lunge Carriage Kicks",
+      "nameHu": "Expressz kitörés kocsirúgással",
+      "category": "lunges",
+      "subcategory": "Hátsó platform kitörések",
+      "description": "Expressz kitörés lent, hátsó lábbal rúgások.",
+      "setup": "Mint az Expressz kitörésnél.",
+      "springs": "1 sárga (könnyű)",
+      "muscles": [
+        "combfeszítő",
+        "farizom",
+        "combhajlító"
+      ],
+      "difficulty": "közép",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "upright-xpress-lunge",
+      "name": "Upright Xpress Lunge",
+      "nameHu": "Egyenes törzsű expressz kitörés",
+      "category": "lunges",
+      "subcategory": "Hátsó platform kitörések",
+      "description": "Expressz kitörés egyenes törzzsel.",
+      "setup": "Mint az Expressz kitörésnél, felálló törzzsel.",
+      "springs": "1 sárga (könnyű)",
+      "muscles": [
+        "combfeszítő",
+        "farizom"
+      ],
+      "difficulty": "közép",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "giant-curtsy-lunge",
+      "name": "Giant Curtsy Lunge",
+      "nameHu": "Óriás pukedli kitörés",
+      "category": "lunges",
+      "subcategory": "Hátsó platform kitörések",
+      "description": "Pukedli kitörés a hátsó platformról.",
+      "setup": "Dolgozó láb a hátsó platformon kifordítva, másik láb mögé keresztezve, lábujj az S-pántban.",
+      "springs": "1 sárga (könnyű)",
+      "muscles": [
+        "farizom",
+        "középső farizom",
+        "combfeszítő",
+        "belső comb"
+      ],
+      "difficulty": "közép",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "side-lunge",
+      "name": "Side Lunge (Assisted)",
+      "nameHu": "Oldalkitörés (asszisztált)",
+      "category": "lunges",
+      "subcategory": "Hátsó platform kitörések",
+      "description": "Oldalirányú kitörés: a dolgozó térd hajlik, a másik láb oldalra tolja a kocsit.",
+      "setup": "Oldalra nézve, dolgozó láb a hátsó platformon, másik lábujj a kocsi S-pántjában.",
+      "springs": "legalább 1 sárga (elülső platformon 1–4 sárga)",
+      "muscles": [
+        "combfeszítő",
+        "farizom",
+        "belső comb"
+      ],
+      "difficulty": "közép",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Oldalt – a géppel szemben oldalra fordulva",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "back-lunge",
+      "name": "Back Lunge",
+      "nameHu": "Hátra kitörés",
+      "category": "lunges",
+      "subcategory": "Hátsó platform kitörések",
+      "description": "Padlón álló lábbal, a hátsó láb hátratolja a kocsit.",
+      "setup": "Dolgozó láb a padlón a hátsó platform előtt, vádli a gépnek támasztva, másik lábujj az S-pántban.",
+      "springs": "1 sárga (könnyű)",
+      "muscles": [
+        "combfeszítő",
+        "farizom"
+      ],
+      "difficulty": "közép",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Gépen kívül – padló / gép mögött",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "super-lunge",
+      "name": "Super Lunge",
+      "nameHu": "Szuper kitörés",
+      "category": "lunges",
+      "subcategory": "Kocsin térdelő / nehéz kitörések",
+      "description": "Mély, nehéz kitörés a kocsin: a dolgozó láb végig kontrollálja a kocsit; a hátsó térd lebeg.",
+      "setup": "Térdelés a kocsin hátrafelé nézve, dolgozó láb az S-pánt mögött, hátsó lábujj az elülső kocsizsebben.",
+      "springs": "legalább 1 piros + 3 sárga (ajánlott: 2 piros)",
+      "muscles": [
+        "combfeszítő",
+        "farizom",
+        "combhajlító"
+      ],
+      "difficulty": "haladó",
+      "variations": [
+        "Super Lunge Standing Row",
+        "Super Lunge Bicep Curl"
+      ],
+      "sides": true,
+      "defaultDurationSec": 90,
+      "position": "Középen – kocsin",
+      "springLoad": "vegyes"
+    },
+    {
+      "id": "super-lunge-standing-row",
+      "name": "Super Lunge Standing Row",
+      "nameHu": "Szuper kitörés evezéssel",
+      "category": "lunges",
+      "subcategory": "Kocsin térdelő / nehéz kitörések",
+      "description": "Szuper kitörés tartása közben kábeles evezés.",
+      "setup": "Mint a Szuper kitörésnél, dolgozó láb a harmadik piros vonalnál, hátsó térd lebeg.",
+      "springs": "legalább 2 piros (nehéz)",
+      "muscles": [
+        "combfeszítő",
+        "farizom",
+        "felső hát",
+        "széles hátizom"
+      ],
+      "difficulty": "haladó",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "nehéz"
+    },
+    {
+      "id": "super-lunge-bicep-curl",
+      "name": "Super Lunge Bicep Curl",
+      "nameHu": "Szuper kitörés bicepszhajlítással",
+      "category": "lunges",
+      "subcategory": "Kocsin térdelő / nehéz kitörések",
+      "description": "Szuper kitörés tartása közben bicepszhajlítás.",
+      "setup": "Mint a Szuper kitörés evezésnél.",
+      "springs": "legalább 1 piros (ajánlott: 2 piros)",
+      "muscles": [
+        "combfeszítő",
+        "farizom",
+        "bicepsz"
+      ],
+      "difficulty": "haladó",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "nehéz"
+    },
+    {
+      "id": "stationary-lunge",
+      "name": "Stationary Lunge",
+      "nameHu": "Helyben kitörés",
+      "category": "lunges",
+      "subcategory": "Kocsin térdelő / nehéz kitörések",
+      "description": "Helyben végzett kitörés kábelellenállással.",
+      "setup": "Állás a gép mögött előre nézve a piros fogantyúkkal, dolgozó láb elöl.",
+      "springs": "legalább 3 sárga (ajánlott: 1 piros)",
+      "muscles": [
+        "combfeszítő",
+        "farizom"
+      ],
+      "difficulty": "közép",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Gépen kívül – padló / gép mögött",
+      "springLoad": "vegyes"
+    },
+    {
+      "id": "spider-lunge",
+      "name": "Spider Lunge",
+      "nameHu": "Pók kitörés",
+      "category": "lunges",
+      "subcategory": "Kocsin térdelő / nehéz kitörések",
+      "description": "Oldalt, kifordított lábbal végzett mély kitörés.",
+      "setup": "Dolgozó láb a padlón a kocsi mellett, másik sarok a hátsó zsebben, térd és lábujj oldalra.",
+      "springs": "legalább 1 piros (nehéz)",
+      "muscles": [
+        "combfeszítő",
+        "farizom",
+        "belső comb"
+      ],
+      "difficulty": "haladó",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Gépen kívül – padló / gép mögött",
+      "springLoad": "nehéz"
+    },
+    {
+      "id": "floor-lunge",
+      "name": "Floor Lunge",
+      "nameHu": "Padló kitörés",
+      "category": "lunges",
+      "subcategory": "Padlóról végzett kitörések",
+      "description": "A padlón álló lábbal kitörés, a hátsó láb a kocsit tolja.",
+      "setup": "Dolgozó láb a padlón az elülső fogantyúk mögött, másik lábujj a kocsin a harmadik piros vonalon.",
+      "springs": "1 sárga (könnyű)",
+      "muscles": [
+        "combfeszítő",
+        "farizom"
+      ],
+      "difficulty": "közép",
+      "variations": [
+        "Floor Lunge Long Jump Hold"
+      ],
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Gépen kívül – padló / gép mögött",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "reverse-floor-lunge",
+      "name": "Reverse Floor Lunge",
+      "nameHu": "Fordított padló kitörés",
+      "category": "lunges",
+      "subcategory": "Padlóról végzett kitörések",
+      "description": "Padló kitörés a gép hátsó végénél.",
+      "setup": "Dolgozó láb a padlón a hátsó fogantyúk mögött, másik lábujj a kocsin a 2-3-4 vonalon.",
+      "springs": "1 sárga (könnyű)",
+      "muscles": [
+        "combfeszítő",
+        "farizom"
+      ],
+      "difficulty": "közép",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Gépen kívül – padló / gép mögött",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "floor-lunge-long-jump-hold",
+      "name": "Floor Lunge Long Jump Hold",
+      "nameHu": "Padló kitörés távolugró tartással",
+      "category": "lunges",
+      "subcategory": "Padlóról végzett kitörések",
+      "description": "Előredőlt ‘távolugró’ helyzetben izometrikus tartás és pulzálás.",
+      "setup": "Mint a Padló kitörésnél, elöl vagy hátul.",
+      "springs": "1 sárga (könnyű) (haladó: elöl rugó nélkül)",
+      "muscles": [
+        "combfeszítő",
+        "farizom",
+        "combhajlító"
+      ],
+      "difficulty": "haladó",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Gépen kívül – padló / gép mögött",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "spider-kicks",
+      "name": "Spider Kicks",
+      "nameHu": "Pókrúgás",
+      "category": "glutes",
+      "subcategory": "Rúgások",
+      "description": "A dolgozó lábbal oldalra kitolod a kocsit, majd lassan vissza – far és combfeszítő.",
+      "setup": "Térdelés a kocsin oldalra nézve, dolgozó láb a lábpárnán / C-rúdon, támasztó térd a kocsin a 6-os jelnél.",
+      "springs": "legalább 1 piros (nehéz)",
+      "muscles": [
+        "farizom",
+        "combfeszítő",
+        "középső farizom"
+      ],
+      "difficulty": "közép",
+      "variations": [
+        "Flying Spider Kicks",
+        "Side Spider Kick"
+      ],
+      "sides": true,
+      "defaultDurationSec": 90,
+      "position": "Középen – kocsin",
+      "springLoad": "nehéz"
+    },
+    {
+      "id": "flying-spider-kicks",
+      "name": "Flying Spider Kicks",
+      "nameHu": "Repülő pókrúgás",
+      "category": "glutes",
+      "subcategory": "Rúgások",
+      "description": "Pókrúgás lebegő támasztó térddel.",
+      "setup": "Mint a Pókrúgásnál, a támasztó térd felemelve.",
+      "springs": "legalább 1 piros (nehéz)",
+      "muscles": [
+        "farizom",
+        "combfeszítő",
+        "középső farizom",
+        "haránt hasizom"
+      ],
+      "difficulty": "haladó",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "nehéz"
+    },
+    {
+      "id": "side-spider-kick",
+      "name": "Side Spider Kick",
+      "nameHu": "Oldalsó pókrúgás",
+      "category": "glutes",
+      "subcategory": "Rúgások",
+      "description": "Az egyik láb izometrikusan tart, a kocsin lévő láb lassan (4-es ütem) tolja ki és be a kocsit.",
+      "setup": "Oldalra nézve, dolgozó sarok a padlón a kocsi mellett a hátsó sarokhoz/szemhez, enyhén kifordított lábak (szumó helyzet).",
+      "springs": "legalább 1 piros (nehéz)",
+      "muscles": [
+        "farizom",
+        "combfeszítő",
+        "belső comb"
+      ],
+      "difficulty": "haladó",
+      "variations": [
+        "Side Spider Kick with a Twist",
+        "Side Spider Kick Pulse"
+      ],
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Gépen kívül – padló / gép mögött",
+      "springLoad": "nehéz"
+    },
+    {
+      "id": "mega-donkey-kicks",
+      "name": "Mega Donkey Kicks",
+      "nameHu": "Mega szamárrúgás",
+      "category": "glutes",
+      "subcategory": "Rúgások",
+      "aliases": [
+        "Donkey Kicks"
+      ],
+      "description": "Négykézláb a dolgozó lábbal hátra-felfelé tolod a kocsit – farizom fókusz.",
+      "setup": "Térdelés a kocsin hátrafelé nézve, kéz a harmadik piros vonalon, dolgozó láb a lábpárnán / C-rúdon.",
+      "springs": "legalább 1 piros (nehéz)",
+      "muscles": [
+        "farizom",
+        "combhajlító",
+        "haránt hasizom"
+      ],
+      "difficulty": "közép",
+      "variations": [
+        "Flying Mega Donkey Kicks"
+      ],
+      "sides": true,
+      "defaultDurationSec": 90,
+      "position": "Középen – kocsin",
+      "springLoad": "nehéz"
+    },
+    {
+      "id": "flying-mega-donkey-kicks",
+      "name": "Flying Mega Donkey Kicks",
+      "nameHu": "Repülő mega szamárrúgás",
+      "category": "glutes",
+      "subcategory": "Rúgások",
+      "description": "Mega szamárrúgás lebegő támasztó térddel.",
+      "setup": "Mint a Mega szamárrúgásnál, a támasztó térd lebeg.",
+      "springs": "legalább 1 piros (nehéz)",
+      "muscles": [
+        "farizom",
+        "combhajlító",
+        "haránt hasizom"
+      ],
+      "difficulty": "haladó",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "nehéz"
+    },
+    {
+      "id": "bungee-kicks",
+      "name": "Bungee Kicks",
+      "nameHu": "Bungee rúgás",
+      "category": "glutes",
+      "subcategory": "Rúgások",
+      "description": "Kb. 90°-os térddel a bungee-s lábat a plafon felé nyomod, csípő vízszintes.",
+      "setup": "Térdelés a kocsin hátrafelé nézve az első vonalon, bungee a dolgozó láb boltívén, alkar a kocsin.",
+      "springs": "legalább 1 sárga (csak stabilizáláshoz)",
+      "muscles": [
+        "farizom",
+        "combhajlító",
+        "combfeszítő",
+        "egyenes hasizom"
+      ],
+      "difficulty": "alap",
+      "variations": [
+        "Flying Bungee Kicks",
+        "Bungee Kick Hamstring Curl",
+        "Ellentétes kar nyújtással"
+      ],
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "stabilizáló"
+    },
+    {
+      "id": "flying-bungee-kicks",
+      "name": "Flying Bungee Kicks",
+      "nameHu": "Repülő bungee rúgás",
+      "category": "glutes",
+      "subcategory": "Rúgások",
+      "description": "Bungee rúgás lebegő támasztó térddel.",
+      "setup": "Mint a Bungee rúgásnál, támasztó térd felemelve.",
+      "springs": "legalább 1 sárga (csak stabilizáláshoz)",
+      "muscles": [
+        "farizom",
+        "combhajlító",
+        "haránt hasizom"
+      ],
+      "difficulty": "haladó",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "stabilizáló"
+    },
+    {
+      "id": "bungee-kick-hamstring-curl",
+      "name": "Bungee Kick Hamstring Curl",
+      "nameHu": "Bungee combhajlító-hajlítás",
+      "category": "glutes",
+      "subcategory": "Rúgások",
+      "aliases": [
+        "Bungee Hamstring Curls"
+      ],
+      "description": "Nyújtott lábból a sarkat a far felé húzod a bungee ellenében.",
+      "setup": "Mint a Bungee rúgásnál, a láb kinyújtva a testtől.",
+      "springs": "legalább 1 sárga (csak stabilizáláshoz)",
+      "muscles": [
+        "combhajlító",
+        "farizom"
+      ],
+      "difficulty": "közép",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "stabilizáló"
+    },
+    {
+      "id": "lateral-bungee-raise",
+      "name": "Lateral Bungee Raise",
+      "nameHu": "Oldalsó bungee lábemelés",
+      "category": "glutes",
+      "subcategory": "Rúgások",
+      "description": "Oldalfekvésben a lábat felemeled a bungee ellenében.",
+      "setup": "Oldalfekvés a kocsin a széllel párhuzamosan, bungee a dolgozó láb boltívén.",
+      "springs": "legalább 1 sárga (csak stabilizáláshoz)",
+      "muscles": [
+        "középső farizom",
+        "külső comb"
+      ],
+      "difficulty": "alap",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "stabilizáló"
+    },
+    {
+      "id": "carriage-kick",
+      "name": "Carriage Kick",
+      "nameHu": "Kocsirúgás",
+      "category": "glutes",
+      "subcategory": "Rúgások",
+      "description": "A hátsó lábbal kis, gyors rúgásokkal mozgatod a kocsit (kitörések kiegészítője).",
+      "setup": "Kitörés helyzetből, hátsó láb a kocsin.",
+      "springs": "1 sárga (könnyű)",
+      "muscles": [
+        "farizom",
+        "combhajlító",
+        "combfeszítő"
+      ],
+      "difficulty": "alap",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "hamstring-curls",
+      "name": "Hamstring Curls",
+      "nameHu": "Combhajlító-hajlítás",
+      "category": "glutes",
+      "subcategory": "Combhajlító",
+      "description": "Hídban tartott csípővel a sarkakkal húzod-tolod a kocsit.",
+      "setup": "Hanyatt a kocsin, sarok a fogantyúkon (keresztrúd pozíció), csípő hídban.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "combhajlító",
+        "farizom"
+      ],
+      "difficulty": "közép",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "mega-hamstring-curls",
+      "name": "Mega Hamstring Curls",
+      "nameHu": "Mega combhajlító-hajlítás",
+      "category": "glutes",
+      "subcategory": "Combhajlító",
+      "aliases": [
+        "Mega Hamstring Leg Curls"
+      ],
+      "description": "Híd helyzetben a sarkakkal kitolod és visszahúzod a kocsit.",
+      "setup": "Fej és lapocka a hátsó platformon, sarok a kocsin.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "combhajlító",
+        "farizom"
+      ],
+      "difficulty": "közép",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "reverse-mega-hamstring-curls",
+      "name": "Reverse Mega Hamstring Curls",
+      "nameHu": "Fordított mega combhajlító-hajlítás",
+      "category": "glutes",
+      "subcategory": "Combhajlító",
+      "aliases": [
+        "Reverse Mega Hamstring Leg Curls"
+      ],
+      "description": "A testtel a kocsin mozogva hajlítod a combhajlítót.",
+      "setup": "Ülés a kocsin hátrafelé nézve, láb a hátsó platform pántja alatt, fej-lapocka a kocsin.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "combhajlító",
+        "farizom"
+      ],
+      "difficulty": "haladó",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "glute-bridge",
+      "name": "Glute Bridge Hold",
+      "nameHu": "Csípőemelés tartással",
+      "category": "glutes",
+      "subcategory": "Combhajlító",
+      "description": "Csípőt felemeled, a tetején tartod és pulzálsz, farizom szorítással.",
+      "setup": "Hanyatt a kocsin, talp a platformon/fogantyún.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "farizom",
+        "combhajlító"
+      ],
+      "difficulty": "alap",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "side-lying-leg-press-footbar",
+      "name": "Side Lying Leg Press on the Footbar",
+      "nameHu": "Oldalfekvő lábtolás a rúdon",
+      "category": "glutes",
+      "subcategory": "Oldalfekvő & kagyló",
+      "description": "Oldalfekvésben a felső lábbal tolod el a kocsit.",
+      "setup": "Oldalfekvés a kocsin, dolgozó láb a fogantyún (T-rúd pozíció).",
+      "springs": "legalább 1 piros + 2 sárga",
+      "muscles": [
+        "farizom",
+        "középső farizom",
+        "combfeszítő"
+      ],
+      "difficulty": "közép",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "vegyes"
+    },
+    {
+      "id": "side-lying-leg-press-footstrap",
+      "name": "Side Lying Leg Press with the Footstrap",
+      "nameHu": "Oldalfekvő lábtolás lábpánttal",
+      "category": "glutes",
+      "subcategory": "Oldalfekvő & kagyló",
+      "description": "Oldalfekvő lábtolás a pánt ellenében.",
+      "setup": "Oldalfekvés, dolgozó láb a lábpántban.",
+      "springs": "legalább 1 piros (nehéz)",
+      "muscles": [
+        "farizom",
+        "középső farizom"
+      ],
+      "difficulty": "közép",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "nehéz"
+    },
+    {
+      "id": "side-lying-leg-sweep",
+      "name": "Side Lying Leg Sweep with the Footstrap",
+      "nameHu": "Oldalfekvő lábsöprés lábpánttal",
+      "category": "glutes",
+      "subcategory": "Oldalfekvő & kagyló",
+      "description": "Ívben előre-hátra söpröd a lábat a pánt ellenében.",
+      "setup": "Oldalfekvés, dolgozó láb a lábpántban.",
+      "springs": "legalább 4 sárga (könnyű)",
+      "muscles": [
+        "középső farizom",
+        "farizom",
+        "combhajlító"
+      ],
+      "difficulty": "közép",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "clamshell",
+      "name": "Clamshell",
+      "nameHu": "Kagyló",
+      "category": "glutes",
+      "subcategory": "Oldalfekvő & kagyló",
+      "description": "Behajlított térddel a térdet nyitod a pánt ellenében.",
+      "setup": "Oldalfekvés, dolgozó láb a lábpántban (Lagree West változat: pánt a combon).",
+      "springs": "legalább 1 piros (nehéz)",
+      "muscles": [
+        "középső farizom",
+        "külső comb",
+        "farizom"
+      ],
+      "difficulty": "alap",
+      "variations": [
+        "Broken Clamshell"
+      ],
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "nehéz"
+    },
+    {
+      "id": "broken-clamshell",
+      "name": "Broken Clamshell",
+      "nameHu": "Tört kagyló",
+      "category": "glutes",
+      "subcategory": "Oldalfekvő & kagyló",
+      "description": "Kagyló, amelyben a nyitás után a lábat ki is nyújtod.",
+      "setup": "Mint a Kagylónál.",
+      "springs": "legalább 1 piros (nehéz)",
+      "muscles": [
+        "középső farizom",
+        "külső comb",
+        "farizom"
+      ],
+      "difficulty": "közép",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "nehéz"
+    },
+    {
+      "id": "standing-inner-thighs",
+      "name": "Standing Inner Thighs",
+      "nameHu": "Álló belső comb",
+      "category": "thighs",
+      "subcategory": "Belső comb",
+      "description": "Terpeszből a kocsit a platform felé húzod a belső combbal, lassan engedsz.",
+      "setup": "Oldalra nézve, dolgozó láb az elülső platformon, másik lábujj a kocsin az első piros vonalon.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "belső comb",
+        "combfeszítő"
+      ],
+      "difficulty": "alap",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Oldalt – a géppel szemben oldalra fordulva",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "reverse-standing-inner-thighs",
+      "name": "Reverse Standing Inner Thighs",
+      "nameHu": "Fordított álló belső comb",
+      "category": "thighs",
+      "subcategory": "Belső comb",
+      "description": "Belső comb a hátsó platformról.",
+      "setup": "Állás a hátsó platformon oldalra nézve, másik láb a kocsi hátsó S-pántjában, piros kábel a kézben.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "belső comb",
+        "combfeszítő"
+      ],
+      "difficulty": "közép",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "reverse-kneeling-inner-thighs",
+      "name": "Reverse Kneeling Inner Thighs",
+      "nameHu": "Fordított térdelő belső comb",
+      "category": "thighs",
+      "subcategory": "Belső comb",
+      "description": "Térdelve a kocsit a belső combbal húzod be.",
+      "setup": "Egyik térd a hátsó platformon, másik a kocsi S-pántjánál.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "belső comb",
+        "egyenes hasizom"
+      ],
+      "difficulty": "közép",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "standing-outer-thighs",
+      "name": "Standing Outer Thighs",
+      "nameHu": "Álló külső comb",
+      "category": "thighs",
+      "subcategory": "Külső comb & korcsolya",
+      "description": "Külső comb- és középső farizom-munka oldalirányú tolással.",
+      "setup": "Oldalra nézve, dolgozó láb az elülső platformon a platform S-pánt alatt, másik láb a kocsi S-pánt alatt.",
+      "springs": "legalább 1 piros (nehéz)",
+      "muscles": [
+        "külső comb",
+        "középső farizom"
+      ],
+      "difficulty": "közép",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Oldalt – a géppel szemben oldalra fordulva",
+      "springLoad": "nehéz"
+    },
+    {
+      "id": "skater",
+      "name": "Skater",
+      "nameHu": "Korcsolyázó",
+      "category": "thighs",
+      "subcategory": "Külső comb & korcsolya",
+      "aliases": [
+        "Skating"
+      ],
+      "description": "Korcsolyázó mozdulattal oldalra tolod ki a kocsit, mély guggolásból.",
+      "setup": "Oldalra nézve, dolgozó láb az elülső platform szélén, másik láb a kocsi szélén a pánt alatt.",
+      "springs": "legalább 1 piros (nehéz)",
+      "muscles": [
+        "középső farizom",
+        "farizom",
+        "combfeszítő",
+        "külső comb"
+      ],
+      "difficulty": "közép",
+      "variations": [
+        "Baby Skater"
+      ],
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Oldalt – a géppel szemben oldalra fordulva",
+      "springLoad": "nehéz"
+    },
+    {
+      "id": "baby-skater",
+      "name": "Baby Skater",
+      "nameHu": "Kis korcsolyázó",
+      "category": "thighs",
+      "subcategory": "Külső comb & korcsolya",
+      "description": "Kisebb mozgástartományú korcsolyázó.",
+      "setup": "Oldalra nézve, dolgozó láb az elülső platform keskeny szélén, másik a kocsi elülső szélén.",
+      "springs": "legalább 1 piros (nehéz)",
+      "muscles": [
+        "középső farizom",
+        "farizom",
+        "combfeszítő"
+      ],
+      "difficulty": "alap",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Oldalt – a géppel szemben oldalra fordulva",
+      "springLoad": "nehéz"
+    },
+    {
+      "id": "side-kicks",
+      "name": "Side Kicks",
+      "nameHu": "Oldalrúgás",
+      "category": "thighs",
+      "subcategory": "Külső comb & korcsolya",
+      "description": "Padlón álló lábbal, a másik lábbal oldalra rúgsz a kocsival.",
+      "setup": "Oldalra nézve, dolgozó láb a padlón a platform előtt, másik a kocsi elülső szélén.",
+      "springs": "legalább 1 piros (nehéz)",
+      "muscles": [
+        "középső farizom",
+        "külső comb",
+        "farizom"
+      ],
+      "difficulty": "közép",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Gépen kívül – padló / gép mögött",
+      "springLoad": "nehéz"
+    },
+    {
+      "id": "light-squat",
+      "name": "Light Squat",
+      "nameHu": "Könnyű guggolás",
+      "category": "thighs",
+      "subcategory": "Guggolások",
+      "description": "Terpesz guggolás, a kocsit könnyű rugón kontrollálod.",
+      "setup": "Oldalra nézve, egyik láb az elülső platformon, másik a kocsin az első piros vonalon.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "combfeszítő",
+        "farizom",
+        "belső comb"
+      ],
+      "difficulty": "alap",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Oldalt – a géppel szemben oldalra fordulva",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "super-squat",
+      "name": "Super Squat",
+      "nameHu": "Szuper guggolás",
+      "category": "thighs",
+      "subcategory": "Guggolások",
+      "description": "Széles guggolás a hátsó platformról kábellel.",
+      "setup": "Állás a hátsó platformon oldalra nézve piros kábellel, másik láb a kocsi hátsó vonalán / S-pántban.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "combfeszítő",
+        "farizom",
+        "belső comb"
+      ],
+      "difficulty": "közép",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "narrow-squat",
+      "name": "Narrow Squat",
+      "nameHu": "Szűk guggolás",
+      "category": "thighs",
+      "subcategory": "Guggolások",
+      "description": "Szűk terpeszű guggolás nehéz rugón.",
+      "setup": "Oldalra nézve, egyik láb az elülső platform szélén, másik a kocsin az 1-es jelnél.",
+      "springs": "legalább 1 piros (nehéz)",
+      "muscles": [
+        "combfeszítő",
+        "farizom"
+      ],
+      "difficulty": "közép",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Oldalt – a géppel szemben oldalra fordulva",
+      "springLoad": "nehéz"
+    },
+    {
+      "id": "heavy-squat",
+      "name": "Heavy Squat",
+      "nameHu": "Nehéz guggolás",
+      "category": "thighs",
+      "subcategory": "Guggolások",
+      "description": "Mély guggolás nehéz rugón, a kocsi kifelé húz.",
+      "setup": "Oldalra nézve, egyik láb az elülső platformon, másik a kocsin.",
+      "springs": "legalább 1 piros (nehéz)",
+      "muscles": [
+        "combfeszítő",
+        "farizom",
+        "belső comb"
+      ],
+      "difficulty": "közép",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Oldalt – a géppel szemben oldalra fordulva",
+      "springLoad": "nehéz"
+    },
+    {
+      "id": "giant-squats",
+      "name": "Giant Squats",
+      "nameHu": "Óriás guggolás",
+      "category": "thighs",
+      "subcategory": "Guggolások",
+      "description": "Guggolás kábelellenállással a gép mögött.",
+      "setup": "Állás a gép mögött előre nézve, rövid piros kábelekkel.",
+      "springs": "legalább 2 sárga (könnyű)",
+      "muscles": [
+        "combfeszítő",
+        "farizom"
+      ],
+      "difficulty": "közép",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Gépen kívül – padló / gép mögött",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "single-leg-squat",
+      "name": "Single Leg Squat",
+      "nameHu": "Egylábas guggolás",
+      "category": "thighs",
+      "subcategory": "Guggolások",
+      "description": "Egylábas guggolás a hátsó platform szélén, egyensúllyal.",
+      "setup": "Állás a hátsó platformon piros kábelekkel, dolgozó láb a platformon, másik láb mögötte lóg.",
+      "springs": "legalább 2 sárga + 1 piros",
+      "muscles": [
+        "combfeszítő",
+        "farizom",
+        "középső farizom"
+      ],
+      "difficulty": "haladó",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "vegyes"
+    },
+    {
+      "id": "deadlift",
+      "name": "Deadlift",
+      "nameHu": "Felhúzás",
+      "category": "thighs",
+      "subcategory": "Guggolások",
+      "description": "Egylábas csípőhajlítás (felhúzás) kábellel.",
+      "setup": "Mint az Egylábas guggolásnál.",
+      "springs": "legalább 2 sárga + 1 piros",
+      "muscles": [
+        "combhajlító",
+        "farizom",
+        "hátfeszítők"
+      ],
+      "difficulty": "haladó",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "vegyes"
+    },
+    {
+      "id": "tailbone-biceps-curl",
+      "name": "Tailbone Biceps Curl",
+      "nameHu": "Farcsonton ülő bicepszhajlítás",
+      "category": "arms",
+      "subcategory": "Bicepsz",
+      "description": "Hátradőlt helyzetben bicepszhajlítás; a has is dolgozik.",
+      "setup": "Ülés a kocsin hátrafelé nézve, hosszú fekete kábelekkel, farcsonton egyensúlyozva.",
+      "springs": "legalább 4 sárga (könnyű)",
+      "muscles": [
+        "bicepsz",
+        "egyenes hasizom"
+      ],
+      "difficulty": "közép",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "giant-biceps-curl",
+      "name": "Giant Biceps Curl",
+      "nameHu": "Óriás bicepszhajlítás",
+      "category": "arms",
+      "subcategory": "Bicepsz",
+      "description": "Álló bicepszhajlítás kábelekkel.",
+      "setup": "Állás a gép mögött előre nézve, rövid piros kábelek.",
+      "springs": "legalább 2 sárga (könnyű)",
+      "muscles": [
+        "bicepsz"
+      ],
+      "difficulty": "alap",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Gépen kívül – padló / gép mögött",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "lying-biceps-curl",
+      "name": "Lying Biceps Curl",
+      "nameHu": "Fekvő bicepszhajlítás",
+      "category": "arms",
+      "subcategory": "Bicepsz",
+      "description": "Fekve, a kocsit a kábelekkel húzod bicepszhajlítással.",
+      "setup": "Hanyatt a kocsin, fej elöl, hosszú fekete kábelek.",
+      "springs": "legalább 1 piros (nehéz)",
+      "muscles": [
+        "bicepsz"
+      ],
+      "difficulty": "közép",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "nehéz"
+    },
+    {
+      "id": "kneeling-biceps-pulldown",
+      "name": "Kneeling Biceps Pulldown",
+      "nameHu": "Térdelő bicepsz lehúzás",
+      "category": "arms",
+      "subcategory": "Bicepsz",
+      "description": "Térdelve a kocsit a karokkal a platform felé húzod, bicepsz fókusz.",
+      "setup": "Térdelés a kocsin hátrafelé nézve, kéz a hátsó fogantyún vagy szivacs fogantyún.",
+      "springs": "2–3 sárga (könnyű)",
+      "muscles": [
+        "bicepsz",
+        "széles hátizom"
+      ],
+      "difficulty": "közép",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "kneeling-biceps-curl",
+      "name": "Kneeling Biceps Curl",
+      "nameHu": "Térdelő bicepszhajlítás",
+      "category": "arms",
+      "subcategory": "Bicepsz",
+      "description": "Térdelő bicepszhajlítás kábellel.",
+      "setup": "Térdelés a kocsin hátrafelé nézve, hosszú fekete kábelek.",
+      "springs": "legalább 3 sárga (könnyű)",
+      "muscles": [
+        "bicepsz",
+        "egyenes hasizom"
+      ],
+      "difficulty": "alap",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "mega-preacher-curl",
+      "name": "Mega Preacher Curl",
+      "nameHu": "Mega papi bicepszhajlítás",
+      "category": "arms",
+      "subcategory": "Bicepsz",
+      "description": "Megtámasztott felkarral végzett bicepszhajlítás.",
+      "setup": "Térdelés/ülés a kocsin, könyök megtámasztva, kábelek a kézben.",
+      "springs": "legalább 3 sárga (könnyű)",
+      "muscles": [
+        "bicepsz"
+      ],
+      "difficulty": "közép",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "kneeling-triceps-pulldown",
+      "name": "Kneeling Triceps Pulldown",
+      "nameHu": "Térdelő tricepsz lehúzás",
+      "category": "arms",
+      "subcategory": "Tricepsz",
+      "description": "Nyújtott könyökkel lefelé nyomod a fogantyút, tricepsz.",
+      "setup": "Térdelés a kocsin hátrafelé nézve, tenyér lefelé a szivacs fogantyún.",
+      "springs": "2–3 sárga (könnyű)",
+      "muscles": [
+        "tricepsz",
+        "széles hátizom"
+      ],
+      "difficulty": "közép",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "kneeling-triceps-extension",
+      "name": "Kneeling Triceps Extension",
+      "nameHu": "Térdelő tricepsz nyújtás",
+      "category": "arms",
+      "subcategory": "Tricepsz",
+      "description": "Fej fölötti tricepsz nyújtás kábellel.",
+      "setup": "Térdelés (vagy ülés) a kocsin előre nézve, hosszú fekete kábelek.",
+      "springs": "legalább 3 sárga (könnyű)",
+      "muscles": [
+        "tricepsz"
+      ],
+      "difficulty": "alap",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "giant-triceps-extension",
+      "name": "Giant Triceps Extension",
+      "nameHu": "Óriás tricepsz nyújtás",
+      "category": "arms",
+      "subcategory": "Tricepsz",
+      "description": "Tricepsz nyújtás a hátsó platformról.",
+      "setup": "Ülés a hátsó platformon hátrafelé nézve, rövid piros kábelek.",
+      "springs": "legalább 2 sárga (könnyű)",
+      "muscles": [
+        "tricepsz"
+      ],
+      "difficulty": "közép",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "triceps-dips",
+      "name": "Triceps Dips",
+      "nameHu": "Tricepsz tolódzkodás",
+      "category": "arms",
+      "subcategory": "Tricepsz",
+      "description": "Hátsó támaszban a könyököt hajlítod és nyújtod.",
+      "setup": "Kéz a gépen, láb a padlón.",
+      "springs": "legalább 1 sárga (csak stabilizáláshoz)",
+      "muscles": [
+        "tricepsz",
+        "váll"
+      ],
+      "difficulty": "alap",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Gépen kívül – padló / gép mögött",
+      "springLoad": "stabilizáló"
+    },
+    {
+      "id": "swimming-triceps-press",
+      "name": "Swimming Triceps Press",
+      "nameHu": "Úszó tricepsznyomás",
+      "category": "arms",
+      "subcategory": "Tricepsz",
+      "description": "Hason fekve, ‘úszó’ helyzetben hátra nyomod a kábeleket.",
+      "setup": "Hason a kocsin hátrafelé nézve, hosszú fekete kábelek.",
+      "springs": "legalább 1 piros (nehéz)",
+      "muscles": [
+        "tricepsz",
+        "hátsó váll",
+        "hátfeszítők"
+      ],
+      "difficulty": "közép",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "nehéz"
+    },
+    {
+      "id": "lying-triceps-press",
+      "name": "Lying Triceps Press",
+      "nameHu": "Fekvő tricepsznyomás",
+      "category": "arms",
+      "subcategory": "Tricepsz",
+      "description": "Fekve a karokat lenyomod a kábelek ellenében.",
+      "setup": "Hanyatt a kocsin, hosszú fekete kábelek.",
+      "springs": "legalább 1 piros (nehéz)",
+      "muscles": [
+        "tricepsz",
+        "széles hátizom"
+      ],
+      "difficulty": "közép",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "nehéz"
+    },
+    {
+      "id": "triceps-press-handlebars",
+      "name": "Triceps Press on the Handlebars",
+      "nameHu": "Tricepsznyomás a fogantyún",
+      "category": "arms",
+      "subcategory": "Tricepsz",
+      "description": "Előredőlt támaszban szűk könyökkel tricepsz-nyomás.",
+      "setup": "Térdelés a kocsin előre nézve, lábfej a zsebekben, kéz az íves elülső fogantyún.",
+      "springs": "legalább 1 piros (nehéz)",
+      "muscles": [
+        "tricepsz",
+        "haránt hasizom"
+      ],
+      "difficulty": "közép",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "nehéz"
+    },
+    {
+      "id": "flying-push-ups",
+      "name": "Flying Push-Ups",
+      "nameHu": "Repülő fekvőtámasz",
+      "category": "arms",
+      "subcategory": "Tricepsz",
+      "description": "Nyújtott testtel, a kocsit kitolva fekvőtámasz.",
+      "setup": "Térdelés előre nézve, lábfej a zsebekben, kéz az íves fogantyún, lábak kinyújtva.",
+      "springs": "legalább 1 piros (nehéz)",
+      "muscles": [
+        "mellizom",
+        "tricepsz",
+        "váll",
+        "haránt hasizom"
+      ],
+      "difficulty": "haladó",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "nehéz"
+    },
+    {
+      "id": "sexy-back",
+      "name": "Sexy Back",
+      "nameHu": "Sexy Back (hátsó váll / hát)",
+      "category": "back-chest-shoulders",
+      "subcategory": "Hát",
+      "description": "Előredőlt helyzetben a kábeleket oldalra-hátra húzod, lapockazárással.",
+      "setup": "Térdelés hátrafelé nézve, csípőből előredőlve, hosszú fekete fogantyúk.",
+      "springs": "legalább 3 sárga (könnyű)",
+      "muscles": [
+        "felső hát",
+        "hátsó váll",
+        "széles hátizom"
+      ],
+      "difficulty": "közép",
+      "variations": [
+        "Leaning Sexy Back",
+        "Giant Sexy Back"
+      ],
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "leaning-sexy-back",
+      "name": "Leaning Sexy Back",
+      "nameHu": "Hátradőlő Sexy Back",
+      "category": "back-chest-shoulders",
+      "subcategory": "Hát",
+      "description": "Sexy Back hátradőlt törzzsel – a has is dolgozik.",
+      "setup": "Térdelés hátrafelé nézve, lábujj az elülső pánt alatt, hátradőlve.",
+      "springs": "legalább 3 sárga (könnyű)",
+      "muscles": [
+        "felső hát",
+        "hátsó váll",
+        "egyenes hasizom"
+      ],
+      "difficulty": "haladó",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "giant-sexy-back",
+      "name": "Giant Sexy Back",
+      "nameHu": "Óriás Sexy Back",
+      "category": "back-chest-shoulders",
+      "subcategory": "Hát",
+      "description": "Álló Sexy Back kábellel.",
+      "setup": "Állás a gép mögött előre nézve, rövid piros kábelek.",
+      "springs": "legalább 2 sárga (könnyű)",
+      "muscles": [
+        "felső hát",
+        "hátsó váll"
+      ],
+      "difficulty": "közép",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Gépen kívül – padló / gép mögött",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "kneeling-lat-pulldown",
+      "name": "Kneeling Lat Pulldown",
+      "nameHu": "Térdelő hátizom lehúzás",
+      "category": "back-chest-shoulders",
+      "subcategory": "Hát",
+      "aliases": [
+        "Lat Pull Downs"
+      ],
+      "description": "A karokkal a kocsit a platform felé húzod a széles hátizommal.",
+      "setup": "Térdelés a kocsin hátrafelé nézve, széles fogás a hátsó fogantyún.",
+      "springs": "legalább 2 sárga (könnyű)",
+      "muscles": [
+        "széles hátizom",
+        "felső hát"
+      ],
+      "difficulty": "alap",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "mega-lats-pulldown",
+      "name": "Mega Lats Pulldown",
+      "nameHu": "Mega hátizom lehúzás",
+      "category": "back-chest-shoulders",
+      "subcategory": "Hát",
+      "description": "Nyújtott karral a kábeleket a test mellé húzod.",
+      "setup": "Hanyatt/ülve a kocsin, hosszú kábelek.",
+      "springs": "legalább 3 sárga (könnyű)",
+      "muscles": [
+        "széles hátizom",
+        "tricepsz"
+      ],
+      "difficulty": "közép",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "seated-row",
+      "name": "Seated Row",
+      "nameHu": "Ülő evezés",
+      "category": "back-chest-shoulders",
+      "subcategory": "Hát",
+      "description": "Ülő evezés: lapocka hátra, majd könyök hátra.",
+      "setup": "Ülés a kocsin hátrafelé nézve, hosszú fekete kábelek.",
+      "springs": "2 piros (nehéz)",
+      "muscles": [
+        "felső hát",
+        "széles hátizom",
+        "bicepsz"
+      ],
+      "difficulty": "alap",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "nehéz"
+    },
+    {
+      "id": "one-arm-row",
+      "name": "One-Arm Row",
+      "nameHu": "Egykaros evezés",
+      "category": "back-chest-shoulders",
+      "subcategory": "Hát",
+      "description": "Egykaros evezés anti-rotációs törzsmunkával.",
+      "setup": "Térdelés/kitörés a kocsin, egy kábel a kézben.",
+      "springs": "legalább 2 sárga (könnyű)",
+      "muscles": [
+        "széles hátizom",
+        "felső hát",
+        "ferde hasizom"
+      ],
+      "difficulty": "közép",
+      "sides": true,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "mega-rows",
+      "name": "Mega Rows",
+      "nameHu": "Mega evezés",
+      "category": "back-chest-shoulders",
+      "subcategory": "Hát",
+      "description": "Evezés a kocsin ülve, nagy mozgástartománnyal.",
+      "setup": "Ülés a kocsin, kábelek a kézben.",
+      "springs": "legalább 3 sárga (könnyű)",
+      "muscles": [
+        "felső hát",
+        "széles hátizom"
+      ],
+      "difficulty": "közép",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "swimmer",
+      "name": "Swimmer",
+      "nameHu": "Úszó",
+      "category": "back-chest-shoulders",
+      "subcategory": "Hát",
+      "description": "Hason fekve úszómozdulattal húzod a kábeleket, hátfeszítő-munkával.",
+      "setup": "Hason a kocsin hátrafelé nézve, hosszú fekete fogantyúk.",
+      "springs": "legalább 4 sárga (könnyű)",
+      "muscles": [
+        "felső hát",
+        "hátfeszítők",
+        "hátsó váll"
+      ],
+      "difficulty": "közép",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "sphinx",
+      "name": "Sphinx",
+      "nameHu": "Szfinx",
+      "category": "back-chest-shoulders",
+      "subcategory": "Hát",
+      "description": "Szfinx helyzetből a karokkal tolod-húzod a kocsit.",
+      "setup": "Térdelés a kocsin hátrafelé nézve, kéz a hátsó platform fogantyúin.",
+      "springs": "legalább 2 sárga (könnyű)",
+      "muscles": [
+        "széles hátizom",
+        "tricepsz",
+        "haránt hasizom"
+      ],
+      "difficulty": "közép",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "chest-opener",
+      "name": "Chest Opener",
+      "nameHu": "Mellnyitás",
+      "category": "back-chest-shoulders",
+      "subcategory": "Mell",
+      "description": "Karokat oldalra nyitod, a mellkas nyílik, hátsó váll dolgozik.",
+      "setup": "Térdelés a kocsin hátrafelé nézve, hosszú fekete kábelek.",
+      "springs": "legalább 3 sárga (könnyű)",
+      "muscles": [
+        "hátsó váll",
+        "felső hát",
+        "mellizom"
+      ],
+      "difficulty": "alap",
+      "variations": [
+        "Giant Chest Opener"
+      ],
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "giant-chest-opener",
+      "name": "Giant Chest Opener",
+      "nameHu": "Óriás mellnyitás",
+      "category": "back-chest-shoulders",
+      "subcategory": "Mell",
+      "description": "Álló mellnyitás.",
+      "setup": "Állás a gép mögött előre nézve, rövid piros kábelek.",
+      "springs": "legalább 2 sárga (könnyű)",
+      "muscles": [
+        "hátsó váll",
+        "felső hát"
+      ],
+      "difficulty": "alap",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Gépen kívül – padló / gép mögött",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "newspaper",
+      "name": "Newspaper",
+      "nameHu": "Újság",
+      "category": "back-chest-shoulders",
+      "subcategory": "Mell",
+      "description": "Kábeleket kifelé húzod (mintha újságot nyitnál), majd kontrolláltan vissza; hátsó deltoid.",
+      "setup": "Térdelés hátrafelé nézve, keresztezett kábelek ellentétes kézben, könyök 90°.",
+      "springs": "3–4 sárga (könnyű)",
+      "muscles": [
+        "hátsó váll",
+        "felső hát"
+      ],
+      "difficulty": "közép",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "mega-chest-fly",
+      "name": "Mega Chest Fly",
+      "nameHu": "Mega mellizom tárogatás",
+      "category": "back-chest-shoulders",
+      "subcategory": "Mell",
+      "description": "Tárogatás: nyitott karokat a mellkas előtt zársz.",
+      "setup": "Ülés a kocsin előre nézve, lábfej az elülső pánt alatt, hosszú fekete kábelek.",
+      "springs": "legalább 4 sárga (könnyű)",
+      "muscles": [
+        "mellizom",
+        "váll",
+        "egyenes hasizom"
+      ],
+      "difficulty": "közép",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "giant-chest-press",
+      "name": "Giant Chest Press",
+      "nameHu": "Óriás mellnyomás",
+      "category": "back-chest-shoulders",
+      "subcategory": "Mell",
+      "aliases": [
+        "Giant Chess Press"
+      ],
+      "description": "Híd/asztal helyzetben mellnyomás kábellel.",
+      "setup": "Ülés a hátsó platformon hátrafelé nézve, piros fogantyúk, törzs asztal helyzetbe emelve.",
+      "springs": "legalább 4 sárga (könnyű)",
+      "muscles": [
+        "mellizom",
+        "tricepsz",
+        "farizom"
+      ],
+      "difficulty": "haladó",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "chest-press-c-curve",
+      "name": "Chest Press on C-Curve Bar",
+      "nameHu": "Mellnyomás a C-íves rúdon",
+      "category": "back-chest-shoulders",
+      "subcategory": "Mell",
+      "description": "Előredőlt támaszban mellnyomás a fogantyún.",
+      "setup": "Térdelés a kocsin előre nézve, lábfej a zsebekben, T-rúd kéztartás.",
+      "springs": "legalább 1 piros (nehéz)",
+      "muscles": [
+        "mellizom",
+        "tricepsz",
+        "váll"
+      ],
+      "difficulty": "közép",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Elöl – elülső platform",
+      "springLoad": "nehéz"
+    },
+    {
+      "id": "tree-hugger",
+      "name": "Tree Hugger",
+      "nameHu": "Faölelő",
+      "category": "back-chest-shoulders",
+      "subcategory": "Mell",
+      "description": "Íves karokkal ‘átöleled a fát’ – mell és elülső váll.",
+      "setup": "Térdelés a kocsin előre nézve, hosszú fekete kábelek.",
+      "springs": "legalább 3 sárga (könnyű)",
+      "muscles": [
+        "mellizom",
+        "váll"
+      ],
+      "difficulty": "alap",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "kneeling-shoulder-press",
+      "name": "Kneeling Shoulder Press",
+      "nameHu": "Térdelő vállnyomás",
+      "category": "back-chest-shoulders",
+      "subcategory": "Váll",
+      "description": "Fej fölé nyomás kábellel.",
+      "setup": "Térdelés a kocsin előre nézve, hosszú fekete kábelek.",
+      "springs": "legalább 3 sárga (könnyű)",
+      "muscles": [
+        "váll",
+        "tricepsz"
+      ],
+      "difficulty": "alap",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "giant-shoulder-press",
+      "name": "Giant Shoulder Press",
+      "nameHu": "Óriás vállnyomás",
+      "category": "back-chest-shoulders",
+      "subcategory": "Váll",
+      "description": "Ülő vállnyomás.",
+      "setup": "Ülés a hátsó platformon hátrafelé nézve, rövid piros kábelek.",
+      "springs": "legalább 2 sárga (könnyű)",
+      "muscles": [
+        "váll",
+        "tricepsz"
+      ],
+      "difficulty": "alap",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "lying-shoulder-press",
+      "name": "Lying Shoulder Press",
+      "nameHu": "Fekvő vállnyomás",
+      "category": "back-chest-shoulders",
+      "subcategory": "Váll",
+      "description": "Fekve a fogantyút tolva a kocsit eltolod.",
+      "setup": "Hanyatt a kocsin, kéz az íves elülső fogantyún.",
+      "springs": "legalább 1 piros (nehéz)",
+      "muscles": [
+        "váll",
+        "tricepsz",
+        "mellizom"
+      ],
+      "difficulty": "közép",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "nehéz"
+    },
+    {
+      "id": "giant-lateral-raise",
+      "name": "Giant Lateral Raise",
+      "nameHu": "Óriás oldalemelés",
+      "category": "back-chest-shoulders",
+      "subcategory": "Váll",
+      "description": "Oldalemelés kábellel.",
+      "setup": "Állás a gép mögött, rövid piros kábelek.",
+      "springs": "legalább 2 sárga (könnyű)",
+      "muscles": [
+        "váll"
+      ],
+      "difficulty": "alap",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Gépen kívül – padló / gép mögött",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "arm-circles",
+      "name": "Arm Circles",
+      "nameHu": "Karkörzés",
+      "category": "back-chest-shoulders",
+      "subcategory": "Váll",
+      "description": "Kábelekkel kis és nagy karkörzések.",
+      "setup": "Térdelés a kocsin hátrafelé nézve, hosszú fekete kábelek.",
+      "springs": "legalább 2 sárga (könnyű)",
+      "muscles": [
+        "váll",
+        "hátsó váll"
+      ],
+      "difficulty": "alap",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "serve-the-platter",
+      "name": "Serve the Platter",
+      "nameHu": "Tálca felszolgálás",
+      "category": "back-chest-shoulders",
+      "subcategory": "Váll",
+      "description": "Tenyér felfelé, a karokat előre nyújtod, mintha tálcát kínálnál.",
+      "setup": "Térdelés a kocsin előre nézve, hosszú fekete kábelek.",
+      "springs": "legalább 3 sárga (könnyű)",
+      "muscles": [
+        "váll",
+        "bicepsz",
+        "mellizom"
+      ],
+      "difficulty": "alap",
+      "variations": [
+        "Giant Serve the Platter",
+        "Giant Reverse Serve the Platter"
+      ],
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "giant-serve-the-platter",
+      "name": "Giant Serve the Platter",
+      "nameHu": "Óriás tálca felszolgálás",
+      "category": "back-chest-shoulders",
+      "subcategory": "Váll",
+      "description": "Tálca felszolgálás a hátsó platformról.",
+      "setup": "Térdelés a hátsó platformon előre nézve, rövid piros kábelek.",
+      "springs": "legalább 2 sárga (könnyű)",
+      "muscles": [
+        "váll",
+        "bicepsz"
+      ],
+      "difficulty": "közép",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "giant-reverse-serve-the-platter",
+      "name": "Giant Reverse Serve the Platter",
+      "nameHu": "Óriás fordított tálca felszolgálás",
+      "category": "back-chest-shoulders",
+      "subcategory": "Váll",
+      "description": "Fordított irányú tálca felszolgálás.",
+      "setup": "Ülés a hátsó platformon hátrafelé nézve, rövid piros kábelek.",
+      "springs": "legalább 2 sárga (könnyű)",
+      "muscles": [
+        "váll",
+        "bicepsz"
+      ],
+      "difficulty": "közép",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Hátul – hátsó platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "tailbone-angel",
+      "name": "Tailbone Angel",
+      "nameHu": "Farcsonton ülő angyal",
+      "category": "back-chest-shoulders",
+      "subcategory": "Váll",
+      "description": "Hátradőlt ülésben ‘angyal’ karmozdulat oldalra-fel.",
+      "setup": "Ülés a kocsin előre nézve, hosszú fekete kábelek, farcsonton egyensúly.",
+      "springs": "legalább 3 sárga (könnyű)",
+      "muscles": [
+        "váll",
+        "felső hát",
+        "egyenes hasizom"
+      ],
+      "difficulty": "közép",
+      "variations": [
+        "Reverse Tailbone Angel"
+      ],
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "reverse-tailbone-angel",
+      "name": "Reverse Tailbone Angel",
+      "nameHu": "Fordított farcsonton ülő angyal",
+      "category": "back-chest-shoulders",
+      "subcategory": "Váll",
+      "description": "Angyal karmozdulat fordított irányban.",
+      "setup": "Ülés a kocsin hátrafelé nézve, hosszú fekete kábelek.",
+      "springs": "legalább 3 sárga (könnyű)",
+      "muscles": [
+        "váll",
+        "felső hát",
+        "egyenes hasizom"
+      ],
+      "difficulty": "közép",
+      "sides": false,
+      "defaultDurationSec": 60,
+      "position": "Középen – kocsin",
+      "springLoad": "könnyű"
+    },
+    {
+      "id": "downward-dog-stretch",
+      "name": "Downward Dog Stretch",
+      "nameHu": "Lefelé néző kutya nyújtás",
+      "category": "stretch",
+      "subcategory": "Nyújtások",
+      "description": "Kéz a platformon, láb a kocsin: vádli, combhajlító, váll nyújtása.",
+      "setup": "Elöl – elülső platform.",
+      "springs": "tetszőleges / rugó csak stabilizáláshoz",
+      "muscles": [
+        "vádli",
+        "combhajlító",
+        "váll"
+      ],
+      "difficulty": "alap",
+      "sides": false,
+      "defaultDurationSec": 30,
+      "position": "Elöl – elülső platform",
+      "springLoad": "stabilizáló"
+    },
+    {
+      "id": "pigeon-stretch",
+      "name": "Pigeon Stretch",
+      "nameHu": "Galamb nyújtás",
+      "category": "stretch",
+      "subcategory": "Nyújtások",
+      "description": "Galamb helyzet a kocsin/platformon: far és csípő külső rotátorainak nyújtása.",
+      "setup": "Középen – kocsin.",
+      "springs": "tetszőleges / rugó csak stabilizáláshoz",
+      "muscles": [
+        "farizom",
+        "középső farizom"
+      ],
+      "difficulty": "alap",
+      "sides": true,
+      "defaultDurationSec": 30,
+      "position": "Középen – kocsin",
+      "springLoad": "stabilizáló"
+    },
+    {
+      "id": "psoas-stretch",
+      "name": "Psoas Stretch",
+      "nameHu": "Csípőhajlító nyújtás",
+      "category": "stretch",
+      "subcategory": "Nyújtások",
+      "description": "Térdelő kitörés helyzet, a hátsó csípő elöl nyílik.",
+      "setup": "Elöl – elülső platform.",
+      "springs": "tetszőleges / rugó csak stabilizáláshoz",
+      "muscles": [
+        "csípőhajlító",
+        "combfeszítő"
+      ],
+      "difficulty": "alap",
+      "sides": true,
+      "defaultDurationSec": 30,
+      "position": "Elöl – elülső platform",
+      "springLoad": "stabilizáló"
+    },
+    {
+      "id": "scissor-stretch",
+      "name": "Scissor Stretch",
+      "nameHu": "Olló nyújtás",
+      "category": "stretch",
+      "subcategory": "Nyújtások",
+      "description": "Ollóállásban, egyik láb platformon, másik kocsin – combhajlító és csípőhajlító.",
+      "setup": "Elöl – elülső platform.",
+      "springs": "tetszőleges / rugó csak stabilizáláshoz",
+      "muscles": [
+        "combhajlító",
+        "csípőhajlító"
+      ],
+      "difficulty": "alap",
+      "sides": true,
+      "defaultDurationSec": 30,
+      "position": "Elöl – elülső platform",
+      "springLoad": "stabilizáló"
+    },
+    {
+      "id": "sit-and-stretch",
+      "name": "Sit and Stretch",
+      "nameHu": "Ülő nyújtás",
+      "category": "stretch",
+      "subcategory": "Nyújtások",
+      "description": "Ülésben előrehajlás – combhajlító és hát.",
+      "setup": "Középen – kocsin.",
+      "springs": "tetszőleges / rugó csak stabilizáláshoz",
+      "muscles": [
+        "combhajlító",
+        "hátfeszítők"
+      ],
+      "difficulty": "alap",
+      "sides": false,
+      "defaultDurationSec": 30,
+      "position": "Középen – kocsin",
+      "springLoad": "stabilizáló"
+    },
+    {
+      "id": "kneeling-hamstring-stretch",
+      "name": "Kneeling Hamstring Stretch",
+      "nameHu": "Térdelő combhajlító nyújtás",
+      "category": "stretch",
+      "subcategory": "Nyújtások",
+      "description": "Térdelve egyik láb előre nyújtva, csípőből előrehajlás.",
+      "setup": "Középen – kocsin.",
+      "springs": "tetszőleges / rugó csak stabilizáláshoz",
+      "muscles": [
+        "combhajlító"
+      ],
+      "difficulty": "alap",
+      "sides": true,
+      "defaultDurationSec": 30,
+      "position": "Középen – kocsin",
+      "springLoad": "stabilizáló"
+    },
+    {
+      "id": "chest-stretch",
+      "name": "Chest Opener Stretch",
+      "nameHu": "Mellkasnyitó nyújtás",
+      "category": "stretch",
+      "subcategory": "Nyújtások",
+      "description": "Kábel/fogantyú segítségével a mellkas és elülső váll nyújtása.",
+      "setup": "Középen – kocsin.",
+      "springs": "tetszőleges / rugó csak stabilizáláshoz",
+      "muscles": [
+        "mellizom",
+        "váll"
+      ],
+      "difficulty": "alap",
+      "sides": false,
+      "defaultDurationSec": 30,
+      "position": "Középen – kocsin",
+      "springLoad": "stabilizáló"
+    }
+  ]
+}
