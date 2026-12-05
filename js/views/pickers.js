@@ -27,6 +27,7 @@ export function exerciseDetailHTML(ex, { compact = false } = {}) {
         ${ex.defaultDurationSec ? `<span class="tag tag-plain">${icon('clock', 14)} ${fmtDuration(ex.defaultDurationSec)}</span>` : ''}
       </div>
       <div class="anim-host" data-ex="${esc(ex.id)}"></div>
+      ${ex.verify ? `<p class="ex-verify">⚠︎ Ellenőrizendő: ${esc(ex.verify)}</p>` : ''}
       ${ex.description ? `<p class="ex-desc">${esc(ex.description)}</p>` : ''}
       <div class="kv-list">
         ${row('Kiinduló helyzet', ex.setup)}

@@ -565,3 +565,4 @@ main { min-width: 0; min-height: 0; overflow: hidden; position: relative; paddin
 .mods-free, .mods-spring { margin: 10px 0 0; font-size: .9rem; }
 .mods-free { color: var(--muted); }
 .mods-note { margin: 8px 0 0; font-size: .8rem; color: var(--muted); }
+.ex-verify { margin: -8px 0 14px; padding: 8px 12px; border-radius: 10px; background: #fff4e6; color: #a24c06; font-size: .88rem; }

@@ -118,6 +118,8 @@ const MOVES = {
   hips: { a: [-0.04, -0.62], b: [-0.04, -0.62], hint: [-1, 0] },
   down: { a: [0.06, -0.97], b: [0.06, -0.97], hint: [0, -2] },
   back: { a: [-0.45, -0.82], b: [-0.6, -0.72], hint: [0, -2] },
+  kickback: { a: [-0.12, -0.5], b: [-0.72, -0.62], hint: [-1, 0.1] },
+  extBack: { a: [0.12, -0.97], b: [-0.6, -0.78], hint: [0, -2] },
 };
 
 /** Kar(ok) a mozdulat szerint. F = „előre”, U = „fel” egységvektor. */
@@ -234,7 +236,7 @@ function plank(o) {
     const e = lerp(e0, e1, t);
     let c, sh, hip, armLen = armStraight;
     if (style === 'line' || style === 'push' || style === 'sag' || style === 'hold') {
-      if (style === 'push') armLen = lerp(0.97, 0.6, t) * ARM;
+      if (style === 'push') armLen = lerp(...(o.armR || [0.97, 0.6]), t) * ARM;
       let D = style === 'push' ? (armLen + bodyLen) * 0.96 : e * (armLen + bodyLen);
       D = Math.max(D, Math.abs(bodyLen - armLen) + 40);
       c = cFor(D, sup, baseJ, o.c ?? 0);
@@ -283,7 +285,7 @@ function plank(o) {
       legN = legTo(hip, bj, toe, hint);
       if (o.twist || o.side) legF = shift(legN, P(back * 26, -8));
     }
-    return sideFig({ hip, sh, legs: [legN, legF], arms: [armN, armF], dir, headTilt: o.look ?? 25, c, guide: ['line', 'push', 'bear', 'hold'].includes(style) && !o.side ? 'blue' : null });
+    return sideFig({ hip, sh, legs: [legN, legF], arms: [armN, armF], dir, supine: !!o.supine, headTilt: o.look ?? (o.supine ? -10 : 25), c, guide: ['line', 'push', 'bear', 'hold'].includes(style) && !o.side ? 'blue' : null });
   };
 }
 

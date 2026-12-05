@@ -23,7 +23,7 @@ export const MUSCLES = {
   calves: { name: 'vádli', view: 'back' },
 };
 const BY_NAME = {
-  'egyenes hasizom': 'abs', 'haránt hasizom': 'core', 'ferde hasizom': 'obliques', mellizom: 'chest', 'váll': 'delts',
+  'egyenes hasizom': 'abs', 'haránt hasizom': 'core', 'ferde hasizom': 'obliques', 'ferde hasizmok': 'obliques', mellizom: 'chest', 'váll': 'delts',
   bicepsz: 'biceps', 'csípőhajlító': 'hipflex', 'combfeszítő': 'quads', 'belső comb': 'adductors', 'külső comb': 'abductors',
   'felső hát': 'upperback', 'hátsó váll': 'reardelts', tricepsz: 'triceps', 'széles hátizom': 'lats', 'hátfeszítők': 'erectors',
   'középső farizom': 'glutemed', farizom: 'glutes', 'combhajlító': 'hams', 'vádli': 'calves',

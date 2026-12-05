@@ -70,6 +70,8 @@ function apply(db) {
     }))
     .sort((a, b) => searchKey(a.name).localeCompare(searchKey(b.name)));
   lib.byId = new Map(lib.exercises.map((e) => [e.id, e]));
+  // Megszüntetett / összevont gyakorlatok: a régi id a helyettesítőre mutat (a régi vázlatok így is működnek).
+  for (const [oldId, newId] of Object.entries(db.replaced || {})) if (!lib.byId.has(oldId) && lib.byId.has(newId)) lib.byId.set(oldId, lib.byId.get(newId));
   lib.positions = [...new Set(lib.exercises.map(positionShort).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'hu'));
 }
 

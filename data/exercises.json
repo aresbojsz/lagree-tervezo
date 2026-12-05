@@ -287,7 +287,7 @@
       "nameHu": "Térdelő crunch",
       "category": "core",
       "subcategory": "Fűrész család (alkaron)",
-      "description": "Térdeket a mellkas felé húzod gömbölyített háttal (crunch), majd lassan vissza.",
+      "description": "Térdelő alkartámaszban CSAK a gerinc gömbölyödik: a medence billen, a bordák a csípő felé közelednek; a csípő nem halad előre, a kocsi csak kicsit mozdul, majd lassan vissza.",
       "setup": "Alkar az elülső platformon, térd a kocsin.",
       "springs": "legalább 1 sárga (könnyű)",
       "muscles": [
@@ -310,7 +310,7 @@
       "nameHu": "Fordított térdelő crunch",
       "category": "core",
       "subcategory": "Fűrész család (alkaron)",
-      "description": "Az alkarokat húzod a térdek felé, gömbölyített törzzsel.",
+      "description": "Hátrafelé nézve, térd az elülső platformon, alkar a kocsin: csak a gerinc gömbölyödik, a kocsi kicsit közelebb jön, majd vissza.",
       "setup": "Térd az elülső platformon, alkar a kocsin.",
       "springs": "legalább 1 sárga (könnyű)",
       "muscles": [
@@ -330,7 +330,7 @@
       "nameHu": "Óriás térdelő crunch",
       "category": "core",
       "subcategory": "Fűrész család (alkaron)",
-      "description": "Alkarral húzod a kocsit a térdek felé, hasból gömbölyítve.",
+      "description": "A hátsó platformon térdelve, alkar a kocsin: gerinchajlítás, a kocsit kis úton a rugó ellen a térd felé húzod, majd lassan vissza.",
       "setup": "Térd a hátsó platformon előre nézve, alkar a kocsi 8-9-10 vonalán.",
       "springs": "legalább 1 sárga (könnyű)",
       "muscles": [
@@ -353,7 +353,7 @@
       "nameHu": "Óriás fordított térdelő crunch",
       "category": "core",
       "subcategory": "Fűrész család (alkaron)",
-      "description": "Térdeket húzod a könyökök felé, majd kontrolláltan vissza.",
+      "description": "Alkar a hátsó platformon, térd a kocsin: gerinchajlítással a térd kicsit a könyök felé jön (a rugó ellen), majd vissza.",
       "setup": "Térd a kocsi zsebeiben, alkar a hátsó platformon.",
       "springs": "legalább 1 sárga (könnyű)",
       "muscles": [
@@ -527,7 +527,7 @@
       "nameHu": "Óriás plankból csukóállás",
       "category": "core",
       "subcategory": "Plank to Pike család",
-      "description": "Pike a hátsó platformról; a kezek tolják a kocsit.",
+      "description": "Lábujj a hátsó platformon, kéz a kocsin (8-9-10-es vonal): pike közben a kezeddel a lábad felé HÚZOD a kocsit a rugó ellen, majd kontrolláltan vissza.",
       "setup": "Alkar/kéz a kocsin, lábujj a hátsó platformon.",
       "springs": "legalább 1 sárga (könnyű)",
       "muscles": [
@@ -685,7 +685,7 @@
       "nameHu": "Mega harcsa",
       "category": "core",
       "subcategory": "Harcsa & kanál család (fogantyún)",
-      "description": "Nehéz rugón végzett, hosszú harcsa; nagyon erős has- és vállmunka.",
+      "description": "Nehéz rugó, kéz az elülső magas fogantyún, térd a kocsi közepén, lábujj a hátsó szemekben: a lábak kinyújtásával a térd felemelkedik és a kocsi hátracsúszik, majd vissza térdre. A kar mozdulatlan.",
       "setup": "Kéz az elülső (magas vagy íves) fogantyúkon, láb a kocsi hátsó zsebeiben.",
       "springs": "legalább 1 piros (nehéz)",
       "muscles": [
@@ -749,7 +749,7 @@
       "nameHu": "Kanál",
       "category": "core",
       "subcategory": "Harcsa & kanál család (fogantyún)",
-      "description": "Fordított (hanyatt) támaszban, csípő felemelve, a lábakkal tolod-húzod a kocsit.",
+      "description": "Hanyatt fordított támasz: kéz magad mögött az elülső fogantyún, nyújtott láb, sarok a kocsin (2-3-4-es vonal). A csípő hátra-le a váll alá húzza a kocsit, majd újra kitolod; a gerinc nem gömbölyödik, kis tartomány.",
       "setup": "Kéz az elülső fogantyúkon, lábfej a kocsi elülső szélén.",
       "springs": "legalább 1 sárga (könnyű)",
       "muscles": [
@@ -836,7 +836,7 @@
       "nameHu": "Kobra",
       "category": "core",
       "subcategory": "Kobra család (hasra fordulva)",
-      "description": "Térdelő helyzetből a kocsit kitolva mellkasnyitó kobra-ívbe érkezel, majd vissza.",
+      "description": "Térdelő támasz, tenyér az elülső platformon a fogantyúk mögött, térd a kocsin (2-3-4): a könyök hajlításával alkarra ereszkedsz, majd tenyérből vissza nyújtott karra. Semleges gerinc, nem homorítás – tricepsz és törzs.",
       "setup": "Tenyér az elülső platform szélén a fogantyúk mögött, térd az első piros vonalon.",
       "springs": "legalább 1 sárga (könnyű)",
       "muscles": [
@@ -859,7 +859,7 @@
       "nameHu": "Fordított kobra",
       "category": "core",
       "subcategory": "Kobra család (hasra fordulva)",
-      "description": "Kobra fordított irányból, a kezek mozgatják a kocsit.",
+      "description": "Hátrafelé nézve, térd az elülső platformon, tenyér a kocsin: könyökhajlítás alkarra, majd vissza nyújtott karra; a kocsi a karral együtt mozog.",
       "setup": "Hátrafelé nézve, térd az elülső platformon, kéz a kocsin.",
       "springs": "legalább 1 sárga (könnyű)",
       "muscles": [
@@ -882,7 +882,7 @@
       "nameHu": "Óriás kobra",
       "category": "core",
       "subcategory": "Kobra család (hasra fordulva)",
-      "description": "Kobra a hátsó platformról.",
+      "description": "Térd a hátsó platformon, tenyér a kocsin (8-9-10): könyökhajlítással alkarra, majd vissza; a kocsi a karral együtt mozog, a törzs stabil.",
       "setup": "Tenyér a kocsi 8-9-10 vonalán, térd a hátsó platformon.",
       "springs": "legalább 1 sárga (könnyű)",
       "muscles": [
@@ -1041,7 +1041,7 @@
       "nameHu": "Lábnyújtás (fekve)",
       "category": "core",
       "subcategory": "Crunch család (ülve, fekve)",
-      "description": "A lábakat kinyújtod és behajlítod a fogantyúk ellenében, a has rögzíti a medencét.",
+      "description": "Hanyatt, fej a gép eleje felé, fogantyú a lábfejen, asztalhelyzet: a láb a plafon felé nyúlik, közben felső hasi curl, majd vissza asztalhelyzetbe. A kocsi áll.",
       "setup": "Hanyatt a kocsin, fekete fogantyúk a lábfejen, láb a hátsó rész felé.",
       "springs": "legalább 2 sárga (könnyű)",
       "muscles": [
@@ -1060,7 +1060,7 @@
       "nameHu": "Térdpántos crunch",
       "category": "core",
       "subcategory": "Crunch család (ülve, fekve)",
-      "description": "Térdeket a mellkas felé húzod a pántok ellenében, felső testtel crunch.",
+      "description": "Hanyatt, fej a kocsi elülső szélénél, pánt a térd fölött, asztalhelyzet, kéz a tarkón: CSAK a felsőtest gömbölyödik fel, a térd rögzített, a kocsi áll.",
       "setup": "Hanyatt a kocsin, a lábak a térd fölött a lábpántokban.",
       "springs": "legalább 1 piros (nehéz)",
       "muscles": [
@@ -1072,25 +1072,6 @@
       "defaultDurationSec": 60,
       "position": "Középen – kocsin",
       "springLoad": "nehéz"
-    },
-    {
-      "id": "reverse-crunch",
-      "name": "Reverse Crunch",
-      "nameHu": "Fordított crunch",
-      "category": "core",
-      "subcategory": "Crunch család (ülve, fekve)",
-      "description": "Medencét és térdeket a mellkas felé gördíted, alsó hasból.",
-      "setup": "Hanyatt a kocsin vagy platformon, láb a pántokban/fogantyún.",
-      "springs": "legalább 1 sárga (könnyű)",
-      "muscles": [
-        "egyenes hasizom",
-        "csípőhajlító"
-      ],
-      "difficulty": "közép",
-      "sides": false,
-      "defaultDurationSec": 60,
-      "position": "Középen – kocsin",
-      "springLoad": "könnyű"
     },
     {
       "id": "bungee-roll-down",
@@ -1115,9 +1096,9 @@
       "id": "teaser",
       "name": "Teaser",
       "nameHu": "Teaser",
-      "category": "core",
+      "category": "obliques",
       "subcategory": "Crunch család (ülve, fekve)",
-      "description": "V-ülésszerű helyzetben a lábakkal tolod-húzod a kocsit, mély hasmunka.",
+      "description": "Oldalplank: kéz a magas elülső fogantyún, láb a kocsi első vonalán sarok-lábujj (felső láb hátul), nyújtott láb. A kocsi kimegy, amíg a test egyenes, majd a ferde hasizom húzza vissza, a csípő oldalra fel. Nem V-ülés!",
       "setup": "Kéz a magas fogantyúkon, láb a kocsin az első piros vonalon.",
       "springs": "legalább 1 sárga (könnyű)",
       "muscles": [
@@ -1137,9 +1118,9 @@
       "id": "mini-teaser",
       "name": "Mini Teaser",
       "nameHu": "Mini teaser",
-      "category": "core",
+      "category": "obliques",
       "subcategory": "Crunch család (ülve, fekve)",
-      "description": "Kisebb mozgástartományú Teaser.",
+      "description": "A Teaser kisebb tartományú változata: kéz az íves elülső fogantyún, láb a kocsi 2. vonalán.",
       "setup": "Kéz az íves elülső fogantyúkon, láb a kocsin a második piros vonalon.",
       "springs": "legalább 1 sárga (könnyű)",
       "muscles": [
@@ -1179,7 +1160,7 @@
       "nameHu": "Szuperember",
       "category": "core",
       "subcategory": "Teljes test",
-      "description": "Térdelő helyzetből előredőlve nyújtott törzzsel tartod a testet a fogantyún – teljes test és tricepsz.",
+      "description": "Térdelve a kocsin, előre nézve, lábfej a zsebben és a hátsó pánt alatt, hosszú fekete kábel a kézben: a test térdtől egyenes vonalban előredől (combhajlító tart), a kar fej fölé nyúl. A kocsi áll.",
       "setup": "Térdelés a kocsin előre nézve, lábfej a zsebekben és a hátsó pánt alatt.",
       "springs": "legalább 1 piros (nehéz)",
       "muscles": [
@@ -1200,7 +1181,7 @@
       "nameHu": "Superman",
       "category": "core",
       "subcategory": "Teljes test",
-      "description": "Hason fekve kart és lábat emelsz, hátfeszítő- és farmunka.",
+      "description": "Térdelve, kábel nélkül: a test térdtől egyenes vonalban előredől és tart (izometrikus combhajlító-munka), majd vissza. A mozdulat pontos kivitelezése nem nyilvános – ellenőrizd.",
       "setup": "Hason fekve a kocsin.",
       "springs": "legalább 1 sárga (könnyű)",
       "muscles": [
@@ -1212,7 +1193,8 @@
       "sides": false,
       "defaultDurationSec": 60,
       "position": "Középen – kocsin",
-      "springLoad": "könnyű"
+      "springLoad": "könnyű",
+      "verify": "Hivatalos videócím, de a forrás izometrikus combhajlító-gyakorlatnak írja; a rajz becslés."
     },
     {
       "id": "twisted-wheelbarrow",
@@ -1299,7 +1281,7 @@
       "nameHu": "Csavart plank",
       "category": "obliques",
       "subcategory": "Csavart talicska / plank",
-      "description": "Plank csavart alsótesttel, a kocsi tolásával-húzásával.",
+      "description": "Csavart plank TARTÁS: a felsőtest szemben a talajjal, a csípő, a térd és a láb kb. 90°-kal elfordítva, lábak párhuzamosan egymáson. A kocsi nem mozog.",
       "setup": "Kéz az elülső fogantyúkon, térd/lábujj a kocsin, csípő oldalra fordítva.",
       "springs": "1 sárga (könnyű)",
       "muscles": [
@@ -1319,7 +1301,7 @@
       "nameHu": "Fordított csavart plank",
       "category": "obliques",
       "subcategory": "Csavart talicska / plank",
-      "description": "Fordított plank csavart csípővel.",
+      "description": "Csavart plank TARTÁS: a felsőtest szemben a talajjal, a csípő, a térd és a láb kb. 90°-kal elfordítva, lábak párhuzamosan egymáson. A kocsi nem mozog.",
       "setup": "Kéz a kocsin (2 és 4), térd/láb az elülső platformon.",
       "springs": "1 sárga (könnyű)",
       "muscles": [
@@ -1339,7 +1321,7 @@
       "nameHu": "Óriás csavart plank",
       "category": "obliques",
       "subcategory": "Csavart talicska / plank",
-      "description": "Óriás plank csavart csípővel.",
+      "description": "Csavart plank TARTÁS: a felsőtest szemben a talajjal, a csípő, a térd és a láb kb. 90°-kal elfordítva, lábak párhuzamosan egymáson. A kocsi nem mozog.",
       "setup": "Kéz a kocsin (8 és 10), térd/láb a hátsó platformon.",
       "springs": "1 sárga (könnyű)",
       "muscles": [
@@ -1359,7 +1341,7 @@
       "nameHu": "Óriás fordított csavart plank",
       "category": "obliques",
       "subcategory": "Csavart talicska / plank",
-      "description": "Óriás fordított plank csavart csípővel.",
+      "description": "Csavart plank TARTÁS: a felsőtest szemben a talajjal, a csípő, a térd és a láb kb. 90°-kal elfordítva, lábak párhuzamosan egymáson. A kocsi nem mozog.",
       "setup": "Kéz a hátsó fogantyúkon, térd a kocsi szemében.",
       "springs": "1 sárga (könnyű)",
       "muscles": [
@@ -1457,7 +1439,7 @@
       "nameHu": "Oldalsó plank",
       "category": "obliques",
       "subcategory": "Csavart talicska / plank",
-      "description": "Oldalsó plankban a kocsit tolod és húzod, csípő magasan.",
+      "description": "Oldalra nézve, alkar/kéz az elülső platformon, lábak egymáson a kocsin (könnyítés: térd). Alapból kb. 30 s tartás; variációk: csípőpulzus, thread the needle, felső térd a könyökhöz.",
       "setup": "Oldalt fordulva, alkar/kéz az elülső platformon, láb a kocsin.",
       "springs": "1 sárga (könnyű)",
       "muscles": [
@@ -1493,7 +1475,8 @@
       "sides": true,
       "defaultDurationSec": 60,
       "position": "Elöl – elülső platform",
-      "springLoad": "könnyű"
+      "springLoad": "könnyű",
+      "verify": "Valódi Lagree név (védjegy), de a kivitelezés nem nyilvános; a mostani rajz becslés."
     },
     {
       "id": "nighthawk",
@@ -1501,7 +1484,7 @@
       "nameHu": "Éjjeli sólyom",
       "category": "obliques",
       "subcategory": "Csavart talicska / plank",
-      "description": "Csavart plank-alapú ferde has mozdulat, oldalirányú térdhúzással (újabb Lagree mozdulat).",
+      "description": "Oldalplank alkarral, lábak egymáson, felső kéz a tarkón: térdhajlítással a kocsi bejön, közben a felső könyök lefelé fordul; nyújtáskor ki, a könyök nyílik.",
       "setup": "Plank/oldaltámasz helyzetből, könnyű rugón.",
       "springs": "1 sárga (könnyű)",
       "muscles": [
@@ -1784,7 +1767,7 @@
       "nameHu": "Csavart kobra",
       "category": "obliques",
       "subcategory": "Csavart kobra",
-      "description": "Kobra csavart csípővel.",
+      "description": "Teljes plank egymásra tett, elfordított lábakkal: könyökhajlítással alkarra ereszkedsz, majd vissza nyújtott karra. Semleges gerinc.",
       "setup": "Kéz az elülső platform elülső szélén, lábujj a kocsin az első piros vonalon.",
       "springs": "legalább 1 sárga (könnyű)",
       "muscles": [
@@ -1804,7 +1787,7 @@
       "nameHu": "Fordított csavart kobra",
       "category": "obliques",
       "subcategory": "Csavart kobra",
-      "description": "Fordított kobra csavart csípővel.",
+      "description": "Teljes plank egymásra tett, elfordított lábakkal: könyökhajlítással alkarra ereszkedsz, majd vissza nyújtott karra. Semleges gerinc.",
       "setup": "Mint a Csavart kobránál, fordított irányban.",
       "springs": "legalább 1 sárga (könnyű)",
       "muscles": [
@@ -1824,7 +1807,7 @@
       "nameHu": "Óriás csavart kobra",
       "category": "obliques",
       "subcategory": "Csavart kobra",
-      "description": "Óriás kobra csavarással (haladó).",
+      "description": "Teljes plank egymásra tett, elfordított lábakkal: könyökhajlítással alkarra ereszkedsz, majd vissza nyújtott karra. Semleges gerinc.",
       "setup": "Hátsó platformról, csavart helyzetben.",
       "springs": "legalább 1 sárga (könnyű)",
       "muscles": [
@@ -1844,7 +1827,7 @@
       "nameHu": "Óriás fordított csavart kobra",
       "category": "obliques",
       "subcategory": "Csavart kobra",
-      "description": "Óriás fordított kobra csavarással.",
+      "description": "Teljes plank egymásra tett, elfordított lábakkal: könyökhajlítással alkarra ereszkedsz, majd vissza nyújtott karra. Semleges gerinc.",
       "setup": "Hátsó platformról, fordított irányban.",
       "springs": "legalább 1 sárga (könnyű)",
       "muscles": [
@@ -1864,7 +1847,7 @@
       "nameHu": "Francia csavar",
       "category": "obliques",
       "subcategory": "Rotáció ülve / térdelve",
-      "description": "Oldalt ülő/támaszkodó helyzetben a lábakkal csavarva tolod-húzod a kocsit.",
+      "description": "Hátrafelé nézve, nyújtott kar a hátsó fogantyún: oldalplank, alsó láb a kocsipánt alatt, felső mögötte sarok-lábujj. A csípő leereszkedik egyenesbe, majd a ferde hasizom felhúzza. Nem ülő gyakorlat.",
       "setup": "Kéz a hátsó fogantyúkon, lábfej a kocsipánt alatt.",
       "springs": "legalább 1 sárga (könnyű)",
       "muscles": [
@@ -2040,7 +2023,7 @@
     },
     {
       "id": "mermaid",
-      "name": "Mermaid",
+      "name": "Side Torso Crunch (Mermaid)",
       "nameHu": "Sellő",
       "category": "obliques",
       "subcategory": "Rotáció ülve / térdelve",
@@ -2058,7 +2041,10 @@
       "sides": true,
       "defaultDurationSec": 60,
       "position": "Oldalt – a géppel szemben oldalra fordulva",
-      "springLoad": "stabilizáló"
+      "springLoad": "stabilizáló",
+      "aliases": [
+        "Mermaid"
+      ]
     },
     {
       "id": "mermaid-crunch",
@@ -2099,14 +2085,15 @@
     },
     {
       "id": "twisted-mermaid-crunch",
-      "name": "Twisted Mermaid Crunch",
+      "name": "Mermaid Twist",
       "nameHu": "Csavart sellő crunch",
       "category": "obliques",
       "subcategory": "Rotáció ülve / térdelve",
       "aliases": [
-        "Mermaid Twist"
+        "Mermaid Twist",
+        "Twisted Mermaid Crunch"
       ],
-      "description": "Sellő crunch rotációval.",
+      "description": "Oldalt ülve a hátsó platformon, láb az X-pánt alatt: leengedésnél a mellkas a padló felé fordul, felfelé visszacsavarsz.",
       "setup": "Ülés a hátsó platformon oldalra nézve.",
       "springs": "1 sárga – csak stabilizáláshoz, nem ellenállás",
       "muscles": [
@@ -2176,7 +2163,8 @@
       "sides": true,
       "defaultDurationSec": 60,
       "position": "Oldalt – a géppel szemben oldalra fordulva",
-      "springLoad": "könnyű"
+      "springLoad": "könnyű",
+      "verify": "Valódi Lagree név (védjegy), de a kivitelezés nem nyilvános; a mostani rajz becslés."
     },
     {
       "id": "elevator-lunge",
@@ -2210,7 +2198,7 @@
       "aliases": [
         "Carriage Kick"
       ],
-      "description": "Lift kitörés lent tartva, a hátsó lábbal rúgásokat végzel a kocsival.",
+      "description": "Lift-kitörés mélységben tartva: csak a kocsin lévő hátsó láb nyújt és hajlít lassan (4/4), nem pulzáló rúgás.",
       "setup": "Mint a Lift kitörésnél.",
       "springs": "1 sárga (könnyű)",
       "muscles": [
@@ -2249,7 +2237,7 @@
       "nameHu": "Mozgólépcső kitörés",
       "category": "lunges",
       "subcategory": "Elülső platform kitörések",
-      "description": "A kocsin lévő dolgozó lábbal kitolod és visszahúzod a kocsit (nem a platformon lévő!).",
+      "description": "Háttal a gép elejének: hátsó lábujj az elülső platformon sarok fent, első (dolgozó) láb a kocsin. Az első térd hajlik, a kocsi az első láb alatt hátracsúszik, a test átlósan le-ki halad; feltolásnál vissza.",
       "setup": "Dolgozó láb a kocsin az 1-2 piros vonal között, másik láb az elülső platformon.",
       "springs": "1 sárga (könnyű)",
       "muscles": [
@@ -2274,7 +2262,7 @@
       "nameHu": "Mozgólépcső kitörés – holdséta",
       "category": "lunges",
       "subcategory": "Elülső platform kitörések",
-      "description": "Kitörés a kocsin lévő láb csúsztatásával (moonwalk) és sarokemeléssel.",
+      "description": "Mozgólépcső-kitörésben tartva (kocsi kint) a HÁTSÓ, platformon álló térd hajlik a padló felé, majd nyújt. Nincs csúsztatás.",
       "setup": "Mint a Mozgólépcső kitörésnél.",
       "springs": "1 sárga (könnyű)",
       "muscles": [
@@ -2294,7 +2282,7 @@
       "nameHu": "Mozgólépcső kitörés kocsirúgással",
       "category": "lunges",
       "subcategory": "Elülső platform kitörések",
-      "description": "Mozgólépcső kitörés pulzáló kocsirúgásokkal.",
+      "description": "Mozgólépcső-kitörés: a törzs és a hátsó láb áll, a kocsin lévő első láb lassan (4/4) kinyújt és behajlít.",
       "setup": "Mint a Mozgólépcső kitörésnél.",
       "springs": "1 sárga (könnyű)",
       "muscles": [
@@ -2350,31 +2338,6 @@
       "springLoad": "nehéz"
     },
     {
-      "id": "reverse-runners-lunge",
-      "name": "Reverse Runner's Lunge",
-      "nameHu": "Fordított futó kitörés",
-      "category": "lunges",
-      "subcategory": "Elülső platform kitörések",
-      "description": "Futó kitörés a gép hátsó végéről; progressziók: twist, front kick, double kick, static hinge.",
-      "setup": "Dolgozó láb a hátsó platformon, másik láb a kocsin.",
-      "springs": "4–5 sárga (könnyű)",
-      "muscles": [
-        "combfeszítő",
-        "farizom",
-        "combhajlító"
-      ],
-      "difficulty": "közép",
-      "variations": [
-        "Reverse Runner's Lunge Twist",
-        "Reverse Runner's Lunge Front Kick",
-        "Reverse Runner's Lunge Double Kick",
-        "Reverse Runner's Lunge Static Hinge"
-      ],
-      "sides": true,
-      "defaultDurationSec": 90,
-      "position": "Hátul – hátsó platform"
-    },
-    {
       "id": "curtsy-lunge",
       "name": "Curtsy Lunge",
       "nameHu": "Pukedli kitörés",
@@ -2416,7 +2379,8 @@
       "sides": true,
       "defaultDurationSec": 60,
       "position": "Elöl – elülső platform",
-      "springLoad": "könnyű"
+      "springLoad": "könnyű",
+      "verify": "A név létezik (Fifth Lunge Carriage Kick), a pontos kivitelezés nem nyilvános."
     },
     {
       "id": "xpress-lunge",
@@ -2450,7 +2414,7 @@
       "nameHu": "Expressz kitörés kocsirúgással",
       "category": "lunges",
       "subcategory": "Hátsó platform kitörések",
-      "description": "Expressz kitörés lent, hátsó lábbal rúgások.",
+      "description": "Xpress-kitörés mélységben tartva: csak a kocsin lévő láb nyújt és hajlít lassan (4/4).",
       "setup": "Mint az Expressz kitörésnél.",
       "springs": "1 sárga (könnyű)",
       "muscles": [
@@ -2549,7 +2513,7 @@
       "nameHu": "Szuper kitörés",
       "category": "lunges",
       "subcategory": "Kocsin térdelő / nehéz kitörések",
-      "description": "Mély, nehéz kitörés a kocsin: a dolgozó láb végig kontrollálja a kocsit; a hátsó térd lebeg.",
+      "description": "Kitörés a kocsin, hátrafelé nézve, hosszú fekete kábel előre nyújtott karral: felálláskor a kábelt a test felé húzod, és az egész kocsi a testtel együtt hátracsúszik. Függőleges törzs.",
       "setup": "Térdelés a kocsin hátrafelé nézve, dolgozó láb az S-pánt mögött, hátsó lábujj az elülső kocsizsebben.",
       "springs": "legalább 1 piros + 3 sárga (ajánlott: 2 piros)",
       "muscles": [
@@ -2714,7 +2678,7 @@
       "nameHu": "Pókrúgás",
       "category": "glutes",
       "subcategory": "Rúgások",
-      "description": "A dolgozó lábbal oldalra kitolod a kocsit, majd lassan vissza – far és combfeszítő.",
+      "description": "Oldalra fordult törzs, kéz a kocsi oldalán, támasztó térd a kocsin a középvonal mögött; a dolgozó talp az elülső platformnak/fogantyúnak feszül. Lábnyújtásra a kocsi a testtel a sín mentén hátracsúszik, majd vissza.",
       "setup": "Térdelés a kocsin oldalra nézve, dolgozó láb a lábpárnán / C-rúdon, támasztó térd a kocsin a 6-os jelnél.",
       "springs": "legalább 1 piros (nehéz)",
       "muscles": [
@@ -2738,7 +2702,7 @@
       "nameHu": "Repülő pókrúgás",
       "category": "glutes",
       "subcategory": "Rúgások",
-      "description": "Pókrúgás lebegő támasztó térddel.",
+      "description": "Oldalra fordult törzs, kéz a kocsi oldalán, támasztó térd a kocsin a középvonal mögött; a dolgozó talp az elülső platformnak/fogantyúnak feszül. Lábnyújtásra a kocsi a testtel a sín mentén hátracsúszik, majd vissza. A támasztó térd lebeg.",
       "setup": "Mint a Pókrúgásnál, a támasztó térd felemelve.",
       "springs": "legalább 1 piros (nehéz)",
       "muscles": [
@@ -2775,7 +2739,8 @@
       "sides": true,
       "defaultDurationSec": 60,
       "position": "Gépen kívül – padló / gép mögött",
-      "springLoad": "nehéz"
+      "springLoad": "nehéz",
+      "verify": "Hivatalos gyakorlat (Mega Pro, középen, 2 perc), de a beállás nem nyilvános."
     },
     {
       "id": "mega-donkey-kicks",
@@ -2786,7 +2751,7 @@
       "aliases": [
         "Donkey Kicks"
       ],
-      "description": "Négykézláb a dolgozó lábbal hátra-felfelé tolod a kocsit – farizom fókusz.",
+      "description": "Négykézláb hátrafelé nézve, kéz a kocsi 3. vonalán, térd a csípő alatt; a dolgozó talp hátul az elülső platformon/fogantyún. Csípő- és térdnyújtásra a kocsi vízszintesen hátracsúszik, majd vissza.",
       "setup": "Térdelés a kocsin hátrafelé nézve, kéz a harmadik piros vonalon, dolgozó láb a lábpárnán / C-rúdon.",
       "springs": "legalább 1 piros (nehéz)",
       "muscles": [
@@ -2809,7 +2774,7 @@
       "nameHu": "Repülő mega szamárrúgás",
       "category": "glutes",
       "subcategory": "Rúgások",
-      "description": "Mega szamárrúgás lebegő támasztó térddel.",
+      "description": "Négykézláb hátrafelé nézve, kéz a kocsi 3. vonalán, térd a csípő alatt; a dolgozó talp hátul az elülső platformon/fogantyún. Csípő- és térdnyújtásra a kocsi vízszintesen hátracsúszik, majd vissza. A támasztó térd lebeg.",
       "setup": "Mint a Mega szamárrúgásnál, a támasztó térd lebeg.",
       "springs": "legalább 1 piros (nehéz)",
       "muscles": [
@@ -2911,26 +2876,6 @@
       "springLoad": "stabilizáló"
     },
     {
-      "id": "carriage-kick",
-      "name": "Carriage Kick",
-      "nameHu": "Kocsirúgás",
-      "category": "glutes",
-      "subcategory": "Rúgások",
-      "description": "A hátsó lábbal kis, gyors rúgásokkal mozgatod a kocsit (kitörések kiegészítője).",
-      "setup": "Kitörés helyzetből, hátsó láb a kocsin.",
-      "springs": "1 sárga (könnyű)",
-      "muscles": [
-        "farizom",
-        "combhajlító",
-        "combfeszítő"
-      ],
-      "difficulty": "alap",
-      "sides": true,
-      "defaultDurationSec": 60,
-      "position": "Elöl – elülső platform",
-      "springLoad": "könnyű"
-    },
-    {
       "id": "hamstring-curls",
       "name": "Hamstring Curls",
       "nameHu": "Combhajlító-hajlítás",
@@ -2988,25 +2933,6 @@
         "farizom"
       ],
       "difficulty": "haladó",
-      "sides": false,
-      "defaultDurationSec": 60,
-      "position": "Középen – kocsin",
-      "springLoad": "könnyű"
-    },
-    {
-      "id": "glute-bridge",
-      "name": "Glute Bridge Hold",
-      "nameHu": "Csípőemelés tartással",
-      "category": "glutes",
-      "subcategory": "Combhajlító",
-      "description": "Csípőt felemeled, a tetején tartod és pulzálsz, farizom szorítással.",
-      "setup": "Hanyatt a kocsin, talp a platformon/fogantyún.",
-      "springs": "legalább 1 sárga (könnyű)",
-      "muscles": [
-        "farizom",
-        "combhajlító"
-      ],
-      "difficulty": "alap",
       "sides": false,
       "defaultDurationSec": 60,
       "position": "Középen – kocsin",
@@ -3100,7 +3026,7 @@
       "nameHu": "Tört kagyló",
       "category": "glutes",
       "subcategory": "Oldalfekvő & kagyló",
-      "description": "Kagyló, amelyben a nyitás után a lábat ki is nyújtod.",
+      "description": "Kagyló, amelyben a sarkak is szétválnak nyitáskor; a csípő stabil marad.",
       "setup": "Mint a Kagylónál.",
       "springs": "legalább 1 piros (nehéz)",
       "muscles": [
@@ -3263,7 +3189,7 @@
       "nameHu": "Könnyű guggolás",
       "category": "thighs",
       "subcategory": "Guggolások",
-      "description": "Terpesz guggolás, a kocsit könnyű rugón kontrollálod.",
+      "description": "Oldalra nézve terpeszben, a kocsi kitolva és rögzítve: guggolás le-fel, a kocsi nem mozdul.",
       "setup": "Oldalra nézve, egyik láb az elülső platformon, másik a kocsin az első piros vonalon.",
       "springs": "legalább 1 sárga (könnyű)",
       "muscles": [
@@ -3303,7 +3229,7 @@
       "nameHu": "Szűk guggolás",
       "category": "thighs",
       "subcategory": "Guggolások",
-      "description": "Szűk terpeszű guggolás nehéz rugón.",
+      "description": "Szűkebb terpeszben guggolás, a kocsi a helyén marad.",
       "setup": "Oldalra nézve, egyik láb az elülső platform szélén, másik a kocsin az 1-es jelnél.",
       "springs": "legalább 1 piros (nehéz)",
       "muscles": [
@@ -3322,7 +3248,7 @@
       "nameHu": "Nehéz guggolás",
       "category": "thighs",
       "subcategory": "Guggolások",
-      "description": "Mély guggolás nehéz rugón, a kocsi kifelé húz.",
+      "description": "Oldalra nézve, egyik láb a platformon, a másik a kocsin: a kocsit csípőszélességre kitolod (a rugó befelé húz) és ott tartod; guggolás közben a kocsi alig mozog.",
       "setup": "Oldalra nézve, egyik láb az elülső platformon, másik a kocsin.",
       "springs": "legalább 1 piros (nehéz)",
       "muscles": [
@@ -3353,7 +3279,8 @@
       "sides": false,
       "defaultDurationSec": 60,
       "position": "Gépen kívül – padló / gép mögött",
-      "springLoad": "könnyű"
+      "springLoad": "könnyű",
+      "verify": "Csak „Giant Squats with Biceps Curls” videócímként igazolt; a beállás becslés."
     },
     {
       "id": "single-leg-squat",
@@ -3504,7 +3431,8 @@
       "sides": false,
       "defaultDurationSec": 60,
       "position": "Középen – kocsin",
-      "springLoad": "könnyű"
+      "springLoad": "könnyű",
+      "verify": "Hivatalos név, a beállás nem nyilvános; a rajz becslés."
     },
     {
       "id": "kneeling-triceps-pulldown",
@@ -3512,7 +3440,7 @@
       "nameHu": "Térdelő tricepsz lehúzás",
       "category": "arms",
       "subcategory": "Tricepsz",
-      "description": "Nyújtott könyökkel lefelé nyomod a fogantyút, tricepsz.",
+      "description": "Térdelve hátrafelé nézve, tenyér lefelé a hátsó szivacsfogantyún: KÖNYÖKHAJLÍTÁSSAL húzod a kocsit hátra, a könyökök párhuzamosak, majd vissza. Nincs kábel.",
       "setup": "Térdelés a kocsin hátrafelé nézve, tenyér lefelé a szivacs fogantyún.",
       "springs": "2–3 sárga (könnyű)",
       "muscles": [
@@ -3606,7 +3534,7 @@
       "nameHu": "Fekvő tricepsznyomás",
       "category": "arms",
       "subcategory": "Tricepsz",
-      "description": "Fekve a karokat lenyomod a kábelek ellenében.",
+      "description": "Hanyatt, fej a hátsó vég felé, asztalláb, a felkar a kocsi fölött lebeg: tricepsznyújtás, majd hajlítás.",
       "setup": "Hanyatt a kocsin, hosszú fekete kábelek.",
       "springs": "legalább 1 piros (nehéz)",
       "muscles": [
@@ -3665,7 +3593,7 @@
       "nameHu": "Sexy Back (hátsó váll / hát)",
       "category": "back-chest-shoulders",
       "subcategory": "Hát",
-      "description": "Előredőlt helyzetben a kábeleket oldalra-hátra húzod, lapockazárással.",
+      "description": "Tricepsz-kickback: előredőlt törzs, a könyök a törzshöz szorítva, a kar hátra nyújt a csípő mellé, majd vissza. Nem evezés. Térdelve a kocsi közepén hátrafelé nézve, hosszú fekete kábel.",
       "setup": "Térdelés hátrafelé nézve, csípőből előredőlve, hosszú fekete fogantyúk.",
       "springs": "legalább 3 sárga (könnyű)",
       "muscles": [
@@ -3689,7 +3617,7 @@
       "nameHu": "Hátradőlő Sexy Back",
       "category": "back-chest-shoulders",
       "subcategory": "Hát",
-      "description": "Sexy Back hátradőlt törzzsel – a has is dolgozik.",
+      "description": "Tricepsz-kickback: előredőlt törzs, a könyök a törzshöz szorítva, a kar hátra nyújt a csípő mellé, majd vissza. Nem evezés. Lábujj az első S-pánt alatt.",
       "setup": "Térdelés hátrafelé nézve, lábujj az elülső pánt alatt, hátradőlve.",
       "springs": "legalább 3 sárga (könnyű)",
       "muscles": [
@@ -3709,7 +3637,7 @@
       "nameHu": "Óriás Sexy Back",
       "category": "back-chest-shoulders",
       "subcategory": "Hát",
-      "description": "Álló Sexy Back kábellel.",
+      "description": "Tricepsz-kickback: előredőlt törzs, a könyök a törzshöz szorítva, a kar hátra nyújt a csípő mellé, majd vissza. Nem evezés. A padlón a gép mögött, rövid piros kábellel, csípőzsanér puha térddel.",
       "setup": "Állás a gép mögött előre nézve, rövid piros kábelek.",
       "springs": "legalább 2 sárga (könnyű)",
       "muscles": [
@@ -3761,7 +3689,8 @@
       "sides": false,
       "defaultDurationSec": 60,
       "position": "Középen – kocsin",
-      "springLoad": "könnyű"
+      "springLoad": "könnyű",
+      "verify": "Hivatalos név, a beállás nem nyilvános; a rajz becslés."
     },
     {
       "id": "seated-row",
@@ -3785,7 +3714,7 @@
     },
     {
       "id": "one-arm-row",
-      "name": "One-Arm Row",
+      "name": "One Arm Row with Crunch",
       "nameHu": "Egykaros evezés",
       "category": "back-chest-shoulders",
       "subcategory": "Hát",
@@ -3801,7 +3730,11 @@
       "sides": true,
       "defaultDurationSec": 60,
       "position": "Középen – kocsin",
-      "springLoad": "könnyű"
+      "springLoad": "könnyű",
+      "aliases": [
+        "One-Arm Row"
+      ],
+      "verify": "A hivatalos forma rövid kábeles, crunch-csal; a beállás ellenőrizendő."
     },
     {
       "id": "mega-rows",
@@ -3820,7 +3753,8 @@
       "sides": false,
       "defaultDurationSec": 60,
       "position": "Középen – kocsin",
-      "springLoad": "könnyű"
+      "springLoad": "könnyű",
+      "verify": "Hivatalos név, a beállás nem nyilvános; a rajz becslés."
     },
     {
       "id": "swimmer",
@@ -3848,7 +3782,7 @@
       "nameHu": "Szfinx",
       "category": "back-chest-shoulders",
       "subcategory": "Hát",
-      "description": "Szfinx helyzetből a karokkal tolod-húzod a kocsit.",
+      "description": "Térdelve hátrafelé nézve, felső fogás a hátsó fogantyún, zárt nyújtott kar: a hát homorításával húzod a kocsit hátra, majd vissza. Nincs kábel.",
       "setup": "Térdelés a kocsin hátrafelé nézve, kéz a hátsó platform fogantyúin.",
       "springs": "legalább 2 sárga (könnyű)",
       "muscles": [
@@ -3868,7 +3802,7 @@
       "nameHu": "Mellnyitás",
       "category": "back-chest-shoulders",
       "subcategory": "Mell",
-      "description": "Karokat oldalra nyitod, a mellkas nyílik, hátsó váll dolgozik.",
+      "description": "Térdelve hátrafelé nézve, váll a csípő fölött, hosszú fekete kábel: nyújtott kar tenyérrel előre, a kar ívben hátra a combok mögé lendül (váll-extenzió), majd vissza a csípő mellé. Nem oldalra nyitás.",
       "setup": "Térdelés a kocsin hátrafelé nézve, hosszú fekete kábelek.",
       "springs": "legalább 3 sárga (könnyű)",
       "muscles": [
@@ -3929,7 +3863,7 @@
       "nameHu": "Mega mellizom tárogatás",
       "category": "back-chest-shoulders",
       "subcategory": "Mell",
-      "description": "Tárogatás: nyitott karokat a mellkas előtt zársz.",
+      "description": "Ülve a kocsin, lábfej az első S-pánt alatt, kb. 60°-os hátradőlés, kar oldalra nyitva: a kéz összezárása közben crunch felfelé, majd vissza a dőlésbe.",
       "setup": "Ülés a kocsin előre nézve, lábfej az elülső pánt alatt, hosszú fekete kábelek.",
       "springs": "legalább 4 sárga (könnyű)",
       "muscles": [
@@ -4079,7 +4013,8 @@
       "sides": false,
       "defaultDurationSec": 60,
       "position": "Gépen kívül – padló / gép mögött",
-      "springLoad": "könnyű"
+      "springLoad": "könnyű",
+      "verify": "Hivatalos név, a beállás nem nyilvános; a rajz becslés."
     },
     {
       "id": "arm-circles",
@@ -4168,7 +4103,7 @@
       "nameHu": "Farcsonton ülő angyal",
       "category": "back-chest-shoulders",
       "subcategory": "Váll",
-      "description": "Hátradőlt ülésben ‘angyal’ karmozdulat oldalra-fel.",
+      "description": "Farcsonton ülve, térd hajlítva, kar előre nyújtva tenyérrel befelé: a kábeleket vízszintesen szétnyitod, majd lassan zárod.",
       "setup": "Ülés a kocsin előre nézve, hosszú fekete kábelek, farcsonton egyensúly.",
       "springs": "legalább 3 sárga (könnyű)",
       "muscles": [
@@ -4191,7 +4126,7 @@
       "nameHu": "Fordított farcsonton ülő angyal",
       "category": "back-chest-shoulders",
       "subcategory": "Váll",
-      "description": "Angyal karmozdulat fordított irányban.",
+      "description": "Mint a Tailbone Angel, ülés a hátsó platform felé nézve: kábelek vízszintes nyitása és zárása.",
       "setup": "Ülés a kocsin hátrafelé nézve, hosszú fekete kábelek.",
       "springs": "legalább 3 sárga (könnyű)",
       "muscles": [
@@ -4223,7 +4158,8 @@
       "sides": false,
       "defaultDurationSec": 30,
       "position": "Elöl – elülső platform",
-      "springLoad": "stabilizáló"
+      "springLoad": "stabilizáló",
+      "verify": "Hivatalosan a Micro gépen szerepel; Mega Prón becsült beállás."
     },
     {
       "id": "pigeon-stretch",
@@ -4231,7 +4167,7 @@
       "nameHu": "Galamb nyújtás",
       "category": "stretch",
       "subcategory": "Nyújtások",
-      "description": "Galamb helyzet a kocsin/platformon: far és csípő külső rotátorainak nyújtása.",
+      "description": "Térdelve a kocsi elején, előre nézve: az első sípcsont keresztben az elülső platformon, a hátsó térd a kocsin. A kocsi lassan hátranyílik, a csípő süllyed; legalább 20 s.",
       "setup": "Középen – kocsin.",
       "springs": "tetszőleges / rugó csak stabilizáláshoz",
       "muscles": [
@@ -4250,8 +4186,8 @@
       "nameHu": "Csípőhajlító nyújtás",
       "category": "stretch",
       "subcategory": "Nyújtások",
-      "description": "Térdelő kitörés helyzet, a hátsó csípő elöl nyílik.",
-      "setup": "Elöl – elülső platform.",
+      "description": "A gép mellett, előre nézve: a gép felőli térd a kocsin, a másik láb a padlón (térd a boka fölött), kéz a fogantyún. A kocsi lassan hátranyílik; legalább 20 s.",
+      "setup": "A gép mellett állva, a gép felőli térd a kocsin, a másik talp a padlón.",
       "springs": "tetszőleges / rugó csak stabilizáláshoz",
       "muscles": [
         "csípőhajlító",
@@ -4280,26 +4216,8 @@
       "sides": true,
       "defaultDurationSec": 30,
       "position": "Elöl – elülső platform",
-      "springLoad": "stabilizáló"
-    },
-    {
-      "id": "sit-and-stretch",
-      "name": "Sit and Stretch",
-      "nameHu": "Ülő nyújtás",
-      "category": "stretch",
-      "subcategory": "Nyújtások",
-      "description": "Ülésben előrehajlás – combhajlító és hát.",
-      "setup": "Középen – kocsin.",
-      "springs": "tetszőleges / rugó csak stabilizáláshoz",
-      "muscles": [
-        "combhajlító",
-        "hátfeszítők"
-      ],
-      "difficulty": "alap",
-      "sides": false,
-      "defaultDurationSec": 30,
-      "position": "Középen – kocsin",
-      "springLoad": "stabilizáló"
+      "springLoad": "stabilizáló",
+      "verify": "Hivatalosan a Mini gépen szerepel; Mega Prón becsült beállás."
     },
     {
       "id": "kneeling-hamstring-stretch",
@@ -4321,12 +4239,12 @@
     },
     {
       "id": "chest-stretch",
-      "name": "Chest Opener Stretch",
+      "name": "Mega Chest Opener (stretch)",
       "nameHu": "Mellkasnyitó nyújtás",
       "category": "stretch",
       "subcategory": "Nyújtások",
-      "description": "Kábel/fogantyú segítségével a mellkas és elülső váll nyújtása.",
-      "setup": "Középen – kocsin.",
+      "description": "Ülve a kocsi elején oldalra nézve, talp a padlón, a közelebbi alkar az elülső fogantyún: a törzs elfordul a fogantyútól, 10–20 s. A kocsi áll, nincs kábel.",
+      "setup": "Ülés a kocsi elején oldalra nézve, alkar az elülső fogantyún.",
       "springs": "tetszőleges / rugó csak stabilizáláshoz",
       "muscles": [
         "mellizom",
@@ -4336,7 +4254,188 @@
       "sides": false,
       "defaultDurationSec": 30,
       "position": "Középen – kocsin",
+      "springLoad": "stabilizáló",
+      "aliases": [
+        "Chest Stretch"
+      ]
+    },
+    {
+      "variations": [],
+      "sides": false,
+      "defaultDurationSec": 60,
+      "aliases": [],
+      "id": "giant-reverse-cobra",
+      "name": "Giant Reverse Cobra",
+      "nameHu": "Óriás fordított kobra",
+      "category": "core",
+      "subcategory": "Kobra család (hasra fordulva)",
+      "description": "Hátrafelé nézve, tenyér a hátsó platformon, térd a kocsin: könyökhajlítással alkarra ereszkedsz, majd vissza nyújtott karra.",
+      "setup": "Kéz a hátsó platformon, térd a kocsin, hátrafelé nézve.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "haránt hasizom",
+        "tricepsz",
+        "váll"
+      ],
+      "difficulty": "haladó",
+      "position": "Hátul – hátsó platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "variations": [],
+      "sides": false,
+      "defaultDurationSec": 60,
+      "aliases": [],
+      "id": "flying-wheelbarrow",
+      "name": "Flying Wheelbarrow",
+      "nameHu": "Repülő talicska",
+      "category": "core",
+      "subcategory": "Talicska család (térdelő plank)",
+      "description": "Wheelbarrow teljes plankban, lábujjon: a kocsit vállból kitolod, majd visszahúzod, amíg a váll a csukló fölé ér.",
+      "setup": "Kéz az elülső fogantyúkon, lábujj a kocsin, teljes plank.",
+      "springs": "1 sárga (könnyű)",
+      "muscles": [
+        "haránt hasizom",
+        "egyenes hasizom",
+        "váll"
+      ],
+      "difficulty": "haladó",
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "variations": [],
+      "sides": false,
+      "defaultDurationSec": 60,
+      "aliases": [],
+      "id": "flying-reverse-wheelbarrow",
+      "name": "Flying Reverse Wheelbarrow",
+      "nameHu": "Repülő fordított talicska",
+      "category": "core",
+      "subcategory": "Talicska család (térdelő plank)",
+      "description": "Lábujj az elülső platformon sarok fent, kéz a kocsi oldalán az első vonalnál, teljes plank: vállzsanérral a kocsi kimegy, és visszahúzod, amíg a kéz a váll alá ér.",
+      "setup": "Lábujj az elülső platformon, kéz a kocsin, hátrafelé nézve.",
+      "springs": "1 sárga (könnyű)",
+      "muscles": [
+        "haránt hasizom",
+        "egyenes hasizom",
+        "váll"
+      ],
+      "difficulty": "haladó",
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "variations": [],
+      "sides": true,
+      "defaultDurationSec": 60,
+      "aliases": [],
+      "id": "single-knee-wheelbarrow",
+      "name": "Single Knee Wheelbarrow",
+      "nameHu": "Egytérdes talicska",
+      "category": "obliques",
+      "subcategory": "Csavart plank család",
+      "description": "Wheelbarrow egy térden, a másik láb nyújtva emelve; a váll kissé a csukló mögül indul. A csavart plankok könnyített helyettesítője.",
+      "setup": "Kéz az elülső fogantyúkon, egyik térd a kocsin.",
+      "springs": "1 sárga (könnyű)",
+      "muscles": [
+        "ferde hasizmok",
+        "haránt hasizom",
+        "váll"
+      ],
+      "difficulty": "közép",
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "variations": [],
+      "sides": false,
+      "defaultDurationSec": 60,
+      "aliases": [],
+      "id": "kneeling-inner-thighs",
+      "name": "Kneeling Inner Thighs",
+      "nameHu": "Térdelő belső comb",
+      "category": "thighs",
+      "subcategory": "Belső comb",
+      "description": "Oldalra nézve térdelve, egyik térd az elülső platformon, a másik a kocsin: a kocsit kinyitod, majd a belső combbal behúzod.",
+      "setup": "Térdelés oldalra nézve: egyik térd az elülső platformon, a másik a kocsin.",
+      "springs": "legalább 1 sárga (könnyű)",
+      "muscles": [
+        "belső comb",
+        "haránt hasizom"
+      ],
+      "difficulty": "közép",
+      "position": "Elöl – elülső platform",
+      "springLoad": "könnyű"
+    },
+    {
+      "variations": [],
+      "sides": true,
+      "defaultDurationSec": 60,
+      "aliases": [],
+      "id": "mega-front-lunge",
+      "name": "Mega Front Lunge",
+      "nameHu": "Mega első kitörés",
+      "category": "lunges",
+      "subcategory": "Kitörések",
+      "description": "Első láb a padlón a gép előtt, hátsó láb a kocsin, nehéz rugó: enyhe előredőléssel kitörés, a térd a boka fölött (Green Line).",
+      "setup": "Első talp a padlón a gép előtt, hátsó lábujj a kocsin.",
+      "springs": "legalább 1 piros (nehéz)",
+      "muscles": [
+        "combfeszítő",
+        "farizom"
+      ],
+      "difficulty": "közép",
+      "position": "Elöl – elülső platform",
+      "springLoad": "nehéz"
+    },
+    {
+      "variations": [],
+      "sides": false,
+      "defaultDurationSec": 30,
+      "aliases": [],
+      "id": "childs-pose-stretch",
+      "name": "Child's Pose",
+      "nameHu": "Gyermekpóz nyújtás",
+      "category": "stretch",
+      "subcategory": "Nyújtások",
+      "description": "Térdelve a kocsin, előre nézve, széles térd, tenyér az elülső platformon: visszaülsz a sarkadra, a kocsi lassan hátranyílik.",
+      "setup": "Térdelés a kocsin, tenyér az elülső platformon.",
+      "springs": "legalább 2 sárga (könnyű)",
+      "muscles": [
+        "hátfeszítők",
+        "váll"
+      ],
+      "difficulty": "alap",
+      "position": "Elöl – elülső platform",
+      "springLoad": "stabilizáló"
+    },
+    {
+      "variations": [],
+      "sides": true,
+      "defaultDurationSec": 30,
+      "aliases": [],
+      "id": "side-lunge-stretch",
+      "name": "Side Lunge Stretch",
+      "nameHu": "Oldalsó kitörés nyújtás (ágyék)",
+      "category": "stretch",
+      "subcategory": "Nyújtások",
+      "description": "Oldalra nézve, egyik láb az elülső platformon, a másik a kocsin: a kocsin lévő láb skater-szerűen kinyúlik, a belső comb nyúlik.",
+      "setup": "Oldalra nézve: egyik láb a platformon, a másik a kocsin.",
+      "springs": "legalább 3 piros (nehéz)",
+      "muscles": [
+        "belső comb"
+      ],
+      "difficulty": "alap",
+      "position": "Elöl – elülső platform",
       "springLoad": "stabilizáló"
     }
-  ]
+  ],
+  "replaced": {
+    "reverse-crunch": "knee-strap-crunch",
+    "glute-bridge": "hamstring-curls",
+    "sit-and-stretch": "kneeling-hamstring-stretch",
+    "carriage-kick": "elevator-lunge-carriage-kicks",
+    "reverse-runners-lunge": "runners-lunge"
+  }
 }

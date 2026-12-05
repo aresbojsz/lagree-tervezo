@@ -310,6 +310,74 @@ export const SPECS = {
   'chest-stretch': slow(['kneel', { knee: C(120), dir: -1, lean: [0, 10], arms: 'back', c: [0, 0] }]),
 };
 
+// ---- Javítások a 2026-12-05-i gyakorlat-kutatás alapján (Lagree West oktatói kártyák, hivatalos videócímek) ----
+const crunchOnly = ([tpl, o]) => [tpl, { ...o, e: [0.97, 0.86] }];
+const cobraPush = (hands, base, o = {}) => ['plank', { hands, base, style: 'push', armR: [0.97, 0.52], ...o }];
+const holdIt = ([tpl, o]) => [tpl, { ...o, style: 'hold', e: [0.94, 0.95] }, { period: 6 }];
+Object.assign(SPECS, {
+  'kneeling-crunch': crunchOnly(KCRUNCH),
+  'reverse-kneeling-crunch': crunchOnly(REV_KCRUNCH),
+  'giant-kneeling-crunch': crunchOnly(GIANT_KCRUNCH),
+  'giant-reverse-kneeling-crunch': crunchOnly(GIANT_REV_KCRUNCH),
+  'giant-twisted-kneeling-crunch': tw(crunchOnly(GIANT_KCRUNCH)),
+  'giant-reverse-twisted-kneeling-crunch': tw(crunchOnly(GIANT_REV_KCRUNCH)),
+  cobra: cobraPush(FP(190), C(40), { kneel: true }),
+  'reverse-cobra': cobraPush(C(60), FP(185), { kneel: true }),
+  'giant-cobra': cobraPush(C(270), RP(850), { kneel: true }),
+  'giant-reverse-cobra': cobraPush(RP(830), C(260), { kneel: true }),
+  'twisted-cobra': cobraPush(FP(190), C(40), { twist: true }),
+  'reverse-twisted-cobra': cobraPush(C(60), FP(130), { twist: true }),
+  'giant-twisted-cobra': cobraPush(C(270), RP(860), { twist: true }),
+  'giant-reverse-twisted-cobra': cobraPush(RP(830), C(260), { twist: true }),
+  'mega-catfish': ['sequence', {
+    keys: [
+      ['plank', { hands: FH, base: C(170), kneel: true, e: [0.7, 0.7] }, 0],
+      ['plank', { hands: FH, base: C(170), style: 'line', e: [0.97, 0.97] }, 1],
+    ],
+  }, { period: 6 }],
+  spoon: ['plank', { hands: FH, base: C(120), style: 'sag', supine: true, e: [0.98, 0.82] }],
+  'giant-spoon': ['plank', { hands: RH, base: C(200), style: 'sag', supine: true, e: [0.98, 0.82] }],
+  teaser: ['plank', { hands: ['FH', 0, -30], base: C(40), style: 'pike', side: true, e: [0.98, 0.72] }],
+  'mini-teaser': ['plank', { hands: FH, base: C(80), style: 'pike', side: true, e: [0.98, 0.82] }],
+  'french-twist': ['plank', { hands: RH, base: C(290), style: 'pike', side: true, e: [0.98, 0.72] }],
+  'leg-extensions': ['supine', { at: C(60), headDir: -1, curl: [0, 25], thigh: [90, 80], knee: [90, 0], arms: 'side', footCable: true, c: [40, 40] }],
+  'knee-strap-crunch': ['supine', { at: C(250), headDir: 1, curl: [0, 32], thigh: [90, 90], knee: [90, 90], arms: 'reach', strap: true, c: [40, 40] }],
+  superhuman: ['kneel', { knee: C(200), dir: -1, tilt: [0, 32], lean: [0, 32], arms: 'reachUp', hold: 'cable', c: [30, 30] }],
+  superman: slow(['kneel', { knee: C(200), dir: -1, tilt: [0, 30], lean: [0, 30], arms: 'hips', c: [0, 0] }]),
+  'twisted-plank': holdIt(SPECS['twisted-plank']),
+  'reverse-twisted-plank': holdIt(SPECS['reverse-twisted-plank']),
+  'giant-twisted-plank': holdIt(SPECS['giant-twisted-plank']),
+  'giant-reverse-twisted-plank': holdIt(SPECS['giant-reverse-twisted-plank']),
+  'side-plank': ['plank', { hands: FP(170), base: C(40), fore: true, side: true, style: 'hold', e: [0.93, 0.97] }, { period: 3 }],
+  nighthawk: ['plank', { hands: FP(170), base: C(40), fore: true, style: 'tuck', side: true }],
+  'escalator-lunge-moonwalker': ['lunge', { ...ESCALATOR[1], W: [300, 300], Lf: [0.72, 0.72], Lb: [0.97, 0.7], lean: [8, 8] }],
+  'super-lunge': ['lunge', { front: C(250), back: C(20), W: 230, Lf: [0.66, 0.92], Lb: [0.62, 0.75], lean: [5, 5], arms: 'row', hold: 'cable', c: [20, 90] }],
+  'light-squat': SQUAT({ W: [240, 240] }),
+  'heavy-squat': SQUAT({ W: [250, 250], ra: [0.97, 0.66], rb: [0.97, 0.66] }),
+  'narrow-squat': SQUAT({ a: FP(180), b: C(10), W: [130, 130], ra: [0.97, 0.7], rb: [0.97, 0.7] }),
+  'sexy-back': kneelRear('kickback', { tilt: [10, 10], lean: [50, 50] }),
+  'leaning-sexy-back': kneelRear('kickback', { knee: C(120), tilt: [10, 10], lean: [40, 40] }),
+  'giant-sexy-back': standBehind('kickback', { hinge: [45, 45] }),
+  'chest-opener': kneelRear('extBack'),
+  'tailbone-angel': ['seat', { at: C(200), dir: -1, legs: 'v', lean: [-25, -25], arms: 'opener', hold: 'cable', c: [20, 110] }],
+  'reverse-tailbone-angel': ['seat', { at: C(60), dir: 1, legs: 'v', lean: [-25, -25], arms: 'opener', hold: 'cable', c: [20, 110] }],
+  'mega-chest-fly': ['seat', { at: C(200), dir: -1, legs: 'hook', feet: C(20), arms: 'fly', lean: [-35, 5], hold: 'cable', strap: true, c: [20, 110] }],
+  'kneeling-triceps-pulldown': ['kneel', { knee: C(200), dir: 1, lean: [35, 35], handAt: RH, D: [0.97, 0.62], arms: 'triPush' }],
+  sphinx: ['kneel', { knee: C(180), dir: 1, lean: [40, 18], handAt: RH, D: [0.97, 0.97], arms: 'reach' }],
+  'pigeon-stretch': slow(['lunge', { front: FP(185), back: C(40), backMode: 'knee', W: [120, 200], Lf: [0.55, 0.55], lean: [15, 35], arms: 'down' }]),
+  'psoas-stretch': slow(['lunge', { front: F(150), back: C(60), backMode: 'knee', W: [130, 220], Lf: [0.85, 0.72], lean: [0, -6], arms: 'reachUp' }]),
+  'chest-stretch': slow(['seat', { at: C(40), dir: 1, legs: 'hang', lean: [0, 12], handsTo: FH }]),
+  // új gyakorlatok
+  'flying-wheelbarrow': PLANK,
+  'flying-reverse-wheelbarrow': REV_PLANK,
+  'single-knee-wheelbarrow': ['plank', { hands: FH, base: C(40), kneel: true, twist: true }],
+  'kneeling-inner-thighs': ['stance', { a: FP(150), b: C(40), W: [60, 160], kneel: true, arms: 'hips' }],
+  'mega-front-lunge': ['lunge', { front: F(-30), back: C(20), W: [250, 330], Lf: [0.95, 0.7], Lb: [0.9, 0.95], lean: [10, 15], arms: 'hips' }],
+  'childs-pose-stretch': slow(['plank', { hands: FP(170), base: C(60), kneel: true, style: 'tuck', e: [0.9, 0.7] }]),
+  'side-lunge-stretch': slow(SQUAT({ W: [160, 280], ra: [0.9, 0.9], rb: [0.98, 0.98] })),
+});
+for (const id of ['reverse-crunch', 'glute-bridge', 'sit-and-stretch', 'carriage-kick', 'reverse-runners-lunge']) delete SPECS[id];
+
 /** Ha egy (később hozzáadott) gyakorlathoz nincs saját sablon: a gépen elfoglalt hely alapján választunk. */
 export function fallbackSpec(ex) {
   const pos = String(ex?.position || '');
