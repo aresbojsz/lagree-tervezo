@@ -1,0 +1,15 @@
+<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lagree 3D animáció – béta</title>
+<style>body{margin:0;background:#1d1f22;color:#eee;font:15px -apple-system,Segoe UI,Roboto,sans-serif}main{max-width:980px;margin:auto;padding:16px}h1{font-size:20px}h2{font-size:17px;margin:18px 0 6px}p{color:#bbb}.a{margin-bottom:10px}</style></head>
+<body><main><h1>3D animáció – béta</h1><p>Húzd az ujjad vagy az egeret a képen a nézet forgatásához. A pirosas testrész dolgozik.</p><div id="list"></div></main>
+<script type="module">
+import { mountAnimation3D } from './js/anim3d.js';
+const d = await (await fetch('data/exercises.json')).json();
+const ids = (new URLSearchParams(location.search).get('ids') || 'wheelbarrow,elevator-lunge').split(',');
+const list = document.getElementById('list');
+const hosts = [];
+for (const id of ids) { const ex = d.exercises.find((e) => e.id === id); if (!ex) continue;
+  const h = document.createElement('h2'); h.textContent = `${ex.nameHu} (${ex.name})`; const a = document.createElement('div'); a.className = 'a';
+  list.append(h, a); hosts.push(mountAnimation3D(a, ex)); }
+window.__anims = hosts; document.body.dataset.done = 1;
+</script></body></html>
