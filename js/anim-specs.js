@@ -20,10 +20,10 @@ const WHEELBARROW = ['plank', { hands: FH, base: C(40), kneel: true }];
 const REV_WHEELBARROW = ['plank', { hands: C(40), base: FP(185), kneel: true }];
 const GIANT_WHEELBARROW = ['plank', { hands: C(290), base: RP(850), kneel: true }];
 const GIANT_REV_WHEELBARROW = ['plank', { hands: RH, base: C(290), kneel: true }];
-const SAW = ['plank', { hands: FP(170), base: C(40), kneel: true, fore: true }];
-const REV_SAW = ['plank', { hands: C(40), base: FP(185), kneel: true, fore: true }];
-const GIANT_SAW = ['plank', { hands: C(290), base: RP(860), kneel: true, fore: true }];
-const GIANT_REV_SAW = ['plank', { hands: RP(830), base: C(260), kneel: true, fore: true }];
+const SAW = ['plank', { hands: FP(170), base: C(40), kneel: true, fore: true, e: [0.62, 0.8] }];
+const REV_SAW = ['plank', { hands: C(40), base: FP(185), kneel: true, fore: true, e: [0.62, 0.8] }];
+const GIANT_SAW = ['plank', { hands: C(290), base: RP(860), kneel: true, fore: true, e: [0.62, 0.8] }];
+const GIANT_REV_SAW = ['plank', { hands: RP(830), base: C(260), kneel: true, fore: true, e: [0.62, 0.8] }];
 const KCRUNCH = ['plank', { hands: FP(170), base: C(40), kneel: true, fore: true, style: 'tuck' }];
 const REV_KCRUNCH = ['plank', { hands: C(40), base: FP(185), kneel: true, fore: true, style: 'tuck' }];
 const GIANT_KCRUNCH = ['plank', { hands: C(290), base: RP(860), kneel: true, fore: true, style: 'tuck' }];
@@ -37,15 +37,15 @@ const REV_PIKE = ['plank', { hands: C(40), base: FP(120), style: 'pike' }];
 const GIANT_PIKE = ['plank', { hands: C(290), base: RP(880), fore: true, style: 'pike' }];
 const GIANT_REV_PIKE = ['plank', { hands: RP(830), base: C(260), style: 'pike' }];
 const MEGA_PIKE = ['plank', { hands: G, base: C(300), style: 'pike' }];
-const CATFISH = ['plank', { hands: FH, base: C(40), style: 'line' }];
+const CATFISH = ['plank', { hands: FH, base: C(40), style: 'catfish' }];
 const PLANK = ['plank', { hands: FH, base: C(40), style: 'line' }];
 const REV_PLANK = ['plank', { hands: C(40), base: FP(130), style: 'line' }];
 const GIANT_PLANK = ['plank', { hands: C(290), base: RP(870), style: 'line' }];
 const GIANT_REV_PLANK = ['plank', { hands: RH, base: C(290), kneel: true }];
-const SNAKE = ['plank', { hands: FP(160), base: C(40), style: 'pike', twist: true }];
-const REV_SNAKE = ['plank', { hands: C(40), base: FP(120), style: 'pike', twist: true }];
-const GIANT_SNAKE = ['plank', { hands: C(280), base: RP(870), style: 'pike', twist: true }];
-const GIANT_REV_SNAKE = ['plank', { hands: RP(830), base: C(260), style: 'pike', twist: true }];
+const SNAKE = ['plank', { hands: FP(160), base: C(40), style: 'bear', twist: true }];
+const REV_SNAKE = ['plank', { hands: C(40), base: FP(130), style: 'bear', twist: true }];
+const GIANT_SNAKE = ['plank', { hands: C(280), base: RP(870), style: 'bear', twist: true }];
+const GIANT_REV_SNAKE = ['plank', { hands: RP(840), base: C(270), style: 'bear', twist: true }];
 const COBRA = ['plank', { hands: FP(190), base: C(40), kneel: true, style: 'sag' }];
 const REV_COBRA = ['plank', { hands: C(60), base: FP(185), kneel: true, style: 'sag' }];
 const GIANT_COBRA = ['plank', { hands: C(270), base: RP(850), kneel: true, style: 'sag' }];
@@ -105,9 +105,9 @@ export const SPECS = {
   'giant-reverse-plank-to-pike': GIANT_REV_PIKE,
   'mega-plank-to-pike': MEGA_PIKE,
   catfish: CATFISH,
-  'reverse-catfish': ['plank', { hands: RH, base: C(300), style: 'line' }],
+  'reverse-catfish': ['plank', { hands: RH, base: C(300), style: 'catfish' }],
   'catfish-push-ups': ['plank', { hands: FH, base: C(40), style: 'push' }],
-  'mini-catfish': ['plank', { hands: FH, base: C(40), style: 'line', e: [0.6, 0.82] }],
+  'mini-catfish': ['plank', { hands: FH, base: C(60), style: 'catfish', e: [0.95, 0.7] }],
   'mega-catfish': ['plank', { hands: FH, base: C(300), style: 'line', e: [0.75, 0.98] }],
   'twisted-catfish': tw(CATFISH),
   'ice-breaker': ['plank', { hands: FH, base: C(170), kneel: true, e: [0.7, 0.96] }],
@@ -259,7 +259,7 @@ export const SPECS = {
   'tailbone-biceps-curl': ['seat', { at: C(150), dir: 1, legs: 'v', lean: [-25, -25], arms: 'curl', hold: 'cable', c: [20, 110] }],
   'giant-biceps-curl': standBehind('curl'),
   'lying-biceps-curl': ['supine', { at: C(60), headDir: -1, thigh: 90, knee: 90, arms: 'curl', hold: 'cable', c: [20, 110] }],
-  'kneeling-biceps-pulldown': kneelRear('curl', { lean: [10, 10] }),
+  'kneeling-biceps-pulldown': ['kneel', { knee: C(200), dir: 1, lean: [30, 30], handAt: RH, D: [0.97, 0.55], arms: 'curl' }],
   'kneeling-biceps-curl': kneelRear('curl'),
   'mega-preacher-curl': kneelRear('preacher', { lean: [25, 25], c: [20, 100] }),
   'kneeling-triceps-pulldown': kneelRear('triPush', { lean: [15, 15], c: [20, 100] }),
@@ -275,7 +275,7 @@ export const SPECS = {
   'sexy-back': kneelRear('sweepBack', { tilt: [10, 10], lean: [50, 50] }),
   'leaning-sexy-back': kneelRear('sweepBack', { knee: C(120), tilt: [-25, -25], lean: [-25, -25] }),
   'giant-sexy-back': standBehind('sweepBack', { hinge: [45, 45] }),
-  'kneeling-lat-pulldown': kneelRear('pulldown'),
+  'kneeling-lat-pulldown': ['kneel', { knee: C(200), dir: 1, lean: [25, 25], handAt: ['RH', 0, -20], D: [0.97, 0.6], arms: 'row' }],
   'mega-lats-pulldown': ['supine', { at: C(250), headDir: 1, thigh: 90, knee: 90, arms: 'pulldown', hold: 'cable', c: [20, 110] }],
   'seated-row': ['seat', { at: C(60), dir: 1, legs: 'long', lean: [5, -5], arms: 'row', hold: 'cable', c: [20, 110] }],
   'one-arm-row': kneelRear('row', { lean: [30, 30], oneArm: true, c: [20, 100] }),
@@ -297,8 +297,8 @@ export const SPECS = {
   'serve-the-platter': kneelFront('platter'),
   'giant-serve-the-platter': kneelFront('platter', { knee: RP(900) }),
   'giant-reverse-serve-the-platter': seatRP('platter'),
-  'tailbone-angel': ['seat', { at: C(200), dir: -1, legs: 'v', lean: [-25, -25], arms: 'angel', hold: 'cable', c: [20, 110] }],
-  'reverse-tailbone-angel': ['seat', { at: C(60), dir: 1, legs: 'v', lean: [-25, -25], arms: 'angel', hold: 'cable', c: [20, 110] }],
+  'tailbone-angel': ['seat', { at: C(200), dir: -1, legs: 'hook', feet: C(20), lean: [-25, -25], arms: 'angel', hold: 'cable', c: [20, 110] }],
+  'reverse-tailbone-angel': ['seat', { at: C(60), dir: 1, legs: 'hook', feet: C(250), lean: [-25, -25], arms: 'angel', hold: 'cable', c: [20, 110] }],
 
   // Nyújtás
   'downward-dog-stretch': slow(['plank', { hands: FP(150), base: C(60), style: 'pike', e: [0.55, 0.62] }]),
@@ -335,11 +335,13 @@ Object.assign(SPECS, {
       ['plank', { hands: FH, base: C(170), style: 'line', e: [0.97, 0.97] }, 1],
     ],
   }, { period: 6 }],
-  spoon: ['plank', { hands: FH, base: C(120), style: 'sag', supine: true, e: [0.98, 0.82] }],
-  'giant-spoon': ['plank', { hands: RH, base: C(200), style: 'sag', supine: true, e: [0.98, 0.82] }],
-  teaser: ['plank', { hands: ['FH', 0, -30], base: C(40), style: 'pike', side: true, e: [0.98, 0.72] }],
-  'mini-teaser': ['plank', { hands: FH, base: C(80), style: 'pike', side: true, e: [0.98, 0.82] }],
-  'french-twist': ['plank', { hands: RH, base: C(290), style: 'pike', side: true, e: [0.98, 0.72] }],
+  spoon: ['plank', { hands: FH, base: C(120), style: 'spoon', supine: true, look: 0 }],
+  'spoon-triceps-dips': ['plank', { hands: FH, base: C(120), style: 'spoon', supine: true, look: 0, e: [0, 0.5] }],
+  'giant-spoon-triceps-dips': ['plank', { hands: RH, base: C(200), style: 'spoon', supine: true, look: 0, e: [0, 0.5] }],
+  'giant-spoon': ['plank', { hands: RH, base: C(200), style: 'spoon', supine: true, look: 0 }],
+  teaser: ['plank', { hands: FH, base: C(40), style: 'line', side: true, e: [0.86, 0.7] }],
+  'mini-teaser': ['plank', { hands: FH, base: C(80), style: 'line', side: true, e: [0.84, 0.74] }],
+  'french-twist': ['plank', { hands: RH, base: C(290), style: 'line', side: true, e: [0.86, 0.7] }],
   'leg-extensions': ['supine', { at: C(60), headDir: -1, curl: [0, 25], thigh: [90, 80], knee: [90, 0], arms: 'side', footCable: true, c: [40, 40] }],
   'knee-strap-crunch': ['supine', { at: C(250), headDir: 1, curl: [0, 32], thigh: [90, 90], knee: [90, 90], arms: 'reach', strap: true, c: [40, 40] }],
   superhuman: ['kneel', { knee: C(200), dir: -1, tilt: [0, 32], lean: [0, 32], arms: 'reachUp', hold: 'cable', c: [30, 30] }],
@@ -349,7 +351,7 @@ Object.assign(SPECS, {
   'giant-twisted-plank': holdIt(SPECS['giant-twisted-plank']),
   'giant-reverse-twisted-plank': holdIt(SPECS['giant-reverse-twisted-plank']),
   'side-plank': ['plank', { hands: FP(170), base: C(40), fore: true, side: true, style: 'hold', e: [0.93, 0.97] }, { period: 3 }],
-  nighthawk: ['plank', { hands: FP(170), base: C(40), fore: true, style: 'tuck', side: true }],
+  nighthawk: ['plank', { hands: C(40), base: FP(130), fore: true, style: 'bear', side: true }],
   'escalator-lunge-moonwalker': ['lunge', { ...ESCALATOR[1], W: [300, 300], Lf: [0.72, 0.72], Lb: [0.97, 0.7], lean: [8, 8] }],
   'super-lunge': ['lunge', { front: C(250), back: C(20), W: 230, Lf: [0.66, 0.92], Lb: [0.62, 0.75], lean: [5, 5], arms: 'row', hold: 'cable', c: [20, 90] }],
   'light-squat': SQUAT({ W: [240, 240] }),
@@ -359,8 +361,8 @@ Object.assign(SPECS, {
   'leaning-sexy-back': kneelRear('kickback', { knee: C(120), tilt: [10, 10], lean: [40, 40] }),
   'giant-sexy-back': standBehind('kickback', { hinge: [45, 45] }),
   'chest-opener': kneelRear('extBack'),
-  'tailbone-angel': ['seat', { at: C(200), dir: -1, legs: 'v', lean: [-25, -25], arms: 'opener', hold: 'cable', c: [20, 110] }],
-  'reverse-tailbone-angel': ['seat', { at: C(60), dir: 1, legs: 'v', lean: [-25, -25], arms: 'opener', hold: 'cable', c: [20, 110] }],
+  'tailbone-angel': ['seat', { at: C(200), dir: -1, legs: 'hook', feet: C(20), lean: [-25, -25], arms: 'opener', hold: 'cable', c: [20, 110] }],
+  'reverse-tailbone-angel': ['seat', { at: C(60), dir: 1, legs: 'hook', feet: C(250), lean: [-25, -25], arms: 'opener', hold: 'cable', c: [20, 110] }],
   'mega-chest-fly': ['seat', { at: C(200), dir: -1, legs: 'hook', feet: C(20), arms: 'fly', lean: [-35, 5], hold: 'cable', strap: true, c: [20, 110] }],
   'kneeling-triceps-pulldown': ['kneel', { knee: C(200), dir: 1, lean: [35, 35], handAt: RH, D: [0.97, 0.62], arms: 'triPush' }],
   sphinx: ['kneel', { knee: C(180), dir: 1, lean: [40, 18], handAt: RH, D: [0.97, 0.97], arms: 'reach' }],

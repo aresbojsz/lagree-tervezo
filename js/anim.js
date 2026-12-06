@@ -4,6 +4,7 @@
 
 import { SPECS, fallbackSpec } from './anim-specs.js';
 import { musclesOf, COL } from './muscles.js';
+import { sideFigure, frontFigure } from './figure.js';
 
 // ---------------- Gép geometria ----------------
 export const FLOOR = 410;
@@ -217,8 +218,8 @@ const strap = (from, to) => ({ kind: 'strap', pts: [from, to] });
 /** Támasz (plank-család): kéz/alkar az egyik, térd/lábujj a másik felületen. */
 function plank(o) {
   const style = o.style || 'line';
-  const defE = { line: [0.62, 0.97], push: [0, 1], sag: [0.7, 0.98], pike: [0.98, 0.5], tuck: [0.98, 0.52], bear: [0.62, 0.95], hold: [0.95, 0.95] };
-  const [e0, e1] = o.e || (o.kneel && style === 'line' ? [0.42, 0.97] : defE[style]);
+  const defE = { line: [0.62, 0.88], push: [0, 1], sag: [0.7, 0.98], pike: [0.98, 0.68], tuck: [0.98, 0.6], bear: [0.62, 0.95], hold: [0.95, 0.95], catfish: [0.97, 0.55], spoon: [0, 1] };
+  const [e0, e1] = o.e || (o.kneel && style === 'line' ? [0.45, 0.84] : defE[style]);
   const h0 = at(o.hands, CMAX / 2), b0 = at(o.base, CMAX / 2);
   const dir = Math.sign(h0.x - b0.x) || -1;
   const back = -dir;
@@ -255,6 +256,27 @@ function plank(o) {
         sh = ik(s, bj, armLen, bl, P(mid.x, mid.y - 400));
         hip = along(sh, bj, B.torso);
       }
+    } else if (style === 'catfish' || style === 'spoon') {
+      // Catfish: a csípő a plank-vonalban marad, csak a térd hajlik (a kocsi a talp alatt jön be).
+      // Spoon: hanyatt, kéz mögötte a fogantyún, a csípő hátra-le a váll alá ereszkedik.
+      const s0 = sup(CMAX / 2);
+      const shFix = style === 'spoon'
+        ? P(s0.x + back * 22, s0.y - ARM * 0.88)
+        : (() => { const ref = (cc) => sup(cc); c = cFor(0.97 * (armStraight + bodyLen), ref, baseJ, 0); const s = sup(c), bj = baseJ(c); return ik(s, bj, armStraight, bodyLen, P(lerpP(s, bj, 0.5).x, -400)); })();
+      sh = shFix;
+      if (style === 'spoon') {
+        const k = 0.5 - 0.5 * Math.cos(Math.PI * e);
+        const straight = (cc) => along(sh, baseJ(cc), B.torso);
+        c = cFor(0.97 * bodyLen, () => sh, baseJ, o.c ?? 0);
+        const hipLine = straight(c);
+        const hipDown = add(sh, P(back * B.torso * 0.25, B.torso * 0.96));
+        hip = lerpP(hipLine, hipDown, k);
+        c = cFor(LEG * 0.97, () => hip, baseJ, c);
+      } else {
+        const bjRef = baseJ(cFor(0.97 * (armStraight + bodyLen), sup, baseJ, 0));
+        hip = along(sh, bjRef, B.torso);
+        c = cFor(e * LEG, () => hip, baseJ, o.c ?? 0);
+      }
     } else if (style === 'bear') {
       const hipOf = (cc) => { const a = above(cc); return P(a.x + back * B.torso * 0.985, a.y + B.torso * 0.17); };
       c = cFor(e * LEG, hipOf, baseJ, o.c ?? 0);
@@ -281,11 +303,11 @@ function plank(o) {
       if (o.twist) legF = shift(legN, P(back * 26, -6));
     } else {
       const toe = P(at(o.base, c).x, at(o.base, c).y - 2);
-      const hint = style === 'bear' ? add(lerpP(hip, bj, 0.5), P(dir * 90, 140)) : add(lerpP(hip, bj, 0.5), P(0, style === 'pike' ? -30 : 60));
+      const hint = style === 'bear' || style === 'catfish' ? add(lerpP(hip, bj, 0.5), P(dir * 90, 140)) : style === 'spoon' ? add(lerpP(hip, bj, 0.5), P(0, -80)) : add(lerpP(hip, bj, 0.5), P(0, style === 'pike' ? -30 : 60));
       legN = legTo(hip, bj, toe, hint);
       if (o.twist || o.side) legF = shift(legN, P(back * 26, -8));
     }
-    return sideFig({ hip, sh, legs: [legN, legF], arms: [armN, armF], dir, supine: !!o.supine, headTilt: o.look ?? (o.supine ? -10 : 25), c, guide: ['line', 'push', 'bear', 'hold'].includes(style) && !o.side ? 'blue' : null });
+    return sideFig({ hip, sh, legs: [legN, legF], arms: [armN, armF], dir, supine: !!o.supine, headTilt: o.look ?? (o.supine ? -10 : 25), c, guide: ['line', 'push', 'bear', 'hold', 'catfish'].includes(style) && !o.side ? 'blue' : null });
   };
 }
 
@@ -790,76 +812,10 @@ function armMuscles(A, front, mc, k) {
 
 /** Oldalnézeti test: túloldali végtagok (szürkék), törzs, közeli végtagok, fej; rajta a dolgozó izmok. */
 function figureSVG(p, mus, t, showGuides) {
-  const k = 0.45 + 0.55 * t;
-  const mc = (key) => (mus.primary.has(key) ? COL.primary : mus.secondary.has(key) ? COL.secondary : null);
-  const kFar = k * 0.55;
-  let out = '';
-  if (p.kind === 'front') {
-    const [hipLine, spine, shLine] = p.body;
-    const [hipC, shC] = spine;
-    const up = unit(sub(shC, hipC));
-    const n = perp(up);
-    for (const L of p.near.slice(0, 2)) out += limbSVG(L, [24, 18, 10], SKIN.near, SKIN.nearO);
-    const poly = [hipLine[0], hipLine[1], shLine[1], shLine[0]];
-    out += `<polygon points="${poly.map(f1).join(' ')}" fill="${SKIN.near}" stroke="${SKIN.nearO}" stroke-width="5" stroke-linejoin="round"/>`;
-    out += ln(shC, add(shC, mul(up, B.neck)), 14, SKIN.near);
-    // izmok
-    for (const L of p.near.slice(0, 2)) {
-      const [hj, knee] = L;
-      const inner = sideN(hj, knee, sub(hipC, hj));
-      if (mc('quads')) out += band(hj, knee, 0.15, 0.85, inner, 0, 12, mc('quads'), k);
-      if (mc('adductors')) out += band(hj, knee, 0.2, 0.75, inner, 7, 7, mc('adductors'), k);
-      if (mc('abductors')) out += band(hj, knee, 0.05, 0.55, mul(inner, -1), 7, 8, mc('abductors'), k);
-      if (mc('glutemed') || mc('glutes')) out += blob(add(hj, mul(inner, -8)), 9, mc('glutemed') || mc('glutes'), k);
-      if (mc('hipflex')) out += blob(add(lerpP(hj, knee, 0.08), mul(inner, 5)), 7, mc('hipflex'), k);
-    }
-    if (mc('abs') || mc('core')) out += band(hipC, shC, 0.08, 0.62, n, 0, 14, mc('abs') || mc('core'), k);
-    if (mc('obliques')) { out += band(hipC, shC, 0.1, 0.55, n, 17, 7, mc('obliques'), k); out += band(hipC, shC, 0.1, 0.55, mul(n, -1), 17, 7, mc('obliques'), k); }
-    if (mc('chest')) { out += blob(add(lerpP(hipC, shC, 0.82), mul(n, 15)), 10, mc('chest'), k); out += blob(add(lerpP(hipC, shC, 0.82), mul(n, -15)), 10, mc('chest'), k); }
-    if (mc('lats')) { out += band(hipC, shC, 0.45, 0.85, n, 25, 7, mc('lats'), k); out += band(hipC, shC, 0.45, 0.85, mul(n, -1), 25, 7, mc('lats'), k); }
-    for (const A of p.near.slice(2)) out += limbSVG(A, [15, 12], SKIN.near, SKIN.nearO);
-    for (const A of p.near.slice(2)) {
-      if (mc('delts') || mc('reardelts')) out += blob(A[0], 10, mc('delts') || mc('reardelts'), k);
-      if (mc('biceps')) out += band(A[0], A[1], 0.2, 0.85, P(0, 0), 0, 9, mc('biceps'), k);
-      if (mc('triceps')) out += band(A[0], A[1], 0.2, 0.85, P(0, 0), 0, 7, mc('triceps'), k * 0.8);
-    }
-    out += `<circle cx="${r1(p.head.x)}" cy="${r1(p.head.y)}" r="${B.head}" fill="${SKIN.near}" stroke="${SKIN.nearO}" stroke-width="4"/>`;
-    out += blob(add(p.head, P(-8, -2)), 2.6, '#5a2c14', 1) + blob(add(p.head, P(8, -2)), 2.6, '#5a2c14', 1);
-    return out;
-  }
-  const [hip, sh, nk] = p.body[0];
-  const spine = unit(sub(sh, hip));
-  let front = unit(perp(spine));
-  if (p.dir < 0) front = mul(front, -1);
-  if (p.supine) front = mul(front, -1);
-  const [legF, armF] = p.far;
-  const [legN, armN] = p.near;
-  // túloldali végtagok
-  out += limbSVG(legF, [24, 18, 10], SKIN.far, SKIN.farO) + legMuscles(legF, front, mc, kFar);
-  out += limbSVG(armF, [15, 12], SKIN.far, SKIN.farO) + armMuscles(armF, front, mc, kFar);
-  // törzs
-  out += ln(hip, sh, 47, SKIN.nearO) + ln(sh, nk, 19, SKIN.nearO) + ln(hip, sh, 42, SKIN.near) + ln(sh, nk, 14, SKIN.near);
-  const C = (key) => mc(key);
-  if (C('abs') || C('core')) out += band(hip, sh, 0.12, 0.62, front, 14, 12, C('abs') || C('core'), k);
-  if (C('obliques')) out += band(hip, sh, 0.18, 0.62, front, 2, 13, C('obliques'), k);
-  if (C('erectors')) out += band(hip, sh, 0.05, 0.5, mul(front, -1), 14, 10, C('erectors'), k);
-  if (C('lats')) out += band(hip, sh, 0.42, 0.85, mul(front, -1), 11, 14, C('lats'), k);
-  if (C('upperback')) out += band(hip, sh, 0.75, 1.0, mul(front, -1), 12, 12, C('upperback'), k);
-  if (C('chest')) out += band(hip, sh, 0.68, 0.95, front, 14, 13, C('chest'), k);
-  if (C('glutes')) out += blob(add(add(hip, mul(front, -13)), mul(spine, -6)), 16, C('glutes'), k);
-  if (C('glutemed')) out += blob(add(hip, mul(spine, 14)), 10, C('glutemed'), k);
-  if (C('hipflex')) out += blob(add(add(hip, mul(front, 13)), mul(spine, 2)), 9, C('hipflex'), k);
-  // közeli láb és kar
-  out += limbSVG(legN, [26, 19, 11], SKIN.near, SKIN.nearO) + legMuscles(legN, front, mc, k);
-  out += limbSVG(armN, [16, 13], SKIN.near, SKIN.nearO) + armMuscles(armN, front, mc, k);
-  if (C('delts')) out += blob(add(sh, mul(front, 3)), 12, C('delts'), k);
-  if (C('reardelts')) out += blob(add(sh, mul(front, -7)), 11, C('reardelts'), k);
-  // fej arccal
-  const face = unit(add(mul(front, 1), mul(spine, 0.25)));
-  out += `<circle cx="${r1(p.head.x)}" cy="${r1(p.head.y)}" r="${B.head}" fill="${SKIN.near}" stroke="${SKIN.nearO}" stroke-width="4"/>`;
-  out += blob(add(add(p.head, mul(face, 13)), mul(spine, 5)), 3, '#5a2c14', 1);
-  out += ln(add(p.head, mul(face, 20)), add(add(p.head, mul(face, 28)), mul(spine, -4)), 5, SKIN.nearO);
-  if (showGuides) out += guidesSVG(p, t);
+  const mc = (key) => (mus.primary.has(key) ? 'p' : mus.secondary.has(key) ? 's' : null);
+  const pulse = 0.5 - 0.5 * Math.cos(t * Math.PI);
+  let out = p.kind === 'front' ? frontFigure(p, mc, pulse) : sideFigure(p, mc, pulse);
+  if (showGuides && p.kind !== 'front') out += guidesSVG(p, t);
   return out;
 }
 
