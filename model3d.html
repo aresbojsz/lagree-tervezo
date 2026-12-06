@@ -1,0 +1,32 @@
+<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lagree – 3D emberi modell</title>
+<style>body{margin:0;background:#1d1f22;color:#eee;font:15px -apple-system,Segoe UI,Roboto,sans-serif}main{max-width:1100px;margin:auto;padding:16px}h1{font-size:20px}p{color:#bbb}.row{display:flex;gap:8px;flex-wrap:wrap}.row>div{flex:1 1 320px}canvas{width:100%;display:block;border-radius:12px;touch-action:none}</style></head>
+<body><main><h1>3D emberi modell</h1><p>Ez az az egy test, amit minden gyakorlatnál használni fogunk. Elöl, oldalt és hátul; a harmadik sor a dolgozó izmok színezését mutatja (fő = piros, másodlagos = narancs). Húzással forgatható.</p><div class="row" id="views"></div><h1>Dolgozó izmok</h1><div class="row" id="views2"></div></main>
+<script type="module">
+import * as THREE from './js/vendor/three.module.min.js';
+import { createBody } from './js/body3d.js';
+function view(host, yaw, tintMap, label, pitch = 0.05, jmod) {
+  const W = 360, H = 540;
+  const r = new THREE.WebGLRenderer({ antialias: true }); r.setSize(W, H); r.setPixelRatio(Math.min(2, devicePixelRatio));
+  r.shadowMap.enabled = true; r.toneMapping = THREE.ACESFilmicToneMapping;
+  const d = document.createElement('div'); d.appendChild(r.domElement); const p = document.createElement('p'); p.textContent = label; d.appendChild(p); host.appendChild(d);
+  const sc = new THREE.Scene(); sc.background = new THREE.Color(0x26282c);
+  sc.add(new THREE.HemisphereLight(0xffffff, 0x404048, 1.3));
+  const k = new THREE.DirectionalLight(0xffffff, 2.6); k.position.set(2, 4, 3); k.castShadow = true; sc.add(k);
+  const rm = new THREE.DirectionalLight(0xbfd4ff, 1); rm.position.set(-3, 2, -3); sc.add(rm);
+  const fl = new THREE.Mesh(new THREE.CircleGeometry(2, 48), new THREE.MeshStandardMaterial({ color: 0x33363b })); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; sc.add(fl);
+  const b = createBody(THREE); sc.add(b.root); const J = b.defaultPose(); if (tintMap) b.tint(tintMap);
+  const cam = new THREE.PerspectiveCamera(26, W / H, 0.1, 50);
+  let ya = yaw, pi = pitch;
+  const upd = () => { cam.position.set(Math.sin(ya) * Math.cos(pi) * 5.2, 0.92 + Math.sin(pi) * 5.2, Math.cos(ya) * Math.cos(pi) * 5.2); cam.lookAt(0, 0.92, 0); r.render(sc, cam); };
+  upd();
+  let dr = null; r.domElement.onpointerdown = (e) => { dr = { x: e.clientX, y: e.clientY, a: ya, p: pi }; r.domElement.setPointerCapture(e.pointerId); };
+  r.domElement.onpointermove = (e) => { if (!dr) return; ya = dr.a - (e.clientX - dr.x) * 0.01; pi = Math.max(-0.2, Math.min(1, dr.p + (e.clientY - dr.y) * 0.005)); upd(); };
+  r.domElement.onpointerup = () => { dr = null; };
+}
+const A = document.getElementById('views'), B = document.getElementById('views2');
+view(A, 0, null, 'Elölnézet'); view(A, Math.PI / 2, null, 'Oldalnézet'); view(A, Math.PI, null, 'Hátulnézet');
+view(B, 0.5, { quads: 'p', abs: 'p', chest: 's', biceps: 's', hipflex: 's' }, 'Combfeszítő, has (elöl)');
+view(B, Math.PI - 0.5, { glutes: 'p', hams: 'p', lats: 's', triceps: 's', calves: 's', erectors: 's' }, 'Far, combhajlító, hát (hátul)');
+document.body.dataset.done = 1;
+</script></body></html>
