@@ -55,8 +55,8 @@ const GIANT_TCOBRA = ['plank', { hands: C(270), base: RP(860), style: 'sag', twi
 const GIANT_REV_TCOBRA = ['plank', { hands: RP(830), base: C(260), style: 'sag', twist: true }];
 
 // ---- Kábeles térdelés / állás / ülés ----
-const kneelRear = (arms, o = {}) => ['kneel', { knee: C(60), dir: 1, arms, hold: 'cable', c: [20, 110], ...o }];
-const kneelFront = (arms, o = {}) => ['kneel', { knee: C(200), dir: -1, arms, hold: 'cable', c: [20, 110], ...o }];
+const kneelRear = (arms, o = {}) => ['kneel', { knee: C(150), dir: 1, arms, hold: 'cable', c: [20, 110], ...o }];
+const kneelFront = (arms, o = {}) => ['kneel', { knee: C(170), dir: -1, arms, hold: 'cable', c: [20, 110], ...o }];
 const standBehind = (arms, o = {}) => ['stand', { at: F(1090), dir: -1, arms, hold: 'cable', c: [20, 110], ...o }];
 const seatRP = (arms, o = {}) => ['seat', { at: RP(920), dir: 1, legs: 'hang', arms, hold: 'cable', c: [20, 110], ...o }];
 
@@ -72,11 +72,11 @@ const SUPER_CRUNCH = ['seat', { at: RP(880), dir: -1, legs: 'hook', feet: C(300)
 const REV_SUPER_CRUNCH = ['seat', { at: C(250), dir: 1, legs: 'hook', feet: RP(830), D: [0.95, 0.6], lean: [-30, 25], arms: 'reach', strap: true }];
 
 // ---- Négykézláb rúgások ----
-const SCRAMBLED = ['quad', { knee: C(70), dir: 1, kick: 'free', from: [0.1, -0.5], to: [-0.8, -0.15], bungee: true, c: [30, 110] }];
-const FROGGY = ['quad', { knee: C(70), dir: 1, kick: 'free', from: [0.05, -0.45], to: [-0.72, -0.3], bungee: true, c: [30, 110] }];
-const DONKEY = ['quad', { knee: C(60), dir: 1, kick: 'pad', target: ['FP', 192, -10], D: [0.55, 0.97] }];
-const SPIDER = ['quad', { knee: C(40), dir: 1, kick: 'pad', target: ['FP', 192, -10], D: [0.55, 0.95] }];
-const BUNGEE_KICK = ['quad', { knee: C(40), dir: 1, fore: true, kick: 'free', from: [0.1, -0.5], to: [-0.6, 0.45], bungee: true, c: [20, 20] }];
+const SCRAMBLED = ['quad', { knee: C(150), dir: 1, kick: 'free', from: [0.1, -0.5], to: [-0.8, -0.15], bungee: true, c: [30, 110] }];
+const FROGGY = ['quad', { knee: C(150), dir: 1, kick: 'free', from: [0.05, -0.45], to: [-0.72, -0.3], bungee: true, c: [30, 110] }];
+const DONKEY = ['quad', { knee: C(150), dir: 1, kick: 'pad', target: ['FP', 192, -10], D: [0.55, 0.97] }];
+const SPIDER = ['quad', { knee: C(150), dir: 1, kick: 'pad', target: ['FP', 192, -10], D: [0.55, 0.95] }];
+const BUNGEE_KICK = ['quad', { knee: C(120), dir: 1, fore: true, kick: 'free', from: [0.1, -0.5], to: [-0.6, 0.45], bungee: true, c: [20, 20] }];
 
 // ---- Állások szemből ----
 const SQUAT = (o = {}) => ['stance', { a: FP(150), b: C(40), W: [140, 260], ra: [0.97, 0.72], rb: [0.97, 0.72], arms: 'prayer', ...o }];
@@ -226,7 +226,7 @@ export const SPECS = {
   'flying-mega-donkey-kicks': fly(DONKEY),
   'bungee-kicks': BUNGEE_KICK,
   'flying-bungee-kicks': fly(BUNGEE_KICK),
-  'bungee-kick-hamstring-curl': ['quad', { knee: C(40), dir: 1, fore: true, kick: 'free', from: [-0.9, 0.05], to: [-0.5, 0.35], bungee: true, c: [20, 20] }],
+  'bungee-kick-hamstring-curl': ['quad', { knee: C(120), dir: 1, fore: true, kick: 'free', from: [-0.9, 0.05], to: [-0.5, 0.35], bungee: true, c: [20, 20] }],
   'lateral-bungee-raise': ['sideLie', { elbow: C(260), headDir: 1, mode: 'lift', lift: [5, 40], strap: true }],
   'carriage-kick': ['lunge', { front: FP(110), back: C(40), W: [200, 330], Lf: [0.74, 0.72], Lb: [0.9, 0.97], lean: [20, 22] }],
   'hamstring-curls': ['supine', { at: C(130), headDir: 1, bridge: [22, 26], legs: 'feet', feet: FH, D: [0.97, 0.6], arms: 'side' }],
@@ -358,7 +358,7 @@ Object.assign(SPECS, {
   'heavy-squat': SQUAT({ W: [250, 250], ra: [0.97, 0.66], rb: [0.97, 0.66] }),
   'narrow-squat': SQUAT({ a: FP(180), b: C(10), W: [130, 130], ra: [0.97, 0.7], rb: [0.97, 0.7] }),
   'sexy-back': kneelRear('kickback', { tilt: [10, 10], lean: [50, 50] }),
-  'leaning-sexy-back': kneelRear('kickback', { knee: C(120), tilt: [10, 10], lean: [40, 40] }),
+  'leaning-sexy-back': kneelRear('kickback', { knee: C(160), tilt: [10, 10], lean: [40, 40] }),
   'giant-sexy-back': standBehind('kickback', { hinge: [45, 45] }),
   'chest-opener': kneelRear('extBack'),
   'tailbone-angel': ['seat', { at: C(200), dir: -1, legs: 'hook', feet: C(20), lean: [-25, -25], arms: 'opener', hold: 'cable', c: [20, 110] }],

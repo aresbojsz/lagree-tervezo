@@ -95,8 +95,8 @@ function leg(L, front, mc, far, pulse) {
   const nq = bent ? sideN(hip, knee, mul(sh, -1)) : sideN(hip, knee, front);
   const nc = toe ? sideN(knee, ankle, sub(ankle, toe)) : sideN(knee, ankle, mul(nq, -1));
   let o = '';
-  o += segment(knee, ankle, mul(nc, -1), [8, 5], 1, 6, [null, 'calves'], mc, far, 0.3, pulse);
-  o += segment(hip, knee, nq, [13, 8], 4, 4, ['quads', 'hams'], mc, far, 0.42, pulse);
+  o += segment(knee, ankle, mul(nc, -1), [7, 4], 1.5, 7, [null, 'calves'], mc, far, 0.28, pulse);
+  o += segment(hip, knee, nq, [12, 7], 4.5, 3.5, ['quads', 'hams'], mc, far, 0.4, pulse);
   // belső/külső comb: vékony sáv a comb közepén
   const ad = mc('adductors') || mc('abductors');
   if (ad) o += `<path d="M${f1(lerpP(hip, knee, 0.2))}L${f1(lerpP(hip, knee, 0.8))}" stroke="${ad === 'p' ? PAL.primary : PAL.secondary}" stroke-width="7" stroke-linecap="round" opacity="${far ? 0.6 : 0.95}"/>`;
@@ -116,7 +116,7 @@ function arm(A, front, mc, far, pulse) {
   let o = '';
   const nf = sideN(el, hand, nb);
   o += segment(el, hand, nf, [6, 4], 2, 2, [null, null], mc, far, 0.3, pulse);
-  o += segment(sh, el, nb, [8, 5.5], 3, 3.5, ['biceps', 'triceps'], mc, far, 0.5, pulse);
+  o += segment(sh, el, nb, [8, 5], 3.5, 4, ['biceps', 'triceps'], mc, far, 0.45, pulse);
   o += joint(el, 5, far ? PAL.farFiber : PAL.tendon, far ? PAL.farDark : PAL.tendonDark);
   const hd = add(hand, mul(unit(sub(hand, el)), 5));
   o += `<circle cx="${r1(hd.x)}" cy="${r1(hd.y)}" r="7.5" fill="${far ? PAL.farFiber : PAL.tendon}" stroke="${far ? PAL.farDark : PAL.tendonDark}" stroke-width="2.5"/>`;
@@ -129,8 +129,8 @@ function torso(hip, sh, front, mc, pulse) {
   const L = len(sub(sh, hip));
   const pt = (s, f) => add(add(hip, mul(spine, L * s)), mul(front, f));
   // körvonal: elöl has → mellkas, hátul far → hát
-  const frontLine = [pt(-0.08, 10), pt(0.12, 16), pt(0.35, 15), pt(0.6, 18), pt(0.82, 21), pt(1.0, 14), pt(1.08, 6)];
-  const backLine = [pt(1.08, -8), pt(0.98, -18), pt(0.75, -19), pt(0.5, -14), pt(0.25, -15), pt(0.05, -22), pt(-0.12, -14)];
+  const frontLine = [pt(-0.1, 12), pt(0.12, 17), pt(0.35, 16), pt(0.58, 20), pt(0.8, 25), pt(0.97, 18), pt(1.08, 7)];
+  const backLine = [pt(1.08, -9), pt(0.97, -21), pt(0.75, -23), pt(0.5, -17), pt(0.3, -14), pt(0.08, -24), pt(-0.12, -16)];
   const body = `${smooth(frontLine)}L${smooth(backLine).slice(1)}Z`;
   let o = `<path d="${body}" fill="${PAL.muscle}" stroke="${PAL.muscleDark}" stroke-width="4.5" stroke-linejoin="round"/>`;
   const C = (k) => (mc(k) === 'p' ? PAL.primary : mc(k) === 's' ? PAL.secondary : null);

@@ -173,7 +173,43 @@ const shift = (pts, d) => pts.map((p, i) => (i === 0 ? p : add(p, d)));
 const FAR = P(5, -5);
 
 // ---------------- Testfelépítés ----------------
+/** Pont tükrözése az a→b egyenesre. */
+function reflect(p, a, b) {
+  const u = unit(sub(b, a)); const v = sub(p, a); const d = u.x * v.x + u.y * v.y;
+  const proj = add(a, mul(u, d)); return sub(mul(proj, 2), p);
+}
+/** Elforgatás: a `from` irányt a `to` irányba vivő forgatással forgatja `v`-t. */
+function rotLike(v, from, to) {
+  const a = Math.atan2(to.y, to.x) - Math.atan2(from.y, from.x);
+  return P(v.x * Math.cos(a) - v.y * Math.sin(a), v.x * Math.sin(a) + v.y * Math.cos(a));
+}
+/**
+ * Anatómiai ízületi korlát: a térd csak hátra (a lábszár a comb mögé), a könyök csak előre hajolhat.
+ * Ha az IK rossz oldali megoldást adott, a középső ízületet tükrözzük – a végtag hossza nem változik.
+ */
+function anatomical(L, down, front, kind) {
+  if (!L || L.length < 3) return L;
+  const [a, m, e] = L;
+  const u = sub(m, a), f = sub(e, m);
+  if (Math.abs(cross(unit(u), unit(f))) < 0.04) return L; // gyakorlatilag egyenes
+  const ant = rotLike(front, down, u); // a végtag elülső oldala
+  const bendsFront = dot(f, ant) > 0;
+  const ok = kind === 'arm' ? bendsFront : !bendsFront;
+  if (ok) return L;
+  const out = [...L];
+  out[1] = reflect(m, a, e);
+  return out;
+}
 function sideFig({ hip, sh, legs, arms, headTilt = 0, dir, extra = [], c, supine = false, guide = null }) {
+  {
+    const spineU = unit(sub(sh, hip));
+    let front = P(-spineU.y, spineU.x);
+    if (dir < 0) front = mul(front, -1);
+    if (supine) front = mul(front, -1);
+    const down = mul(spineU, -1);
+    legs = legs.map((L) => (L ? anatomical(L, down, front, 'leg') : L));
+    arms = arms.map((A) => (A ? anatomical(A, down, front, 'arm') : A));
+  }
   const up = unit(sub(sh, hip));
   const nk = add(sh, mul(up, B.neck));
   const a = rad(headTilt * dir);
