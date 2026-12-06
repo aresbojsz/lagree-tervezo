@@ -297,7 +297,7 @@ function plank(o) {
       // Spoon: hanyatt, kéz mögötte a fogantyún, a csípő hátra-le a váll alá ereszkedik.
       const s0 = sup(CMAX / 2);
       const shFix = style === 'spoon'
-        ? P(s0.x + back * 22, s0.y - ARM * 0.88)
+        ? P(s0.x + back * 70, s0.y - ARM * 0.6)
         : (() => { const ref = (cc) => sup(cc); c = cFor(0.97 * (armStraight + bodyLen), ref, baseJ, 0); const s = sup(c), bj = baseJ(c); return ik(s, bj, armStraight, bodyLen, P(lerpP(s, bj, 0.5).x, -400)); })();
       sh = shFix;
       if (style === 'spoon') {
@@ -948,7 +948,7 @@ export function parseSprings(text) {
 export function mountAnimation(host, ex, { springColors = { light: '#222', heavy: '#9aa0a6' }, still = null, note = 'Egyszerűsített oldalnézet' } = {}) {
   const spec = SPECS[ex.id] || fallbackSpec(ex);
   const fn = poseFn(spec);
-  const period = (spec[2]?.period || 4.2) * 1000;
+  const period = (spec[2]?.period ? spec[2].period * 1.6 : 7.5) * 1000;
   const springs = parseSprings(ex.springs);
   const mus = musclesOf(ex);
   const hasGuide = !!fn(1).guide;
@@ -1017,7 +1017,11 @@ export function mountAnimation(host, ex, { springColors = { light: '#222', heavy
     if (last) phase = (phase + ((now - last) * speed) / period) % 1;
     last = now;
     // oda-vissza, lassuló végpontokkal
-    draw(0.5 - 0.5 * Math.cos(phase * Math.PI * 2));
+    // Lagree-tempó: lassú, egyenletes ki (≈4 mp) és vissza (≈4 mp), rövid kitartással a végpontokon
+    const ease = (x) => x * x * (3 - 2 * x);
+    const ph = phase;
+    const tt = ph < 0.44 ? ease(ph / 0.44) : ph < 0.5 ? 1 : ph < 0.94 ? 1 - ease((ph - 0.5) / 0.44) : 0;
+    draw(tt);
     if (playing && visible) raf = requestAnimationFrame(loop);
   };
   const start = () => { if (!raf && playing && visible) { last = 0; raf = requestAnimationFrame(loop); } };
